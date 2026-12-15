@@ -72,6 +72,7 @@ public class TGMetronomeVolumeDialogController implements TGDialogController {
 				int volume = seekBar.getProgress();
 				player.setMetronomeVolume(volume);
 				TGHaokePreferences.setMetronomeVolume(activity, volume);
+				app.tuxguitar.editor.TGEditorManager.getInstance(context).updateSelection();
 			}
 		});
 		builder.setNegativeButton(R.string.global_button_cancel, null);

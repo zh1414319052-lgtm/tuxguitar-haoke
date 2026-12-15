@@ -1,7 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <!-- Default screen margins, per the Android Design guidelines. -->
     <dimen name="activity_horizontal_margin">16dp</dimen>
     <dimen name="activity_vertical_margin">16dp</dimen>
-
+    <dimen name="luthier_title_text">17.5sp</dimen>
+    <dimen name="luthier_subtitle_text">12.5sp</dimen>
+    <dimen name="luthier_pill_text">13sp</dimen>
+    <dimen name="luthier_chip_height">30dp</dimen>
+    <dimen name="luthier_fret_key_height">42dp</dimen>
+    <dimen name="luthier_dur_key_height">42dp</dimen>
 </resources>

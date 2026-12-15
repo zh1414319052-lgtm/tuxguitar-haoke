@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="@color/luthier_rosewood_panel"
+                android:endColor="@color/luthier_rosewood_bottom" />
+        </shape>
+    </item>
+    <item android:gravity="top">
+        <shape android:shape="rectangle">
+            <size android:height="2.5dp" />
+            <gradient
+                android:angle="0"
+                android:startColor="#8E672B"
+                android:centerColor="#D6A248"
+                android:endColor="#8E672B" />
+        </shape>
+    </item>
+</layer-list>

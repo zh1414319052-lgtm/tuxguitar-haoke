@@ -227,6 +227,13 @@ public class TGActivity extends AppCompatActivity implements ActivityCompat.OnRe
 	}
 
 	@Override
+	protected void onResume() {
+		super.onResume();
+
+		app.tuxguitar.android.update.TGHaokeUpdateManager.checkQuietly(this);
+	}
+
+	@Override
 	protected void onPause() {
 		super.onPause();
 

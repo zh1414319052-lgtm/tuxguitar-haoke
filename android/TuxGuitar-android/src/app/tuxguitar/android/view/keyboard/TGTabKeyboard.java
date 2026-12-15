@@ -1,10 +1,13 @@
 package app.tuxguitar.android.view.keyboard;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.content.Context;
 import android.util.AttributeSet;
+import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import androidx.core.content.ContextCompat;
 
 import app.tuxguitar.android.R;
 import app.tuxguitar.android.action.TGActionProcessorListener;
@@ -12,20 +15,43 @@ import app.tuxguitar.android.action.impl.caret.TGGoDownAction;
 import app.tuxguitar.android.action.impl.caret.TGGoLeftAction;
 import app.tuxguitar.android.action.impl.caret.TGGoRightAction;
 import app.tuxguitar.android.action.impl.caret.TGGoUpAction;
+import app.tuxguitar.android.action.impl.gui.TGOpenDialogAction;
 import app.tuxguitar.android.action.impl.gui.TGOpenMenuAction;
-import app.tuxguitar.android.action.impl.view.TGShowSmartMenuAction;
 import app.tuxguitar.android.activity.TGActivity;
 import app.tuxguitar.android.application.TGApplicationUtil;
 import app.tuxguitar.android.menu.controller.TGMenuController;
-import app.tuxguitar.android.menu.controller.impl.contextual.TGDurationMenu;
-import app.tuxguitar.editor.action.duration.TGDecrementDurationAction;
-import app.tuxguitar.editor.action.duration.TGIncrementDurationAction;
+import app.tuxguitar.android.menu.controller.impl.contextual.TGEffectMenu;
+import app.tuxguitar.android.view.dialog.chord.TGChordDialogController;
+import app.tuxguitar.android.view.tablature.TGSongViewController;
+import app.tuxguitar.android.view.util.TGLuthierMotion;
+import app.tuxguitar.editor.TGEditorManager;
+import app.tuxguitar.editor.action.duration.TGChangeDottedDurationAction;
+import app.tuxguitar.editor.action.duration.TGSetEighthDurationAction;
+import app.tuxguitar.editor.action.duration.TGSetHalfDurationAction;
+import app.tuxguitar.editor.action.duration.TGSetQuarterDurationAction;
+import app.tuxguitar.editor.action.duration.TGSetSixteenthDurationAction;
+import app.tuxguitar.editor.action.duration.TGSetWholeDurationAction;
+import app.tuxguitar.editor.action.edit.TGRedoAction;
+import app.tuxguitar.editor.action.edit.TGUndoAction;
 import app.tuxguitar.editor.action.note.TGDeleteNoteOrRestAction;
 import app.tuxguitar.editor.action.note.TGInsertRestBeatAction;
 import app.tuxguitar.editor.action.note.TGSetNoteFretNumberAction;
+import app.tuxguitar.editor.event.TGRedrawEvent;
+import app.tuxguitar.editor.event.TGUpdateEvent;
+import app.tuxguitar.event.TGEvent;
+import app.tuxguitar.event.TGEventListener;
+import app.tuxguitar.song.models.TGDuration;
 import app.tuxguitar.util.TGContext;
 
-public class TGTabKeyboard extends FrameLayout {
+/**
+ * Style D (Acoustic Luthier Craft) Rosewood Fretboard Keyboard:
+ * - Row 1: Undo / Redo / Chord / Technique / Rest / Delete
+ * - Row 2: Whole / Half / Quarter / Eighth / Sixteenth / Dotted (real-time brass highlight)
+ * - Row 3-4: 0-9 rosewood fretboard grid with brass fret wires & pearl inlays + String Up/Down
+ */
+public class TGTabKeyboard extends FrameLayout implements TGEventListener {
+
+	private boolean listenersAttached;
 
 	public TGTabKeyboard(Context context, AttributeSet attrs) {
 		super(context, attrs);
@@ -36,6 +62,41 @@ public class TGTabKeyboard extends FrameLayout {
 		this.attachView();
 		this.addListeners();
 		super.onFinishInflate();
+		post(new Runnable() {
+			@Override
+			public void run() {
+				refreshDurationSelection();
+			}
+		});
+	}
+
+	@Override
+	protected void onAttachedToWindow() {
+		super.onAttachedToWindow();
+		if (!listenersAttached) {
+			TGContext ctx = this.findContext();
+			if (ctx != null) {
+				TGEditorManager editor = TGEditorManager.getInstance(ctx);
+				editor.addUpdateListener(this);
+				editor.addRedrawListener(this);
+				listenersAttached = true;
+			}
+		}
+		refreshDurationSelection();
+	}
+
+	@Override
+	protected void onDetachedFromWindow() {
+		if (listenersAttached) {
+			TGContext ctx = this.findContext();
+			if (ctx != null) {
+				TGEditorManager editor = TGEditorManager.getInstance(ctx);
+				editor.removeUpdateListener(this);
+				editor.removeRedrawListener(this);
+			}
+			listenersAttached = false;
+		}
+		super.onDetachedFromWindow();
 	}
 
 	public void attachView() {
@@ -43,31 +104,121 @@ public class TGTabKeyboard extends FrameLayout {
 	}
 
 	public void addListeners() {
-		TGContext context = this.findContext();
-		findViewById(R.id.tab_kb_button_number_0).setOnClickListener(new TGActionProcessorListener(context, TGSetNoteFretNumberAction.getActionName(0)));
-		findViewById(R.id.tab_kb_button_number_1).setOnClickListener(new TGActionProcessorListener(context, TGSetNoteFretNumberAction.getActionName(1)));
-		findViewById(R.id.tab_kb_button_number_2).setOnClickListener(new TGActionProcessorListener(context, TGSetNoteFretNumberAction.getActionName(2)));
-		findViewById(R.id.tab_kb_button_number_3).setOnClickListener(new TGActionProcessorListener(context, TGSetNoteFretNumberAction.getActionName(3)));
-		findViewById(R.id.tab_kb_button_number_4).setOnClickListener(new TGActionProcessorListener(context, TGSetNoteFretNumberAction.getActionName(4)));
-		findViewById(R.id.tab_kb_button_number_5).setOnClickListener(new TGActionProcessorListener(context, TGSetNoteFretNumberAction.getActionName(5)));
-		findViewById(R.id.tab_kb_button_number_6).setOnClickListener(new TGActionProcessorListener(context, TGSetNoteFretNumberAction.getActionName(6)));
-		findViewById(R.id.tab_kb_button_number_7).setOnClickListener(new TGActionProcessorListener(context, TGSetNoteFretNumberAction.getActionName(7)));
-		findViewById(R.id.tab_kb_button_number_8).setOnClickListener(new TGActionProcessorListener(context, TGSetNoteFretNumberAction.getActionName(8)));
-		findViewById(R.id.tab_kb_button_number_9).setOnClickListener(new TGActionProcessorListener(context, TGSetNoteFretNumberAction.getActionName(9)));
+		final TGContext context = this.findContext();
 
-		findViewById(R.id.tab_kb_button_insert).setOnClickListener(new TGActionProcessorListener(context, TGInsertRestBeatAction.NAME));
-		findViewById(R.id.tab_kb_button_delete).setOnClickListener(new TGActionProcessorListener(context, TGDeleteNoteOrRestAction.NAME));
+		// Fretboard 0-9 keys
+		int[] fretIds = new int[] {
+				R.id.tab_kb_button_number_0, R.id.tab_kb_button_number_1,
+				R.id.tab_kb_button_number_2, R.id.tab_kb_button_number_3,
+				R.id.tab_kb_button_number_4, R.id.tab_kb_button_number_5,
+				R.id.tab_kb_button_number_6, R.id.tab_kb_button_number_7,
+				R.id.tab_kb_button_number_8, R.id.tab_kb_button_number_9,
+		};
+		for (int i = 0; i < fretIds.length; i++) {
+			View fretKey = findViewById(fretIds[i]);
+			if (fretKey != null) {
+				TGLuthierMotion.attachPressScale(fretKey);
+				fretKey.setOnClickListener(new TGActionProcessorListener(context, TGSetNoteFretNumberAction.getActionName(i)));
+			}
+		}
 
-		findViewById(R.id.tab_kb_button_up).setOnClickListener(new TGActionProcessorListener(context, TGGoUpAction.NAME));
-		findViewById(R.id.tab_kb_button_down).setOnClickListener(new TGActionProcessorListener(context, TGGoDownAction.NAME));
-		findViewById(R.id.tab_kb_button_left).setOnClickListener(new TGActionProcessorListener(context, TGGoLeftAction.NAME));
-		findViewById(R.id.tab_kb_button_right).setOnClickListener(new TGActionProcessorListener(context, TGGoRightAction.NAME));
+		// Top quick actions: Undo, Redo, Chord, Technique, Rest, Delete
+		bindActionKey(R.id.tab_kb_action_undo, new TGActionProcessorListener(context, TGUndoAction.NAME));
+		bindActionKey(R.id.tab_kb_action_redo, new TGActionProcessorListener(context, TGRedoAction.NAME));
 
-		findViewById(R.id.tab_kb_button_increment_duration).setOnClickListener(new TGActionProcessorListener(context, TGIncrementDurationAction.NAME));
-		findViewById(R.id.tab_kb_button_decrement_duration).setOnClickListener(new TGActionProcessorListener(context, TGDecrementDurationAction.NAME));
-		findViewById(R.id.tab_kb_button_set_duration).setOnClickListener(createContextMenuActionListener(new TGDurationMenu(this.findActivity())));
+		TGActionProcessorListener chordListener = new TGActionProcessorListener(context, TGOpenDialogAction.NAME);
+		chordListener.setAttribute(TGOpenDialogAction.ATTRIBUTE_DIALOG_ACTIVITY, this.findActivity());
+		chordListener.setAttribute(TGOpenDialogAction.ATTRIBUTE_DIALOG_CONTROLLER, new TGChordDialogController());
+		bindActionKey(R.id.tab_kb_action_chord, chordListener);
 
-		findViewById(R.id.tab_kb_button_select).setOnClickListener(new TGActionProcessorListener(context, TGShowSmartMenuAction.NAME));
+		bindActionKey(R.id.tab_kb_action_technique, createContextMenuActionListener(new TGEffectMenu(this.findActivity())));
+		bindActionKey(R.id.tab_kb_button_insert, new TGActionProcessorListener(context, TGInsertRestBeatAction.NAME));
+		bindActionKey(R.id.tab_kb_button_delete, new TGActionProcessorListener(context, TGDeleteNoteOrRestAction.NAME));
+
+		// Duration buttons: Whole, Half, Quarter, Eighth, Sixteenth, Dotted
+		bindActionKey(R.id.tab_kb_dur_whole, new TGActionProcessorListener(context, TGSetWholeDurationAction.NAME));
+		bindActionKey(R.id.tab_kb_dur_half, new TGActionProcessorListener(context, TGSetHalfDurationAction.NAME));
+		bindActionKey(R.id.tab_kb_dur_quarter, new TGActionProcessorListener(context, TGSetQuarterDurationAction.NAME));
+		bindActionKey(R.id.tab_kb_dur_eighth, new TGActionProcessorListener(context, TGSetEighthDurationAction.NAME));
+		bindActionKey(R.id.tab_kb_dur_sixteenth, new TGActionProcessorListener(context, TGSetSixteenthDurationAction.NAME));
+		bindActionKey(R.id.tab_kb_dur_dotted, new TGActionProcessorListener(context, TGChangeDottedDurationAction.NAME));
+
+		// String Up / Down (long-press moves caret left / right for full keyboard navigation)
+		View upBtn = findViewById(R.id.tab_kb_button_up);
+		if (upBtn != null) {
+			TGLuthierMotion.attachPressScale(upBtn);
+			upBtn.setOnClickListener(new TGActionProcessorListener(context, TGGoUpAction.NAME));
+			upBtn.setOnLongClickListener(new OnLongClickListener() {
+				@Override
+				public boolean onLongClick(View v) {
+					new TGActionProcessorListener(context, TGGoLeftAction.NAME).process();
+					return true;
+				}
+			});
+		}
+
+		View downBtn = findViewById(R.id.tab_kb_button_down);
+		if (downBtn != null) {
+			TGLuthierMotion.attachPressScale(downBtn);
+			downBtn.setOnClickListener(new TGActionProcessorListener(context, TGGoDownAction.NAME));
+			downBtn.setOnLongClickListener(new OnLongClickListener() {
+				@Override
+				public boolean onLongClick(View v) {
+					new TGActionProcessorListener(context, TGGoRightAction.NAME).process();
+					return true;
+				}
+			});
+		}
+	}
+
+	private void bindActionKey(int viewId, OnClickListener listener) {
+		View v = findViewById(viewId);
+		if (v != null) {
+			TGLuthierMotion.attachPressScale(v);
+			v.setOnClickListener(listener);
+		}
+	}
+
+	public void refreshDurationSelection() {
+		TGContext ctx = this.findContext();
+		if (ctx == null) {
+			return;
+		}
+		try {
+			TGSongViewController svc = TGSongViewController.getInstance(ctx);
+			if (svc == null || svc.getCaret() == null || svc.getCaret().getDuration() == null) {
+				return;
+			}
+			TGDuration dur = svc.getCaret().getDuration();
+			int value = dur.getValue();
+			boolean dotted = dur.isDotted();
+
+			applyDurStyle(R.id.tab_kb_dur_whole, R.id.tab_kb_dur_whole_ico, R.id.tab_kb_dur_whole_txt, value == TGDuration.WHOLE);
+			applyDurStyle(R.id.tab_kb_dur_half, R.id.tab_kb_dur_half_ico, R.id.tab_kb_dur_half_txt, value == TGDuration.HALF);
+			applyDurStyle(R.id.tab_kb_dur_quarter, R.id.tab_kb_dur_quarter_ico, R.id.tab_kb_dur_quarter_txt, value == TGDuration.QUARTER);
+			applyDurStyle(R.id.tab_kb_dur_eighth, R.id.tab_kb_dur_eighth_ico, R.id.tab_kb_dur_eighth_txt, value == TGDuration.EIGHTH);
+			applyDurStyle(R.id.tab_kb_dur_sixteenth, R.id.tab_kb_dur_sixteenth_ico, R.id.tab_kb_dur_sixteenth_txt, value == TGDuration.SIXTEENTH);
+			applyDurStyle(R.id.tab_kb_dur_dotted, R.id.tab_kb_dur_dotted_ico, R.id.tab_kb_dur_dotted_txt, dotted);
+		} catch (Throwable ignored) {
+		}
+	}
+
+	private void applyDurStyle(int containerId, int iconId, int textId, boolean selected) {
+		View container = findViewById(containerId);
+		ImageView icon = (ImageView) findViewById(iconId);
+		TextView txt = (TextView) findViewById(textId);
+		if (container == null) {
+			return;
+		}
+		container.setBackgroundResource(selected ? R.drawable.bg_luthier_dur_selected : R.drawable.bg_luthier_dur_normal);
+		int iconColor = ContextCompat.getColor(getContext(), selected ? R.color.luthier_ink_primary : R.color.luthier_ivory_text);
+		int textColor = ContextCompat.getColor(getContext(), selected ? R.color.luthier_ink_primary : R.color.luthier_ivory_muted);
+		if (icon != null) {
+			icon.setColorFilter(iconColor);
+		}
+		if (txt != null) {
+			txt.setTextColor(textColor);
+		}
 	}
 
 	public TGActionProcessorListener createContextMenuActionListener(TGMenuController controller) {
@@ -78,21 +229,18 @@ public class TGTabKeyboard extends FrameLayout {
 	}
 
 	public void toggleVisibility() {
-		this.clearAnimation();
-		if( this.getVisibility() == VISIBLE ) {
-			this.animate().setDuration(300).translationY(this.getHeight()).setListener(new AnimatorListenerAdapter() {
-				public void onAnimationEnd(Animator animation) {
-					super.onAnimationEnd(animation);
-					TGTabKeyboard.this.clearAnimation();
-					TGTabKeyboard.this.setVisibility(GONE);
-				}
-			});
-		} else {
-			this.setVisibility(VISIBLE);
-			this.animate().setDuration(300).translationY(0f).setListener(new AnimatorListenerAdapter() {
-				public void onAnimationEnd(Animator animation) {
-					super.onAnimationEnd(animation);
-					TGTabKeyboard.this.clearAnimation();
+		boolean show = (this.getVisibility() != VISIBLE);
+		TGLuthierMotion.animateSlideFromBottom(this, show);
+	}
+
+	@Override
+	public void processEvent(TGEvent event) {
+		if (TGUpdateEvent.EVENT_TYPE.equals(event.getEventType())
+				|| TGRedrawEvent.EVENT_TYPE.equals(event.getEventType())) {
+			post(new Runnable() {
+				@Override
+				public void run() {
+					refreshDurationSelection();
 				}
 			});
 		}

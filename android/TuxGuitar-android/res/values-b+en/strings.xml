@@ -525,4 +525,32 @@
 	<string name="haoke_recovery_message">An unsaved draft from an unexpected exit was found. Restore it now?</string>
 	<string name="haoke_recovery_restore">Restore</string>
 	<string name="haoke_recovery_discard">Discard</string>
+
+    <string name="practice_metronome_label">Metronome %1$d%%</string>
+    <string name="practice_dark_canvas_cd">Toggle dark score</string>
+    <string name="practice_immersive_cd">Immersive reading mode</string>
+    <string name="practice_track_subtitle">Track %1$d · %2$s</string>
+    <string name="kb_action_undo">Undo</string>
+    <string name="kb_action_redo">Redo</string>
+    <string name="kb_action_chord">Chord</string>
+    <string name="kb_action_technique">FX</string>
+    <string name="kb_action_rest">Rest</string>
+    <string name="kb_action_delete">Del</string>
+    <string name="kb_dur_whole">1/1</string>
+    <string name="kb_dur_half">1/2</string>
+    <string name="kb_dur_quarter">1/4</string>
+    <string name="kb_dur_eighth">1/8</string>
+    <string name="kb_dur_sixteenth">1/16</string>
+    <string name="kb_dur_dotted">Dot</string>
+    <string name="kb_string_up">Str↑</string>
+    <string name="kb_string_down">Str↓</string>
+    <string name="preferences_about_check_updates_title">Check for Haoke updates</string>
+    <string name="preferences_about_check_updates_summary">Verify signed update metadata and view new releases</string>
+    <string name="haoke_update_checking">Checking for Haoke updates…</string>
+    <string name="haoke_update_up_to_date">You are on the latest version (%1$s)</string>
+    <string name="haoke_update_unavailable">No signed update metadata is available right now. Please try again later or visit Haoke Tools.</string>
+    <string name="haoke_update_dialog_title">Haoke Update %1$s Available</string>
+    <string name="haoke_update_open_page">Open Release Page</string>
+    <string name="haoke_update_later">Later</string>
+    <string name="haoke_update_ignore">Ignore Version</string>
 </resources>

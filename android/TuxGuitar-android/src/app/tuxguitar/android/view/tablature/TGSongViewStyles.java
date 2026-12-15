@@ -64,31 +64,33 @@ public class TGSongViewStyles extends TGLayoutStyles {
 	public void applyPalette(boolean darkCanvas) {
 		this.darkCanvas = darkCanvas;
 		if (darkCanvas) {
-			this.setForegroundColor(new UIColorModel(229, 233, 240));
+			// Night Eye-Care Dark Score Canvas
+			this.setForegroundColor(new UIColorModel(232, 228, 220));
 			this.setBackgroundColor(new UIColorModel(30, 33, 39));
-			this.setBackgroundColorPlaying(new UIColorModel(41, 49, 66));
-			this.setLineColor(new UIColorModel(85, 96, 112));
-			this.setLineColorInvalid(new UIColorModel(248, 113, 113));
-			this.setScoreNoteColor(new UIColorModel(216, 222, 233));
-			this.setTabNoteColor(new UIColorModel(237, 242, 247));
-			this.setPlayNoteColor(new UIColorModel(251, 113, 133));
-			this.setSelectionColor(new UIColorModel(59, 130, 246));
+			this.setBackgroundColorPlaying(new UIColorModel(52, 46, 36));
+			this.setLineColor(new UIColorModel(88, 96, 108));
+			this.setLineColorInvalid(new UIColorModel(240, 113, 103));
+			this.setScoreNoteColor(new UIColorModel(225, 220, 210));
+			this.setTabNoteColor(new UIColorModel(245, 239, 228));
+			this.setPlayNoteColor(new UIColorModel(212, 158, 68));
+			this.setSelectionColor(new UIColorModel(45, 106, 79));
 			this.setLoopSMarkerColor(new UIColorModel(52, 211, 153));
-			this.setLoopEMarkerColor(new UIColorModel(248, 113, 113));
-			this.setMeasureNumberColor(new UIColorModel(251, 191, 36));
+			this.setLoopEMarkerColor(new UIColorModel(240, 113, 103));
+			this.setMeasureNumberColor(new UIColorModel(212, 158, 68));
 		} else {
-			this.setForegroundColor(new UIColorModel(0, 0, 0));
-			this.setBackgroundColor(new UIColorModel(255, 255, 255));
-			this.setBackgroundColorPlaying(new UIColorModel(255, 242, 242));
-			this.setLineColor(new UIColorModel(200, 200, 200));
-			this.setLineColorInvalid(new UIColorModel(205, 0, 0));
-			this.setScoreNoteColor(new UIColorModel(105, 105, 105));
-			this.setTabNoteColor(new UIColorModel(105, 105, 105));
-			this.setPlayNoteColor(new UIColorModel(255, 0, 0));
-			this.setSelectionColor(new UIColorModel(116, 152, 208));
-			this.setLoopSMarkerColor(new UIColorModel(42, 165, 42));
-			this.setLoopEMarkerColor(new UIColorModel(165, 42, 42));
-			this.setMeasureNumberColor(new UIColorModel(255, 0, 0));
+			// Style D: Acoustic Luthier Craft Warm Spruce Paper (#F4F0E8)
+			this.setForegroundColor(new UIColorModel(31, 27, 24));
+			this.setBackgroundColor(new UIColorModel(244, 240, 232));
+			this.setBackgroundColorPlaying(new UIColorModel(241, 227, 198));
+			this.setLineColor(new UIColorModel(154, 145, 132));
+			this.setLineColorInvalid(new UIColorModel(194, 65, 53));
+			this.setScoreNoteColor(new UIColorModel(31, 27, 24));
+			this.setTabNoteColor(new UIColorModel(31, 27, 24));
+			this.setPlayNoteColor(new UIColorModel(184, 126, 36));
+			this.setSelectionColor(new UIColorModel(45, 106, 79));
+			this.setLoopSMarkerColor(new UIColorModel(45, 106, 79));
+			this.setLoopEMarkerColor(new UIColorModel(194, 65, 53));
+			this.setMeasureNumberColor(new UIColorModel(166, 61, 47));
 		}
 	}
 }

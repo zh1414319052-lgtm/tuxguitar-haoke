@@ -57,10 +57,25 @@ public final class TGHaokeLocaleHelper {
 		}
 		Locale target = resolveDisplayLocale();
 		Locale.setDefault(target);
+		android.util.DisplayMetrics dm = base.getResources().getDisplayMetrics();
 		Configuration config = new Configuration(base.getResources().getConfiguration());
 		LocaleList singleList = new LocaleList(target);
 		config.setLocales(singleList);
 		config.setLocale(target);
+
+		// Guard against abnormally low-DPI high-resolution handheld screens shrinking UI proportions (>430dp phone width).
+		if (dm != null && dm.densityDpi > 0) {
+			int shortSidePx = Math.min(dm.widthPixels, dm.heightPixels);
+			float logicalShortDp = shortSidePx / (dm.densityDpi / 160.0f);
+			boolean isLargeTablet = (dm.xdpi > 0 && dm.ydpi > 0)
+					&& (Math.hypot(dm.widthPixels / dm.xdpi, dm.heightPixels / dm.ydpi) >= 6.8);
+			if (!isLargeTablet && logicalShortDp > 430.0f && shortSidePx >= 720) {
+				int calibratedDpi = Math.round(shortSidePx * 160.0f / 390.0f);
+				if (calibratedDpi > dm.densityDpi) {
+					config.densityDpi = calibratedDpi;
+				}
+			}
+		}
 		return base.createConfigurationContext(config);
 	}
 }

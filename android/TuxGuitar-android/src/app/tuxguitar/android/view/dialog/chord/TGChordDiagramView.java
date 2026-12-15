@@ -50,28 +50,34 @@ public class TGChordDiagramView extends View {
 		init();
 	}
 
+	private Paint fretPaint;
+
 	private void init() {
 		float density = getResources().getDisplayMetrics().density;
 
 		linePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-		linePaint.setColor(Color.parseColor("#6B7280"));
+		linePaint.setColor(Color.parseColor("#6E6154"));
 		linePaint.setStrokeWidth(Math.max(1.5f, 1.5f * density));
 
+		fretPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+		fretPaint.setColor(Color.parseColor("#C5A059"));
+		fretPaint.setStrokeWidth(Math.max(1.4f, 1.4f * density));
+
 		nutPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-		nutPaint.setColor(Color.parseColor("#1F2937"));
-		nutPaint.setStrokeWidth(Math.max(4f, 4f * density));
+		nutPaint.setColor(Color.parseColor("#2C211D"));
+		nutPaint.setStrokeWidth(Math.max(4.5f, 4.5f * density));
 
 		dotPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-		dotPaint.setColor(Color.parseColor("#2563EB"));
+		dotPaint.setColor(Color.parseColor("#1E4D3B"));
 		dotPaint.setStyle(Paint.Style.FILL);
 
 		textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-		textPaint.setColor(Color.parseColor("#374151"));
+		textPaint.setColor(Color.parseColor("#5E5347"));
 		textPaint.setTextSize(13f * density);
 		textPaint.setTextAlign(Paint.Align.CENTER);
 
 		markerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-		markerPaint.setColor(Color.parseColor("#1F2937"));
+		markerPaint.setColor(Color.parseColor("#1F1B18"));
 		markerPaint.setTextSize(14f * density);
 		markerPaint.setFakeBoldText(true);
 		markerPaint.setTextAlign(Paint.Align.CENTER);
@@ -114,13 +120,13 @@ public class TGChordDiagramView extends View {
 		stringSpacing = (stringCount > 1) ? (gridWidth / (stringCount - 1)) : gridWidth;
 		fretSpacing = gridHeight / VISIBLE_FRETS;
 
-		// Horizontal fret lines
+		// Horizontal brass fret lines
 		for (int f = 0; f <= VISIBLE_FRETS; f++) {
 			float y = gridTop + f * fretSpacing;
 			if (f == 0 && firstFret == 1) {
 				canvas.drawLine(gridLeft, y, gridLeft + gridWidth, y, nutPaint);
 			} else {
-				canvas.drawLine(gridLeft, y, gridLeft + gridWidth, y, linePaint);
+				canvas.drawLine(gridLeft, y, gridLeft + gridWidth, y, fretPaint);
 			}
 		}
 

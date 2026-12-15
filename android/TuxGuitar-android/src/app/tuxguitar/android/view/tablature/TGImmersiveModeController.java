@@ -84,11 +84,18 @@ public class TGImmersiveModeController implements TGEventListener {
 
 		TGMainFragment mainFragment = TGMainFragmentController.getInstance(this.context).getFragment();
 		if (mainFragment != null) {
+			View topView = mainFragment.getTopView();
+			if (topView != null) {
+				app.tuxguitar.android.view.util.TGLuthierMotion.animateTopBarVisibility(topView, !enable);
+			}
+
 			View bottomView = mainFragment.getBottomView();
 			if (bottomView != null) {
 				if (enable) {
 					this.savedBottomVisibility = bottomView.getVisibility();
-					bottomView.setVisibility(View.GONE);
+					app.tuxguitar.android.view.util.TGLuthierMotion.animateSlideFromBottom(bottomView, false);
+				} else if (this.savedBottomVisibility == View.VISIBLE) {
+					app.tuxguitar.android.view.util.TGLuthierMotion.animateSlideFromBottom(bottomView, true);
 				} else {
 					bottomView.setVisibility(this.savedBottomVisibility);
 				}
@@ -96,11 +103,11 @@ public class TGImmersiveModeController implements TGEventListener {
 
 			View bar = mainFragment.findChildViewById(R.id.immersive_practice_bar);
 			if (bar != null) {
-				bar.setVisibility(enable ? View.VISIBLE : View.GONE);
 				if (enable) {
 					bindBarControls(activity, bar);
 					updateBarViews(bar);
 				}
+				app.tuxguitar.android.view.util.TGLuthierMotion.animateSlideFromBottom(bar, enable);
 			}
 		}
 

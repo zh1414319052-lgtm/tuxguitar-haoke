@@ -5,7 +5,7 @@
 		<key>CFBundleExecutable</key>
 		<string>tuxguitar.sh</string>
 		<key>CFBundleGetInfoString</key>
-		<string>TuxGuitar 2.1.1-haoke.2-qa</string>
+		<string>TuxGuitar 2.1.1-haoke.1</string>
 		<key>CFBundleIconFile</key>
 		<string>icon.icns</string>
 		<key>CFBundleIdentifier</key>
@@ -33,7 +33,7 @@
 		<key>CFBundleSignature</key>
 		<string>?????</string>
 		<key>CFBundleVersion</key>
-		<string>2.1.1-haoke.2-qa</string>
+		<string>2.1.1-haoke.1</string>
 		<key>NSPrincipalClass</key>
 		<string>NSApplication</string>
 		<key>CFBundleDocumentTypes</key>

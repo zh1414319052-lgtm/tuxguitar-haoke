@@ -174,11 +174,11 @@ public class TGSongViewController implements TGController {
 
 	private void applyCaretColors(boolean darkCanvas) {
 		if (darkCanvas) {
-			this.caret.setColor1(new UIColorModel(96, 165, 250));
-			this.caret.setColor2(new UIColorModel(248, 113, 113));
+			this.caret.setColor1(new UIColorModel(212, 158, 68));
+			this.caret.setColor2(new UIColorModel(240, 113, 103));
 		} else {
-			this.caret.setColor1(new UIColorModel(20, 20, 20));
-			this.caret.setColor2(new UIColorModel(200, 10, 10));
+			this.caret.setColor1(new UIColorModel(30, 77, 59));
+			this.caret.setColor2(new UIColorModel(166, 61, 47));
 		}
 	}
 

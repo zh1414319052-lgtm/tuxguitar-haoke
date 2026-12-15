@@ -38,6 +38,12 @@
             app:iconSpaceReserved="false"/>
 
         <Preference
+            android:key="about.check.updates"
+            android:title="@string/preferences_about_check_updates_title"
+            android:summary="@string/preferences_about_check_updates_summary"
+            app:iconSpaceReserved="false"/>
+
+        <Preference
             android:key="about.haoke.tools"
             android:title="@string/preferences_about_haoke_tools_title"
             android:summary="@string/preferences_about_haoke_tools_summary"

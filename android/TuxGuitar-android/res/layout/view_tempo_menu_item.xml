@@ -1,8 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/tempo_display_item"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:drawableTint="@android:color/white"
-    android:textColor="@android:color/white"
-/>
+    android:paddingLeft="2dp"
+    android:paddingRight="4dp">
+
+    <TextView
+        android:id="@+id/tempo_display_item"
+        android:layout_width="wrap_content"
+        android:layout_height="30dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_luthier_tempo_pill"
+        android:drawablePadding="3dp"
+        android:drawableTint="@color/luthier_ivory_text"
+        android:gravity="center"
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp"
+        android:singleLine="true"
+        android:textColor="@color/luthier_ivory_text"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+</FrameLayout>

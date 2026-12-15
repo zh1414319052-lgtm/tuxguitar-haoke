@@ -19,6 +19,10 @@ public class TGMainFragment extends TGCachedFragment {
 	public void onPostCreate(Bundle savedInstanceState) {
 		this.attachInstance();
 		this.createActionBar(true, false, R.string.app_name);
+		View strip = this.findChildViewById(R.id.luthier_practice_strip);
+		if (strip instanceof app.tuxguitar.android.view.tablature.TGLuthierPracticeStrip) {
+			((app.tuxguitar.android.view.tablature.TGLuthierPracticeStrip) strip).refreshState();
+		}
 	}
 
 	@Override

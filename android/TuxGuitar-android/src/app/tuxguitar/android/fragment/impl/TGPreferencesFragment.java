@@ -37,6 +37,7 @@ public class TGPreferencesFragment extends PreferenceFragmentCompat implements S
 	public static final String RESOURCE = "settings";
 
 	private static final String PREF_ABOUT_APP_INFO = "about.app.info";
+	private static final String PREF_ABOUT_CHECK_UPDATES = "about.check.updates";
 	private static final String PREF_ABOUT_HAOKE_TOOLS = "about.haoke.tools";
 	private static final String PREF_ABOUT_UPSTREAM = "about.upstream.project";
 
@@ -45,6 +46,18 @@ public class TGPreferencesFragment extends PreferenceFragmentCompat implements S
 	@Override
 	public void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
+	}
+
+	@Override
+	public void onResume() {
+		super.onResume();
+		if (getActivity() instanceof TGActivity) {
+			androidx.appcompat.app.ActionBar ab = ((TGActivity) getActivity()).getSupportActionBar();
+			if (ab != null) {
+				ab.setTitle(R.string.action_menu_settings);
+				ab.setSubtitle(null);
+			}
+		}
 	}
 
 	@Override
@@ -127,6 +140,19 @@ public class TGPreferencesFragment extends PreferenceFragmentCompat implements S
 			appInfoPref.setSummary(getString(R.string.preferences_about_app_summary, versionName));
 		}
 
+		Preference checkUpdatesPref = this.findPreference(PREF_ABOUT_CHECK_UPDATES);
+		if (checkUpdatesPref != null) {
+			checkUpdatesPref.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+				@Override
+				public boolean onPreferenceClick(Preference preference) {
+					if (getActivity() instanceof TGActivity) {
+						app.tuxguitar.android.update.TGHaokeUpdateManager.checkManually((TGActivity) getActivity());
+					}
+					return true;
+				}
+			});
+		}
+
 		Preference haokePref = this.findPreference(PREF_ABOUT_HAOKE_TOOLS);
 		if (haokePref != null) {
 			haokePref.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
@@ -161,7 +187,7 @@ public class TGPreferencesFragment extends PreferenceFragmentCompat implements S
 			} catch (Throwable ignored) {
 			}
 		}
-		return "2.1.1-haoke.2-qa";
+		return "2.1.1-haoke.1";
 	}
 
 	private void openExternalUrl(String url) {

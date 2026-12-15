@@ -9,10 +9,10 @@
     android:layout_marginRight="12dp"
     android:layout_marginBottom="16dp"
     android:background="@drawable/bg_immersive_bar"
-    android:elevation="6dp"
-    android:paddingLeft="10dp"
+    android:elevation="8dp"
+    android:paddingLeft="12dp"
     android:paddingTop="6dp"
-    android:paddingRight="10dp"
+    android:paddingRight="12dp"
     android:paddingBottom="6dp"
     android:scrollbars="none"
     android:visibility="gone">
@@ -32,8 +32,8 @@
             android:paddingLeft="10dp"
             android:paddingRight="10dp"
             android:text="▶"
-            android:textColor="#FFFFFF"
-            android:textSize="15sp"
+            android:textColor="@color/luthier_brass_top"
+            android:textSize="16sp"
             android:textStyle="bold" />
 
         <TextView
@@ -44,8 +44,8 @@
             android:paddingLeft="10dp"
             android:paddingRight="10dp"
             android:text="100%"
-            android:textColor="#93C5FD"
-            android:textSize="13sp"
+            android:textColor="@color/luthier_ivory_text"
+            android:textSize="13.5sp"
             android:textStyle="bold" />
 
         <TextView
@@ -56,8 +56,8 @@
             android:paddingLeft="8dp"
             android:paddingRight="8dp"
             android:text="A"
-            android:textColor="#D1D5DB"
-            android:textSize="13sp"
+            android:textColor="@color/luthier_pine_subtitle"
+            android:textSize="13.5sp"
             android:textStyle="bold" />
 
         <TextView
@@ -68,8 +68,8 @@
             android:paddingLeft="8dp"
             android:paddingRight="8dp"
             android:text="B"
-            android:textColor="#D1D5DB"
-            android:textSize="13sp"
+            android:textColor="@color/luthier_pine_subtitle"
+            android:textSize="13.5sp"
             android:textStyle="bold" />
 
         <TextView
@@ -80,8 +80,8 @@
             android:paddingLeft="8dp"
             android:paddingRight="8dp"
             android:text="×"
-            android:textColor="#FCA5A5"
-            android:textSize="15sp"
+            android:textColor="#F4A89F"
+            android:textSize="16sp"
             android:textStyle="bold"
             android:visibility="gone" />
 
@@ -93,8 +93,8 @@
             android:paddingLeft="10dp"
             android:paddingRight="10dp"
             android:text="@string/immersive_metronome_short"
-            android:textColor="#D1D5DB"
-            android:textSize="13sp" />
+            android:textColor="@color/luthier_pine_subtitle"
+            android:textSize="13.5sp" />
 
         <TextView
             android:id="@+id/immersive_btn_exit"
@@ -104,8 +104,8 @@
             android:paddingLeft="10dp"
             android:paddingRight="10dp"
             android:text="@string/immersive_exit"
-            android:textColor="#FBBF24"
-            android:textSize="13sp"
+            android:textColor="@color/luthier_brass_top"
+            android:textSize="13.5sp"
             android:textStyle="bold" />
     </LinearLayout>
 </HorizontalScrollView>

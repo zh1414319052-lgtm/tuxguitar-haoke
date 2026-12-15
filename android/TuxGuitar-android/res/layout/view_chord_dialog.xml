@@ -2,6 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/luthier_spruce_canvas"
     android:padding="16dp">
 
     <LinearLayout
@@ -12,14 +13,17 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:paddingRight="6dp"
                 android:text="@string/chord_dlg_root_label"
-                android:paddingRight="8dp" />
+                android:textColor="@color/luthier_ink_secondary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
             <Spinner
                 android:id="@+id/chord_dlg_root_spinner"
@@ -30,9 +34,12 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:paddingLeft="10dp"
+                android:paddingRight="6dp"
                 android:text="@string/chord_dlg_type_label"
-                android:paddingLeft="12dp"
-                android:paddingRight="8dp" />
+                android:textColor="@color/luthier_ink_secondary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
             <Spinner
                 android:id="@+id/chord_dlg_quality_spinner"
@@ -44,15 +51,18 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:paddingRight="8dp"
                 android:text="@string/chord_dlg_name_label"
-                android:paddingRight="8dp" />
+                android:textColor="@color/luthier_ink_secondary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
             <EditText
                 android:id="@+id/chord_dlg_name_value"
@@ -60,27 +70,36 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:inputType="text"
-                android:maxLines="1" />
+                android:maxLines="1"
+                android:textColor="@color/luthier_ink_primary"
+                android:textSize="15sp" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:paddingRight="12dp"
                 android:text="@string/chord_dlg_first_fret_label"
-                android:paddingRight="12dp" />
+                android:textColor="@color/luthier_ink_secondary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
 
             <Button
                 android:id="@+id/chord_dlg_first_fret_minus"
-                android:layout_width="44dp"
-                android:layout_height="40dp"
-                android:text="-" />
+                android:layout_width="42dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_luthier_btn_secondary"
+                android:text="-"
+                android:textColor="@color/luthier_ink_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/chord_dlg_first_fret_value"
@@ -88,34 +107,52 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="1"
-                android:textSize="16sp" />
+                android:textColor="@color/luthier_pine_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
             <Button
                 android:id="@+id/chord_dlg_first_fret_plus"
-                android:layout_width="44dp"
-                android:layout_height="40dp"
-                android:text="+" />
+                android:layout_width="42dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_luthier_btn_secondary"
+                android:text="+"
+                android:textColor="@color/luthier_ink_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="@string/chord_dlg_tap_hint"
-            android:textSize="12sp"
-            android:textColor="#6B7280" />
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_luthier_card"
+            android:orientation="vertical"
+            android:padding="10dp">
 
-        <app.tuxguitar.android.view.dialog.chord.TGChordDiagramView
-            android:id="@+id/chord_dlg_diagram"
-            android:layout_width="match_parent"
-            android:layout_height="220dp"
-            android:layout_marginTop="6dp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:text="@string/chord_dlg_tap_hint"
+                android:textColor="@color/luthier_ink_muted"
+                android:textSize="12.5sp" />
+
+            <app.tuxguitar.android.view.dialog.chord.TGChordDiagramView
+                android:id="@+id/chord_dlg_diagram"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
 
         <CheckBox
             android:id="@+id/chord_dlg_diagram_only"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="@string/chord_dlg_diagram_only" />
+            android:buttonTint="@color/luthier_pine_primary"
+            android:text="@string/chord_dlg_diagram_only"
+            android:textColor="@color/luthier_ink_primary"
+            android:textSize="14sp" />
     </LinearLayout>
 </ScrollView>

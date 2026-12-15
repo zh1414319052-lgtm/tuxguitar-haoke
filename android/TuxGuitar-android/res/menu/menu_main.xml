@@ -4,20 +4,19 @@
       tools:context="app.tuxguitar.android.TGActivity" >
 
     <item
-        android:id="@+id/action_tab_keyboard_toggle"
-        android:icon="@drawable/ic_edit_white_24dp"
-        android:title="@string/action_tab_keyboard_toggle"
-        app:showAsAction="always"/>
-    <item
         android:id="@+id/action_transport_play"
-        android:icon="@drawable/ic_play_circle_outline_white_24dp"
         android:title="@string/action_transport_play"
+        app:actionLayout="@layout/view_play_menu_item"
         app:showAsAction="always"/>
     <item
         android:id="@+id/action_tempo_display"
         android:title="@string/action_change_tempo"
         app:actionLayout="@layout/view_tempo_menu_item"
         app:showAsAction="always"/>
+    <item
+        android:id="@+id/action_tab_keyboard_toggle"
+        android:title="@string/action_tab_keyboard_toggle"
+        app:showAsAction="never"/>
     <item
         android:id="@+id/action_menu_edit"
         android:title="@string/action_menu_edit"/>
@@ -51,5 +50,4 @@
     <item
         android:id="@+id/action_menu_settings"
         android:title="@string/action_menu_settings"/>
-
 </menu>

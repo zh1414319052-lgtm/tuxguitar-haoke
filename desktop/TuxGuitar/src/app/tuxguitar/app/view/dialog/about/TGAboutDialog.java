@@ -36,7 +36,7 @@ import app.tuxguitar.util.TGVersion;
 
 public class TGAboutDialog {
 
-	private static final String HAOKE_BUILD_SUFFIX = "-haoke.2-qa";
+	private static final String HAOKE_BUILD_SUFFIX = "-haoke.1";
 	private static final String PROPERTY_PREFIX = ("help.about.");
 
 	private static final float IMAGE_WIDTH = 100;
@@ -152,7 +152,16 @@ public class TGAboutDialog {
 				}
 			}
 		});
-		buttonsLayout.set(buttonHaoke, 1, 1, UITableLayout.ALIGN_LEFT, UITableLayout.ALIGN_FILL, true, false, 1, 1, 120f, 28f, null);
+		buttonsLayout.set(buttonHaoke, 1, 1, UITableLayout.ALIGN_LEFT, UITableLayout.ALIGN_FILL, false, false, 1, 1, 120f, 28f, null);
+
+		UIButton buttonUpdates = uiFactory.createButton(buttons);
+		buttonUpdates.setText(TuxGuitar.getProperty("help.check-updates"));
+		buttonUpdates.addSelectionListener(new UISelectionListener() {
+			public void onSelect(UISelectionEvent event) {
+				app.tuxguitar.app.util.TGHaokeDesktopUpdateManager.checkManually(tgContext, dialog);
+			}
+		});
+		buttonsLayout.set(buttonUpdates, 1, 2, UITableLayout.ALIGN_LEFT, UITableLayout.ALIGN_FILL, true, false, 1, 1, 140f, 28f, null);
 
 		UIButton buttonClose = uiFactory.createButton(buttons);
 		buttonClose.setDefaultButton();
@@ -162,7 +171,7 @@ public class TGAboutDialog {
 				dialog.dispose();
 			}
 		});
-		buttonsLayout.set(buttonClose, 1, 2, UITableLayout.ALIGN_RIGHT, UITableLayout.ALIGN_FILL, false, false, 1, 1, 90f, 28f, null);
+		buttonsLayout.set(buttonClose, 1, 3, UITableLayout.ALIGN_RIGHT, UITableLayout.ALIGN_FILL, false, false, 1, 1, 90f, 28f, null);
 
 		tabFolder.setSelectedIndex(0);
 

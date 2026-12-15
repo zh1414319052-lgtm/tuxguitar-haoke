@@ -1,130 +1,732 @@
+<?xml version="1.0" encoding="utf-8"?>
 <app.tuxguitar.android.view.keyboard.TGTabKeyboard xmlns:android="http://schemas.android.com/apk/res/android"
-	android:id="@+id/tgTabKeyboard"
-	android:layout_width="fill_parent"
-	android:layout_height="wrap_content"
-	style="?attr/tabKeyBoardStyle">
+    android:id="@+id/tgTabKeyboard"
+    style="?attr/tabKeyBoardStyle"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
 
-	<TableLayout xmlns:android="http://schemas.android.com/apk/res/android"
-		android:layout_width="fill_parent"
-		android:layout_height="wrap_content"
-		android:padding="4dp"
-		android:stretchColumns="1"
-		>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="3dp"
+        android:paddingBottom="10dp">
 
-		<TableRow android:gravity="center_vertical" >
-			<RelativeLayout android:gravity="left">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="4dp"
+            android:paddingRight="4dp">
+            <LinearLayout
+                android:id="@+id/tab_kb_action_undo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_luthier_action_ripple"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="46dp"
+                android:orientation="vertical"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp">
 
-				<ImageButton
-					android:id="@+id/tab_kb_button_number_7"
-					style="?attr/tabKeyBoardImageButtonKey7Style"/>
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@string/kb_action_undo"
+                    android:src="@drawable/ic_luthier_undo_24" />
 
-				<ImageButton
-					android:id="@+id/tab_kb_button_number_8"
-					android:layout_toRightOf="@+id/tab_kb_button_number_7"
-					style="?attr/tabKeyBoardImageButtonKey8Style" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:singleLine="true"
+                    android:text="@string/kb_action_undo"
+                    android:textColor="@color/luthier_ivory_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/tab_kb_action_redo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_luthier_action_ripple"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="46dp"
+                android:orientation="vertical"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp">
 
-				<ImageButton
-					android:id="@+id/tab_kb_button_number_9"
-					android:layout_toRightOf="@+id/tab_kb_button_number_8"
-					style="?attr/tabKeyBoardImageButtonKey9Style"/>
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@string/kb_action_redo"
+                    android:src="@drawable/ic_luthier_redo_24" />
 
-				<ImageButton
-					android:id="@+id/tab_kb_button_number_4"
-					android:layout_below="@+id/tab_kb_button_number_7"
-					style="?attr/tabKeyBoardImageButtonKey4Style"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:singleLine="true"
+                    android:text="@string/kb_action_redo"
+                    android:textColor="@color/luthier_ivory_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/tab_kb_action_chord"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_luthier_action_ripple"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="46dp"
+                android:orientation="vertical"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp">
 
-				<ImageButton
-					android:id="@+id/tab_kb_button_number_5"
-					android:layout_below="@+id/tab_kb_button_number_8"
-					android:layout_toRightOf="@+id/tab_kb_button_number_4"
-					style="?attr/tabKeyBoardImageButtonKey5Style"/>
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@string/kb_action_chord"
+                    android:src="@drawable/ic_luthier_chord_24" />
 
-				<ImageButton
-					android:id="@+id/tab_kb_button_number_6"
-					android:layout_below="@+id/tab_kb_button_number_9"
-					android:layout_toRightOf="@+id/tab_kb_button_number_5"
-					style="?attr/tabKeyBoardImageButtonKey6Style"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:singleLine="true"
+                    android:text="@string/kb_action_chord"
+                    android:textColor="@color/luthier_ivory_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/tab_kb_action_technique"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_luthier_action_ripple"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="46dp"
+                android:orientation="vertical"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp">
 
-				<ImageButton
-					android:id="@+id/tab_kb_button_number_1"
-					android:layout_below="@+id/tab_kb_button_number_4"
-					style="?attr/tabKeyBoardImageButtonKey1Style"/>
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@string/kb_action_technique"
+                    android:src="@drawable/ic_luthier_technique_24" />
 
-				<ImageButton
-					android:id="@+id/tab_kb_button_number_2"
-					android:layout_below="@+id/tab_kb_button_number_5"
-					android:layout_toRightOf="@+id/tab_kb_button_number_1"
-					style="?attr/tabKeyBoardImageButtonKey2Style"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:singleLine="true"
+                    android:text="@string/kb_action_technique"
+                    android:textColor="@color/luthier_ivory_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/tab_kb_button_insert"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_luthier_action_ripple"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="46dp"
+                android:orientation="vertical"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp">
 
-				<ImageButton
-					android:id="@+id/tab_kb_button_number_3"
-					android:layout_below="@+id/tab_kb_button_number_6"
-					android:layout_toRightOf="@+id/tab_kb_button_number_2"
-					style="?attr/tabKeyBoardImageButtonKey3Style"/>
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@string/kb_action_rest"
+                    android:src="@drawable/ic_luthier_rest_24" />
 
-				<ImageButton
-					android:id="@+id/tab_kb_button_insert"
-					android:layout_toRightOf="@+id/tab_kb_button_number_9"
-					style="?attr/tabKeyBoardImageButtonInsertStyle"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:singleLine="true"
+                    android:text="@string/kb_action_rest"
+                    android:textColor="@color/luthier_ivory_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/tab_kb_button_delete"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_luthier_action_ripple"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="46dp"
+                android:orientation="vertical"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp">
 
-				<ImageButton
-					android:id="@+id/tab_kb_button_delete"
-					android:layout_below="@+id/tab_kb_button_insert"
-					android:layout_toRightOf="@+id/tab_kb_button_number_6"
-					style="?attr/tabKeyBoardImageButtonDeleteStyle"/>
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@string/kb_action_delete"
+                    android:src="@drawable/ic_luthier_delete_24" />
 
-				<ImageButton
-					android:id="@+id/tab_kb_button_number_0"
-					android:layout_below="@+id/tab_kb_button_delete"
-					android:layout_toRightOf="@+id/tab_kb_button_number_3"
-					style="?attr/tabKeyBoardImageButtonKey0Style"/>
-			</RelativeLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:singleLine="true"
+                    android:text="@string/kb_action_delete"
+                    android:textColor="@color/luthier_ivory_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
 
-			<LinearLayout
-				android:gravity="center"
-				android:orientation="vertical" >
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/luthier_rosewood_divider" />
 
-				<ImageButton
-					android:id="@+id/tab_kb_button_increment_duration"
-					style="?attr/tabKeyBoardImageButtonDurationIncrementStyle"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="10dp"
+            android:paddingTop="8dp"
+            android:paddingRight="10dp"
+            android:paddingBottom="6dp">
+            <LinearLayout
+                android:id="@+id/tab_kb_dur_whole"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/luthier_dur_key_height"
+                android:layout_weight="1"
+                android:layout_marginRight="5dp"
+                android:background="@drawable/bg_luthier_dur_normal"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp">
 
-				<ImageButton
-					android:id="@+id/tab_kb_button_set_duration"
-					style="?attr/tabKeyBoardImageButtonDurationStyle" />
+                <ImageView
+                    android:id="@+id/tab_kb_dur_whole_ico"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@string/kb_dur_whole"
+                    android:src="@drawable/ic_luthier_dur_whole_24"
+                    android:tint="@color/luthier_ivory_text" />
 
-				<ImageButton
-					android:id="@+id/tab_kb_button_decrement_duration"
-					style="?attr/tabKeyBoardImageButtonDurationDecrementStyle"/>
-			</LinearLayout>
+                <TextView
+                    android:id="@+id/tab_kb_dur_whole_txt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:text="@string/kb_dur_whole"
+                    android:textColor="@color/luthier_ivory_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/tab_kb_dur_half"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/luthier_dur_key_height"
+                android:layout_weight="1"
+                android:layout_marginRight="5dp"
+                android:background="@drawable/bg_luthier_dur_normal"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp">
 
-			<GridLayout
-				android:gravity="right"
-				android:columnCount="3" >
+                <ImageView
+                    android:id="@+id/tab_kb_dur_half_ico"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@string/kb_dur_half"
+                    android:src="@drawable/ic_luthier_dur_half_24"
+                    android:tint="@color/luthier_ivory_text" />
 
-				<Space android:layout_gravity="fill" />
-				<ImageButton
-					android:id="@+id/tab_kb_button_up"
-					style="?attr/tabKeyBoardImageButtonUpStyle"/>
-				<Space android:layout_gravity="fill" />
+                <TextView
+                    android:id="@+id/tab_kb_dur_half_txt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:text="@string/kb_dur_half"
+                    android:textColor="@color/luthier_ivory_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/tab_kb_dur_quarter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/luthier_dur_key_height"
+                android:layout_weight="1"
+                android:layout_marginRight="5dp"
+                android:background="@drawable/bg_luthier_dur_normal"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp">
 
-				<ImageButton
-					android:id="@+id/tab_kb_button_left"
-					style="?attr/tabKeyBoardImageButtonLeftStyle"/>
-				<ImageButton
-					android:id="@+id/tab_kb_button_select"
-					style="?attr/tabKeyBoardImageButtonSelectStyle"/>
-				<ImageButton
-					android:id="@+id/tab_kb_button_right"
-					style="?attr/tabKeyBoardImageButtonRightStyle"/>
+                <ImageView
+                    android:id="@+id/tab_kb_dur_quarter_ico"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@string/kb_dur_quarter"
+                    android:src="@drawable/ic_luthier_dur_quarter_24"
+                    android:tint="@color/luthier_ivory_text" />
 
-				<Space android:layout_gravity="fill" />
-				<ImageButton
-					android:id="@+id/tab_kb_button_down"
-					style="?attr/tabKeyBoardImageButtonDownStyle"/>
-				<Space android:layout_gravity="fill" />
-			</GridLayout>
+                <TextView
+                    android:id="@+id/tab_kb_dur_quarter_txt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:text="@string/kb_dur_quarter"
+                    android:textColor="@color/luthier_ivory_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/tab_kb_dur_eighth"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/luthier_dur_key_height"
+                android:layout_weight="1"
+                android:layout_marginRight="5dp"
+                android:background="@drawable/bg_luthier_dur_normal"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp">
 
-		</TableRow>
+                <ImageView
+                    android:id="@+id/tab_kb_dur_eighth_ico"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@string/kb_dur_eighth"
+                    android:src="@drawable/ic_luthier_dur_eighth_24"
+                    android:tint="@color/luthier_ivory_text" />
 
-	</TableLayout>
+                <TextView
+                    android:id="@+id/tab_kb_dur_eighth_txt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:text="@string/kb_dur_eighth"
+                    android:textColor="@color/luthier_ivory_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/tab_kb_dur_sixteenth"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/luthier_dur_key_height"
+                android:layout_weight="1"
+                android:layout_marginRight="5dp"
+                android:background="@drawable/bg_luthier_dur_normal"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp">
+
+                <ImageView
+                    android:id="@+id/tab_kb_dur_sixteenth_ico"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@string/kb_dur_sixteenth"
+                    android:src="@drawable/ic_luthier_dur_sixteenth_24"
+                    android:tint="@color/luthier_ivory_text" />
+
+                <TextView
+                    android:id="@+id/tab_kb_dur_sixteenth_txt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:text="@string/kb_dur_sixteenth"
+                    android:textColor="@color/luthier_ivory_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/tab_kb_dur_dotted"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/luthier_dur_key_height"
+                android:layout_weight="1"
+                android:background="@drawable/bg_luthier_dur_normal"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp">
+
+                <ImageView
+                    android:id="@+id/tab_kb_dur_dotted_ico"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@string/kb_dur_dotted"
+                    android:src="@drawable/ic_luthier_dur_dotted_24"
+                    android:tint="@color/luthier_ivory_text" />
+
+                <TextView
+                    android:id="@+id/tab_kb_dur_dotted_txt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:text="@string/kb_dur_dotted"
+                    android:textColor="@color/luthier_ivory_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/luthier_fret_key_height"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp"
+            android:layout_marginBottom="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginRight="8dp"
+                android:layout_weight="5"
+                android:background="@drawable/bg_luthier_fret_bar"
+                android:orientation="horizontal">
+                <FrameLayout
+                    android:id="@+id/tab_kb_button_number_0"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_luthier_fret_cell_ripple"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="0"
+                        android:textColor="@color/luthier_ivory_text"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+                <View
+                    android:layout_width="2.5dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="1dp"
+                    android:layout_marginBottom="1dp"
+                    android:background="@drawable/bg_luthier_fret_wire" />
+                <FrameLayout
+                    android:id="@+id/tab_kb_button_number_1"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_luthier_fret_cell_ripple"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="1"
+                        android:textColor="@color/luthier_ivory_text"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+                <View
+                    android:layout_width="2.5dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="1dp"
+                    android:layout_marginBottom="1dp"
+                    android:background="@drawable/bg_luthier_fret_wire" />
+                <FrameLayout
+                    android:id="@+id/tab_kb_button_number_2"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_luthier_fret_cell_ripple"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="2"
+                        android:textColor="@color/luthier_ivory_text"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+                <View
+                    android:layout_width="2.5dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="1dp"
+                    android:layout_marginBottom="1dp"
+                    android:background="@drawable/bg_luthier_fret_wire" />
+                <FrameLayout
+                    android:id="@+id/tab_kb_button_number_3"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_luthier_fret_cell_ripple"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <View
+                        android:layout_width="5dp"
+                        android:layout_height="5dp"
+                        android:layout_gravity="top|center_horizontal"
+                        android:layout_marginTop="3dp"
+                        android:background="@drawable/bg_luthier_pearl_inlay" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="3"
+                        android:textColor="@color/luthier_ivory_text"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+                    <View
+                        android:layout_width="5dp"
+                        android:layout_height="5dp"
+                        android:layout_gravity="bottom|center_horizontal"
+                        android:layout_marginBottom="3dp"
+                        android:background="@drawable/bg_luthier_pearl_inlay" />
+                </FrameLayout>
+                <View
+                    android:layout_width="2.5dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="1dp"
+                    android:layout_marginBottom="1dp"
+                    android:background="@drawable/bg_luthier_fret_wire" />
+                <FrameLayout
+                    android:id="@+id/tab_kb_button_number_4"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_luthier_fret_cell_ripple"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="4"
+                        android:textColor="@color/luthier_ivory_text"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tab_kb_button_up"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.12"
+                android:background="@drawable/bg_luthier_nav_key"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="@string/kb_string_up"
+                android:textColor="@color/luthier_ivory_text"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/luthier_fret_key_height"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginRight="8dp"
+                android:layout_weight="5"
+                android:background="@drawable/bg_luthier_fret_bar"
+                android:orientation="horizontal">
+                <FrameLayout
+                    android:id="@+id/tab_kb_button_number_5"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_luthier_fret_cell_ripple"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <View
+                        android:layout_width="5dp"
+                        android:layout_height="5dp"
+                        android:layout_gravity="top|center_horizontal"
+                        android:layout_marginTop="3dp"
+                        android:background="@drawable/bg_luthier_pearl_inlay" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="5"
+                        android:textColor="@color/luthier_ivory_text"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+                    <View
+                        android:layout_width="5dp"
+                        android:layout_height="5dp"
+                        android:layout_gravity="bottom|center_horizontal"
+                        android:layout_marginBottom="3dp"
+                        android:background="@drawable/bg_luthier_pearl_inlay" />
+                </FrameLayout>
+                <View
+                    android:layout_width="2.5dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="1dp"
+                    android:layout_marginBottom="1dp"
+                    android:background="@drawable/bg_luthier_fret_wire" />
+                <FrameLayout
+                    android:id="@+id/tab_kb_button_number_6"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_luthier_fret_cell_ripple"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="6"
+                        android:textColor="@color/luthier_ivory_text"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+                <View
+                    android:layout_width="2.5dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="1dp"
+                    android:layout_marginBottom="1dp"
+                    android:background="@drawable/bg_luthier_fret_wire" />
+                <FrameLayout
+                    android:id="@+id/tab_kb_button_number_7"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_luthier_fret_cell_ripple"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <View
+                        android:layout_width="5dp"
+                        android:layout_height="5dp"
+                        android:layout_gravity="top|center_horizontal"
+                        android:layout_marginTop="3dp"
+                        android:background="@drawable/bg_luthier_pearl_inlay" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="7"
+                        android:textColor="@color/luthier_ivory_text"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+                    <View
+                        android:layout_width="5dp"
+                        android:layout_height="5dp"
+                        android:layout_gravity="bottom|center_horizontal"
+                        android:layout_marginBottom="3dp"
+                        android:background="@drawable/bg_luthier_pearl_inlay" />
+                </FrameLayout>
+                <View
+                    android:layout_width="2.5dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="1dp"
+                    android:layout_marginBottom="1dp"
+                    android:background="@drawable/bg_luthier_fret_wire" />
+                <FrameLayout
+                    android:id="@+id/tab_kb_button_number_8"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_luthier_fret_cell_ripple"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="8"
+                        android:textColor="@color/luthier_ivory_text"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+                <View
+                    android:layout_width="2.5dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="1dp"
+                    android:layout_marginBottom="1dp"
+                    android:background="@drawable/bg_luthier_fret_wire" />
+                <FrameLayout
+                    android:id="@+id/tab_kb_button_number_9"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_luthier_fret_cell_ripple"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <View
+                        android:layout_width="5dp"
+                        android:layout_height="5dp"
+                        android:layout_gravity="top|center_horizontal"
+                        android:layout_marginTop="3dp"
+                        android:background="@drawable/bg_luthier_pearl_inlay" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:text="9"
+                        android:textColor="@color/luthier_ivory_text"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+                    <View
+                        android:layout_width="5dp"
+                        android:layout_height="5dp"
+                        android:layout_gravity="bottom|center_horizontal"
+                        android:layout_marginBottom="3dp"
+                        android:background="@drawable/bg_luthier_pearl_inlay" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tab_kb_button_down"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.12"
+                android:background="@drawable/bg_luthier_nav_key"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:singleLine="true"
+                android:text="@string/kb_string_down"
+                android:textColor="@color/luthier_ivory_text"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
 </app.tuxguitar.android.view.keyboard.TGTabKeyboard>

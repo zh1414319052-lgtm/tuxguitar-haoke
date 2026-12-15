@@ -54,6 +54,7 @@ import app.tuxguitar.app.action.impl.file.TGSaveAsFileAction;
 import app.tuxguitar.app.action.impl.file.TGSaveFileAction;
 import app.tuxguitar.app.action.impl.file.TGToggleReopenLastFilesAction;
 import app.tuxguitar.app.action.impl.file.TGWriteFileAction;
+import app.tuxguitar.app.action.impl.help.TGCheckHaokeUpdatesAction;
 import app.tuxguitar.app.action.impl.help.TGHelpGoHomeAction;
 import app.tuxguitar.app.action.impl.help.TGOpenAboutDialogAction;
 import app.tuxguitar.app.action.impl.help.TGOpenDocumentationDialogAction;
@@ -596,6 +597,7 @@ public class TGActionInstaller {
 
 		installAction(new TGOpenDocumentationDialogAction(context));
 		installAction(new TGOpenAboutDialogAction(context));
+		installAction(new TGCheckHaokeUpdatesAction(context));
 		installAction(new TGHelpGoHomeAction(context));
 		
 		installAction(new TGOpenMainToolBarSettingsDialogAction(context));

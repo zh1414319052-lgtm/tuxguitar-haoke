@@ -1,6 +1,7 @@
 package app.tuxguitar.app.view.menu.impl;
 
 import app.tuxguitar.app.TuxGuitar;
+import app.tuxguitar.app.action.impl.help.TGCheckHaokeUpdatesAction;
 import app.tuxguitar.app.action.impl.help.TGHelpGoHomeAction;
 import app.tuxguitar.app.action.impl.help.TGOpenAboutDialogAction;
 import app.tuxguitar.app.action.impl.help.TGOpenDocumentationDialogAction;
@@ -14,6 +15,7 @@ public class HelpMenuItem extends TGMenuItem{
 
 	private UIMenuSubMenuItem helpMenuItem;
 	private UIMenuActionItem doc;
+	private UIMenuActionItem checkUpdates;
 	private UIMenuActionItem about;
 	private UIMenuActionItem goHome;
 
@@ -25,6 +27,10 @@ public class HelpMenuItem extends TGMenuItem{
 		//--DOC--
 		this.doc = this.helpMenuItem.getMenu().createActionItem();
 		this.doc.addSelectionListener(this.createActionProcessor(TGOpenDocumentationDialogAction.NAME));
+
+		//--CHECK HAOKE UPDATES--
+		this.checkUpdates = this.helpMenuItem.getMenu().createActionItem();
+		this.checkUpdates.addSelectionListener(this.createActionProcessor(TGCheckHaokeUpdatesAction.NAME));
 
 		//--ABOUT--
 		this.about = this.helpMenuItem.getMenu().createActionItem();
@@ -41,6 +47,7 @@ public class HelpMenuItem extends TGMenuItem{
 	public void loadProperties(){
 		this.setMenuItemTextAndAccelerator(this.helpMenuItem, "help", null);
 		this.setMenuItemTextAndAccelerator(this.doc, "help.doc", TGOpenDocumentationDialogAction.NAME);
+		this.setMenuItemTextAndAccelerator(this.checkUpdates, "help.check-updates", TGCheckHaokeUpdatesAction.NAME);
 		this.setMenuItemTextAndAccelerator(this.about, "help.about", TGOpenAboutDialogAction.NAME);
 		this.setMenuItemTextAndAccelerator(this.goHome, "help.goHome", TGHelpGoHomeAction.NAME);
 	}

@@ -41,8 +41,8 @@ android {
 		targetSdkVersion 35
 		multiDexEnabled true
 		// Format:  yyMMddNN (monotonic Haoke build sequence above upstream 26102300)
-		versionCode 26121502
-		versionName "2.1.1-haoke.2-qa"
+		versionCode 26121503
+		versionName "2.1.1-haoke.1"
 		manifestPlaceholders = [
 			assetsAuthority: "app.tuxguitar.android.assets.demo-songs"
 		]
@@ -54,9 +54,24 @@ android {
 		]
 	}
 
+	signingConfigs {
+		release {
+			def storeFilePath = System.getenv("TG_RELEASE_STORE_FILE")
+			if (storeFilePath) {
+				storeFile file(storeFilePath)
+				storePassword System.getenv("TG_RELEASE_STORE_PASSWORD")
+				keyAlias System.getenv("TG_RELEASE_KEY_ALIAS")
+				keyPassword System.getenv("TG_RELEASE_KEY_PASSWORD")
+			}
+		}
+	}
+
 	buildTypes {
 		release {
 			zipAlignEnabled true
+			if (System.getenv("TG_RELEASE_STORE_FILE")) {
+				signingConfig signingConfigs.release
+			}
 		}
 		qa {
 			initWith debug

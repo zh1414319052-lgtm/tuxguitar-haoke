@@ -559,4 +559,32 @@
 	<string name="haoke_recovery_message">检测到上次异常退出留下的未保存曲谱草稿，是否立即恢复？</string>
 	<string name="haoke_recovery_restore">恢复草稿</string>
 	<string name="haoke_recovery_discard">丢弃</string>
+
+    <string name="practice_metronome_label">节拍器 %1$d%%</string>
+    <string name="practice_dark_canvas_cd">切换深色谱面</string>
+    <string name="practice_immersive_cd">沉浸看谱模式</string>
+    <string name="practice_track_subtitle">音轨 %1$d · %2$s</string>
+    <string name="kb_action_undo">撤销</string>
+    <string name="kb_action_redo">重做</string>
+    <string name="kb_action_chord">和弦</string>
+    <string name="kb_action_technique">技巧</string>
+    <string name="kb_action_rest">休止</string>
+    <string name="kb_action_delete">删除</string>
+    <string name="kb_dur_whole">全</string>
+    <string name="kb_dur_half">二分</string>
+    <string name="kb_dur_quarter">四分</string>
+    <string name="kb_dur_eighth">八分</string>
+    <string name="kb_dur_sixteenth">十六分</string>
+    <string name="kb_dur_dotted">附点</string>
+    <string name="kb_string_up">弦↑</string>
+    <string name="kb_string_down">弦↓</string>
+    <string name="preferences_about_check_updates_title">检查浩科版更新</string>
+    <string name="preferences_about_check_updates_summary">校验官方签名更新元数据并前往查看新版本</string>
+    <string name="haoke_update_checking">正在检查浩科版更新…</string>
+    <string name="haoke_update_up_to_date">当前已是最新版本（%1$s）</string>
+    <string name="haoke_update_unavailable">暂未获取到已签名的更新信息，请稍后重试或访问浩科工具站。</string>
+    <string name="haoke_update_dialog_title">发现浩科优化版新版本 %1$s</string>
+    <string name="haoke_update_open_page">前往查看</string>
+    <string name="haoke_update_later">稍后提醒</string>
+    <string name="haoke_update_ignore">忽略此版本</string>
 </resources>

@@ -1,8 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Palette: Acoustic Luthier Craft (Style D) · Font: System Noto Sans CJK (SIL OFL 1.1, commercial-safe) -->
 <resources>
-    <color name="darkestColor">#000000</color>
-    <color name="darkColor">#3a3a3a</color>
-    <color name="mediumColor">#6a6a6a</color>
-    <color name="lightColor">#aaaaaa</color>
-    <color name="lightestColor">#ffffff</color>
+    <!-- Legacy mapped semantic colors (Drawer / Channel list harmonized to Style D) -->
+    <color name="darkestColor">#F4F0E8</color>
+    <color name="darkColor">#2C211D</color>
+    <color name="mediumColor">#1E4D3B</color>
+    <color name="lightColor">#D8CEBC</color>
+    <color name="lightestColor">#FAF7F1</color>
+
+    <!-- Acoustic Luthier Craft Tokens -->
+    <color name="luthier_icon_bg">#1E4D3B</color>
+    <color name="luthier_pine_status">#193E2F</color>
+    <color name="luthier_pine_primary">#1E4D3B</color>
+    <color name="luthier_pine_primary_deep">#163B2D</color>
+    <color name="luthier_pine_selected">#2D6A4F</color>
+    <color name="luthier_pine_pill_bg">#265B46</color>
+    <color name="luthier_pine_pill_stroke">#648C7B</color>
+    <color name="luthier_pine_subtitle">#B7D5C6</color>
+
+    <color name="luthier_brass_top">#D49E44</color>
+    <color name="luthier_brass_primary">#C58F36</color>
+    <color name="luthier_brass_bottom">#B27C28</color>
+    <color name="luthier_brass_border">#DFB05A</color>
+    <color name="luthier_brass_highlight">#33C58F36</color>
+
+    <color name="luthier_sand_strip_bg">#EAE2D3</color>
+    <color name="luthier_sand_divider">#D4C9B6</color>
+    <color name="luthier_sand_pill_bg">#F4EFE4</color>
+    <color name="luthier_sand_pill_stroke">#CFC4B0</color>
+    <color name="luthier_sand_pill_pressed">#E2D8C6</color>
+
+    <color name="luthier_spruce_canvas">#F4F0E8</color>
+    <color name="luthier_spruce_card">#FAF7F1</color>
+    <color name="luthier_spruce_border">#D8CEBC</color>
+
+    <color name="luthier_ink_primary">#1F1B18</color>
+    <color name="luthier_ink_secondary">#5E5347</color>
+    <color name="luthier_ink_muted">#8E8274</color>
+    <color name="luthier_measure_red">#A63D2F</color>
+
+    <color name="luthier_rosewood_panel">#2C211D</color>
+    <color name="luthier_rosewood_bottom">#221814</color>
+    <color name="luthier_rosewood_divider">#3E302A</color>
+    <color name="luthier_rosewood_key_top">#4D3A30</color>
+    <color name="luthier_rosewood_key_bottom">#3D2E27</color>
+    <color name="luthier_rosewood_key_stroke">#6B5549</color>
+    <color name="luthier_rosewood_dur_bg">#352822</color>
+    <color name="luthier_rosewood_dur_stroke">#58453C</color>
+    <color name="luthier_rosewood_nav_bg">#43332C</color>
+
+    <color name="luthier_ivory_text">#F5EFE4</color>
+    <color name="luthier_ivory_muted">#DDD4C5</color>
+    <color name="luthier_pearl_inlay">#EAE2D3</color>
 </resources>

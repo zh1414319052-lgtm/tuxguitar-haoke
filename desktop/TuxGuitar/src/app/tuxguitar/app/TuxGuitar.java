@@ -208,6 +208,7 @@ public class TuxGuitar {
 		if(config.getBooleanValue(TGConfigKeys.SHOW_MARKERS)){
 			new TGActionProcessor(this.context, TGToggleMarkerListAction.NAME).process();
 		}
+		app.tuxguitar.app.util.TGHaokeDesktopUpdateManager.scheduleQuietStartupCheck(this.context);
 	}
 
 	public TGTableViewer getTable(){
