@@ -36,7 +36,7 @@ import app.tuxguitar.util.TGVersion;
 
 public class TGAboutDialog {
 
-	private static final String HAOKE_BUILD_SUFFIX = "-haoke.1-qa";
+	private static final String HAOKE_BUILD_SUFFIX = "-haoke.2-qa";
 	private static final String PROPERTY_PREFIX = ("help.about.");
 
 	private static final float IMAGE_WIDTH = 100;

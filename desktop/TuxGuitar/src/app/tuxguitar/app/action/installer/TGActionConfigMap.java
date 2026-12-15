@@ -43,6 +43,7 @@ import app.tuxguitar.app.action.impl.file.TGCustomTemplateSelectAction;
 import app.tuxguitar.app.action.impl.file.TGExitAction;
 import app.tuxguitar.app.action.impl.file.TGExportSongAction;
 import app.tuxguitar.app.action.impl.file.TGImportSongAction;
+import app.tuxguitar.app.action.impl.file.TGOpenBackingTrackDialogAction;
 import app.tuxguitar.app.action.impl.file.TGOpenFileAction;
 import app.tuxguitar.app.action.impl.file.TGOpenURLAction;
 import app.tuxguitar.app.action.impl.file.TGPrintAction;
@@ -50,6 +51,7 @@ import app.tuxguitar.app.action.impl.file.TGPrintPreviewAction;
 import app.tuxguitar.app.action.impl.file.TGReadURLAction;
 import app.tuxguitar.app.action.impl.file.TGSaveAsFileAction;
 import app.tuxguitar.app.action.impl.file.TGSaveFileAction;
+import app.tuxguitar.app.action.impl.file.TGToggleReopenLastFilesAction;
 import app.tuxguitar.app.action.impl.file.TGWriteFileAction;
 import app.tuxguitar.app.action.impl.help.TGHelpGoHomeAction;
 import app.tuxguitar.app.action.impl.help.TGOpenAboutDialogAction;
@@ -71,6 +73,7 @@ import app.tuxguitar.app.action.impl.layout.TGSetPageLayoutAction;
 import app.tuxguitar.app.action.impl.layout.TGSetScoreEnabledAction;
 import app.tuxguitar.app.action.impl.layout.TGSetTablatureEnabledAction;
 import app.tuxguitar.app.action.impl.layout.TGToggleContinuousScrollingAction;
+import app.tuxguitar.app.action.impl.layout.TGToggleDarkCanvasAction;
 import app.tuxguitar.app.action.impl.layout.TGToggleHighlightPlayedBeatAction;
 import app.tuxguitar.app.action.impl.marker.TGGoFirstMarkerAction;
 import app.tuxguitar.app.action.impl.marker.TGGoLastMarkerAction;
@@ -112,17 +115,21 @@ import app.tuxguitar.app.action.impl.tools.TGOpenTransposeDialogAction;
 import app.tuxguitar.app.action.impl.tools.TGSelectScaleAction;
 import app.tuxguitar.app.action.impl.tools.TGToggleBrowserAction;
 import app.tuxguitar.app.action.impl.tools.TGTransposeAction;
+import app.tuxguitar.app.action.impl.track.TGApplyCapoAction;
 import app.tuxguitar.app.action.impl.track.TGGoFirstTrackAction;
 import app.tuxguitar.app.action.impl.track.TGGoLastTrackAction;
 import app.tuxguitar.app.action.impl.track.TGGoNextTrackAction;
 import app.tuxguitar.app.action.impl.track.TGGoPreviousTrackAction;
 import app.tuxguitar.app.action.impl.track.TGGoToTrackAction;
+import app.tuxguitar.app.action.impl.track.TGOpenCapoDialogAction;
 import app.tuxguitar.app.action.impl.track.TGOpenTrackPropertiesDialogAction;
 import app.tuxguitar.app.action.impl.track.TGOpenTrackTuningDialogAction;
 import app.tuxguitar.app.action.impl.track.TGToggleLyricEditorAction;
 import app.tuxguitar.app.action.impl.transport.TGOpenTransportModeDialogAction;
+import app.tuxguitar.app.action.impl.transport.TGTransportClearLoopAction;
 import app.tuxguitar.app.action.impl.transport.TGTransportPlayPauseAction;
 import app.tuxguitar.app.action.impl.transport.TGTransportPlayStopAction;
+import app.tuxguitar.app.action.impl.transport.TGTransportQuickSpeedAction;
 import app.tuxguitar.app.action.impl.transport.TGTransportSetLoopEHeaderAction;
 import app.tuxguitar.app.action.impl.transport.TGTransportSetLoopSHeaderAction;
 import app.tuxguitar.app.action.impl.transport.TGTransportStopAction;
@@ -557,6 +564,8 @@ public class TGActionConfigMap extends TGActionMap<TGActionConfig> {
 		this.map(TGTransportModeAction.NAME, LOCKABLE, UPDATE_SONG_CTL);
 		this.map(TGTransportSetLoopSHeaderAction.NAME, LOCKABLE | SHORTCUT, UPDATE_SONG_CTL);
 		this.map(TGTransportSetLoopEHeaderAction.NAME, LOCKABLE | SHORTCUT, UPDATE_SONG_CTL);
+		this.map(TGTransportClearLoopAction.NAME, LOCKABLE | SHORTCUT, UPDATE_SONG_CTL);
+		this.map(TGTransportQuickSpeedAction.NAME, LOCKABLE, UPDATE_SONG_CTL);
 
 		//marker actions
 		this.map(TGUpdateMarkerAction.NAME, LOCKABLE, new TGUpdateModifiedMarkerController(), new TGUndoableMarkerGenericController());
@@ -579,6 +588,7 @@ public class TGActionConfigMap extends TGActionMap<TGActionConfig> {
 		this.map(TGSetChordDiagramEnabledAction.NAME, LOCKABLE | SHORTCUT, UPDATE_SONG_CTL);
 		this.map(TGToggleHighlightPlayedBeatAction.NAME, LOCKABLE | SHORTCUT, UPDATE_SONG_CTL);
 		this.map(TGToggleContinuousScrollingAction.NAME, LOCKABLE | SHORTCUT);
+		this.map(TGToggleDarkCanvasAction.NAME, LOCKABLE | SYNC_THREAD | SHORTCUT, UPDATE_SONG_CTL);
 
 		this.map(TGSetLayoutScaleAction.NAME, LOCKABLE | SYNC_THREAD, UPDATE_SONG_CTL);
 		this.map(TGSetLayoutScaleIncrementAction.NAME, LOCKABLE | SHORTCUT | SYNC_THREAD, UPDATE_SONG_CTL);
@@ -632,6 +642,9 @@ public class TGActionConfigMap extends TGActionMap<TGActionConfig> {
 		this.map(TGOpenMeasurePasteDialogAction.NAME, LOCKABLE | SYNC_THREAD |DISABLE_ON_PLAY | SHORTCUT);
 		this.map(TGOpenTrackTuningDialogAction.NAME, LOCKABLE | SYNC_THREAD |DISABLE_ON_PLAY | SHORTCUT);
 		this.map(TGOpenTrackPropertiesDialogAction.NAME, LOCKABLE | SYNC_THREAD |DISABLE_ON_PLAY | SHORTCUT);
+		this.map(TGOpenCapoDialogAction.NAME, LOCKABLE | SYNC_THREAD | DISABLE_ON_PLAY | SHORTCUT);
+		this.map(TGApplyCapoAction.NAME, LOCKABLE | DISABLE_ON_PLAY, UPDATE_SONG_CTL, UNDOABLE_TRACK_GENERIC);
+		this.map(TGOpenBackingTrackDialogAction.NAME, LOCKABLE | SYNC_THREAD | DISABLE_ON_PLAY | SHORTCUT);
 		this.map(TGOpenScaleDialogAction.NAME, LOCKABLE | SYNC_THREAD |SHORTCUT);
 		this.map(TGOpenURLAction.NAME, LOCKABLE | SYNC_THREAD |SHORTCUT);
 		this.map(TGCustomTemplateSelectAction.NAME, LOCKABLE | SYNC_THREAD);
@@ -654,6 +667,7 @@ public class TGActionConfigMap extends TGActionMap<TGActionConfig> {
 		this.map(TGOpenAboutDialogAction.NAME, LOCKABLE | SYNC_THREAD |SHORTCUT);
 		this.map(TGHelpGoHomeAction.NAME, LOCKABLE | SYNC_THREAD |SHORTCUT);
 		this.map(TGOpenMainToolBarSettingsDialogAction.NAME, LOCKABLE | SYNC_THREAD | DISABLE_ON_PLAY);
+		this.map(TGToggleReopenLastFilesAction.NAME, LOCKABLE | SYNC_THREAD);
 	}
 
 	private void map(String actionId, int flags) {

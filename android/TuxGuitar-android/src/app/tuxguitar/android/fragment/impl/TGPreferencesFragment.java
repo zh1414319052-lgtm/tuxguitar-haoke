@@ -161,7 +161,7 @@ public class TGPreferencesFragment extends PreferenceFragmentCompat implements S
 			} catch (Throwable ignored) {
 			}
 		}
-		return "2.1.1-haoke.1-qa";
+		return "2.1.1-haoke.2-qa";
 	}
 
 	private void openExternalUrl(String url) {

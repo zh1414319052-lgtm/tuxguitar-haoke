@@ -10,8 +10,8 @@
   "upstreamRepo": "https://github.com/helge17/tuxguitar",
   "upstreamVersion": "2.1.1",
   "license": "LGPL-2.1-only",
-  "haokeVersion": "2.1.1-haoke.1-qa",
-  "androidVersionCode": 26121501,
+  "haokeVersion": "2.1.1-haoke.2-qa",
+  "androidVersionCode": 26121502,
   "androidQaApplicationId": "app.tuxguitar.android.application.qa",
   "androidFormalApplicationId": "app.tuxguitar.android.application",
   "targetPlatforms": [
@@ -23,24 +23,24 @@
   "deliveryRootMacos": "/Volumes/Home1/D/浩科软件优化/塔克斯吉他谱编辑器_TuxGuitar",
   "artifacts": {
     "windows_x64_qa": {
-      "fileName": "塔克斯吉他谱编辑器_2.1.1-haoke.1-qa_Windows_x64_QA.zip",
-      "bytes": 123028443,
-      "sha256": "ff544f47da08ca8fd4cf2153ca7f1cb0d453b1e4ca72e71df2163da906c75209"
+      "fileName": "塔克斯吉他谱编辑器_2.1.1-haoke.2-qa_Windows_x64_QA.zip",
+      "bytes": 123122567,
+      "sha256": "bc9f2402120251c0d3dce848321b1f849ab06b2257e1fd96c5b1e0020c4d8905"
     },
     "android_qa": {
-      "fileName": "塔克斯吉他谱编辑器_2.1.1-haoke.1-qa_Android_QA.apk",
-      "bytes": 18893702,
-      "sha256": "c15013a00b4b576a9bb104715592025239c2124e70d0f66a40fd68ad03ba331e"
+      "fileName": "塔克斯吉他谱编辑器_2.1.1-haoke.2-qa_Android_QA.apk",
+      "bytes": 18926066,
+      "sha256": "850994b2685457dc17eb77ec84733e575c2b17f124b89bdd4dd2b67680bac341"
     },
     "macos_arm64_qa": {
-      "fileName": "塔克斯吉他谱编辑器_2.1.1-haoke.1-qa_macOS_arm64_QA.app.tar.gz",
-      "bytes": 124853159,
-      "sha256": "cff145ec1a27ee7acc9fcfecc09d6d8784b9f0ebbe765a4142170aaa928460f2"
+      "fileName": "塔克斯吉他谱编辑器_2.1.1-haoke.2-qa_macOS_arm64_QA.app.tar.gz",
+      "bytes": 124903180,
+      "sha256": "311e6e348dac0d087c6dd0e8aed4ca31d2ee6f2f0f50668be42939b35a4734d6"
     },
     "macos_x64_qa": {
-      "fileName": "塔克斯吉他谱编辑器_2.1.1-haoke.1-qa_macOS_x64_QA.app.tar.gz",
-      "bytes": 118719401,
-      "sha256": "3562e21ad15b16d850474827a8015799ca480c78f175272aff3b3e6fbabb6ce"
+      "fileName": "塔克斯吉他谱编辑器_2.1.1-haoke.2-qa_macOS_x64_QA.app.tar.gz",
+      "bytes": 118765356,
+      "sha256": "fd763534228ddba6168fd998b0b94d47f43c4b90dcbf72f8998b13093224da43"
     }
   },
   "updatedAt": "2026-12-15"

@@ -2,6 +2,7 @@ package app.tuxguitar.app.action.impl.system;
 
 import app.tuxguitar.action.TGActionContext;
 import app.tuxguitar.app.TuxGuitar;
+import app.tuxguitar.app.helper.TGAutoRecoveryManager;
 import app.tuxguitar.app.system.config.TGConfigKeys;
 import app.tuxguitar.app.system.icons.TGSkinManager;
 import app.tuxguitar.app.ui.TGApplication;
@@ -61,6 +62,8 @@ public class TGDisposeAction extends TGActionBase {
 		config.setValue(TGConfigKeys.HEIGHT, tgWindow.getWindow().getBounds().getHeight());
 		config.setValue(TGConfigKeys.EDITOR_MOUSE_MODE,TablatureEditor.getInstance(getContext()).getTablature().getEditorKit().getMouseMode());
 		config.setValue(TGConfigKeys.MATRIX_GRIDS,TuxGuitar.getInstance().getMatrixEditor().getGrids());
+		config.setValue(TGConfigKeys.METRONOME_VOLUME, MidiPlayer.getInstance(getContext()).getMetronomeVolume());
+		TGAutoRecoveryManager.getInstance(getContext()).onCleanExit();
 
 		TuxGuitar.getInstance().getConfig().save();
 	}

@@ -6,6 +6,8 @@ import app.tuxguitar.ui.resource.UIFontModel;
 
 public class TGSongViewStyles extends TGLayoutStyles {
 
+	private boolean darkCanvas;
+
 	public TGSongViewStyles() {
 		this.setBufferEnabled(false);
 
@@ -52,15 +54,41 @@ public class TGSongViewStyles extends TGLayoutStyles {
 		this.setGraceFont( new UIFontModel("sans-serif", 6 , false , false )  );
 		this.setChordFont( new UIFontModel("sans-serif", 8 , false , false )  );
 		this.setChordFretFont( new UIFontModel("sans-serif", 8 , false , false )  );
-		this.setForegroundColor( new UIColorModel(0, 0, 0 ));
-		this.setBackgroundColor( new UIColorModel(255, 255, 255 ));
-		this.setLineColor( new UIColorModel(200,200,200 ));
-		this.setLineColorInvalid( new UIColorModel(205,0,0 ));
-		this.setScoreNoteColor( new UIColorModel(105, 105, 105 ) );
-		this.setTabNoteColor( new UIColorModel(105, 105, 105 ) );
-		this.setPlayNoteColor( new UIColorModel(255, 0, 0 ) );
-		this.setLoopSMarkerColor( new UIColorModel(0, 0, 0 ) );
-		this.setLoopEMarkerColor( new UIColorModel(0, 0, 0 ) );
-		this.setMeasureNumberColor( new UIColorModel(255, 0, 0 ) );
+		this.applyPalette(false);
+	}
+
+	public boolean isDarkCanvas() {
+		return this.darkCanvas;
+	}
+
+	public void applyPalette(boolean darkCanvas) {
+		this.darkCanvas = darkCanvas;
+		if (darkCanvas) {
+			this.setForegroundColor(new UIColorModel(229, 233, 240));
+			this.setBackgroundColor(new UIColorModel(30, 33, 39));
+			this.setBackgroundColorPlaying(new UIColorModel(41, 49, 66));
+			this.setLineColor(new UIColorModel(85, 96, 112));
+			this.setLineColorInvalid(new UIColorModel(248, 113, 113));
+			this.setScoreNoteColor(new UIColorModel(216, 222, 233));
+			this.setTabNoteColor(new UIColorModel(237, 242, 247));
+			this.setPlayNoteColor(new UIColorModel(251, 113, 133));
+			this.setSelectionColor(new UIColorModel(59, 130, 246));
+			this.setLoopSMarkerColor(new UIColorModel(52, 211, 153));
+			this.setLoopEMarkerColor(new UIColorModel(248, 113, 113));
+			this.setMeasureNumberColor(new UIColorModel(251, 191, 36));
+		} else {
+			this.setForegroundColor(new UIColorModel(0, 0, 0));
+			this.setBackgroundColor(new UIColorModel(255, 255, 255));
+			this.setBackgroundColorPlaying(new UIColorModel(255, 242, 242));
+			this.setLineColor(new UIColorModel(200, 200, 200));
+			this.setLineColorInvalid(new UIColorModel(205, 0, 0));
+			this.setScoreNoteColor(new UIColorModel(105, 105, 105));
+			this.setTabNoteColor(new UIColorModel(105, 105, 105));
+			this.setPlayNoteColor(new UIColorModel(255, 0, 0));
+			this.setSelectionColor(new UIColorModel(116, 152, 208));
+			this.setLoopSMarkerColor(new UIColorModel(42, 165, 42));
+			this.setLoopEMarkerColor(new UIColorModel(165, 42, 42));
+			this.setMeasureNumberColor(new UIColorModel(255, 0, 0));
+		}
 	}
 }

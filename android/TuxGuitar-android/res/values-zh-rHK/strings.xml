@@ -535,4 +535,28 @@
 	<string name="preferences_about_upstream_summary">https://www.tuxguitar.app/ · 原作者：Julián Casadesús、guiv42、helge17（LGPL-2.1）</string>
 	<string name="preferences_about_browser_error">无法自动打开外部浏览器，请手动访问 %1$s</string>
 
+
+	<!-- Haoke 2.1.1-haoke.2-qa features -->
+	<string name="action_transport_metronome_volume">节拍器音量...</string>
+	<string name="action_transport_quick_speed">快捷倍速播放...</string>
+	<string name="action_transport_clear_loop">清除 AB 循环</string>
+	<string name="transport_quick_speed_title">快捷倍速播放</string>
+	<string name="transport_metronome_volume_title">节拍器音量</string>
+	<string name="action_view_dark_canvas">夜间护眼深色谱面</string>
+	<string name="action_view_immersive_mode">沉浸看谱模式</string>
+	<string name="action_change_chord">插入 / 编辑和弦...</string>
+	<string name="chord_dlg_title">和弦</string>
+	<string name="chord_dlg_root_label">根音：</string>
+	<string name="chord_dlg_type_label">类型：</string>
+	<string name="chord_dlg_quality_major">大三 (Major)</string>
+	<string name="chord_dlg_name_label">名称：</string>
+	<string name="chord_dlg_first_fret_label">起始品位：</string>
+	<string name="chord_dlg_tap_hint">轻触网格可设置按弦品位，轻触顶部可切换空弦(O)与哑音(X)。</string>
+	<string name="chord_dlg_diagram_only">仅插入和弦图（保留当前拍原有音符）</string>
+	<string name="immersive_metronome_short">节拍器</string>
+	<string name="immersive_exit">退出</string>
+	<string name="haoke_recovery_title">恢复未保存草稿</string>
+	<string name="haoke_recovery_message">检测到上次异常退出留下的未保存曲谱草稿，是否立即恢复？</string>
+	<string name="haoke_recovery_restore">恢复草稿</string>
+	<string name="haoke_recovery_discard">丢弃</string>
 </resources>

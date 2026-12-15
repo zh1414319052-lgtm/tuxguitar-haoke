@@ -12,6 +12,7 @@ import app.tuxguitar.app.action.impl.view.TGTogglePianoEditorAction;
 import app.tuxguitar.app.action.impl.view.TGToggleTransportDialogAction;
 import app.tuxguitar.app.document.TGDocumentListAttributes;
 import app.tuxguitar.app.document.TGDocumentListManager;
+import app.tuxguitar.app.helper.TGAutoRecoveryManager;
 import app.tuxguitar.app.synchronizer.TGSynchronizerControllerImpl;
 import app.tuxguitar.app.system.config.TGConfigKeys;
 import app.tuxguitar.app.system.config.TGConfigManager;
@@ -155,10 +156,12 @@ public class TuxGuitar {
 
 		this.startSong(url);
 		this.setInitialized(true);
+		TGAutoRecoveryManager.getInstance(this.context).start();
 	}
 
 	private void startSong(URL url){
 		TGDocumentListManager.getInstance(this.context).findCurrentDocument().setUnwanted(true);
+		TGAutoRecoveryManager autoRecovery = TGAutoRecoveryManager.getInstance(this.context);
 		if( url != null ){
 			TGActionProcessor tgActionProcessor = new TGActionProcessor(this.context, TGReadURLAction.NAME);
 			tgActionProcessor.setAttribute(TGReadURLAction.ATTRIBUTE_URL, url);
@@ -170,9 +173,10 @@ public class TuxGuitar {
 				}
 			});
 			tgActionProcessor.process();
-		} else {
+		} else if (!autoRecovery.restoreLastOpenedFiles()) {
 			this.startDefaultSong();
 		}
+		autoRecovery.promptRecoverPendingDraftsIfAny();
 	}
 
 	private void startDefaultSong() {
@@ -351,6 +355,9 @@ public class TuxGuitar {
 
 		//check midi port
 		getPlayer().openOutputPort(getConfig().getStringValue(TGConfigKeys.MIDI_PORT), true);
+
+		//restore metronome volume
+		getPlayer().setMetronomeVolume(getConfig().getIntegerValue(TGConfigKeys.METRONOME_VOLUME));
 	}
 
 	public void updateCache(final boolean updateItems){

@@ -3,6 +3,7 @@ package app.tuxguitar.android.menu.controller.impl.smart;
 import app.tuxguitar.android.R;
 import app.tuxguitar.android.activity.TGActivity;
 import app.tuxguitar.android.menu.controller.TGMenuBase;
+import app.tuxguitar.android.view.dialog.chord.TGChordDialogController;
 import app.tuxguitar.android.view.dialog.pickstroke.TGPickStrokeDialogController;
 import app.tuxguitar.android.view.dialog.stroke.TGStrokeDialogController;
 import app.tuxguitar.android.view.dialog.text.TGTextDialogController;
@@ -36,6 +37,7 @@ public class TGSelectedBeatMenu extends TGMenuBase {
 		TGNote note = TGSongViewController.getInstance(context).getCaret().getSelectedNote();
 
 		this.initializeItem(menu, R.id.action_change_tied_note, this.createActionProcessor(TGChangeTiedNoteAction.NAME), true, note != null && note.isTiedNote());
+		this.initializeItem(menu, R.id.action_change_chord, new TGChordDialogController(), true);
 		this.initializeItem(menu, R.id.action_change_text, new TGTextDialogController(), true);
 		this.initializeItem(menu, R.id.action_clean_beat, this.createActionProcessor(TGCleanBeatAction.NAME), true);
 		this.initializeItem(menu, R.id.action_move_beats_left, this.createActionProcessor(TGMoveBeatsLeftAction.NAME), true);

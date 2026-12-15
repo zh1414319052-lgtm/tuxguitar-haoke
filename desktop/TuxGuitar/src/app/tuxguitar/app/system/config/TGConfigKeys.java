@@ -134,4 +134,9 @@ public class TGConfigKeys {
 	public static final String SCROLLING_VERTICAL_MARGIN_PERCENT = "scrolling.continuous.vertical.margin-percent";
 	public static final String SCROLLING_HORIZONTAL_DISCRETE_ANTICIPATION = "scrolling.discrete.horizontal.anticipation";
 	public static final String SCROLLING_VERTICAL_DISCRETE_ANTICIPATION = "scrolling.discrete.vertical.anticipation";
+
+	public static final String STYLE_DARK_CANVAS = "style.dark-canvas";
+	public static final String METRONOME_VOLUME = "player.metronome.volume";
+	public static final String REOPEN_LAST_FILES = "haoke.reopen-last-files";
+	public static final String LAST_OPENED_FILES = "haoke.last-opened-files";
 }

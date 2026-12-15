@@ -19,6 +19,7 @@ import app.tuxguitar.song.models.TGDuration;
 import app.tuxguitar.song.models.TGMeasure;
 import app.tuxguitar.song.models.TGMeasureHeader;
 import app.tuxguitar.song.models.TGSong;
+import app.tuxguitar.ui.resource.UIColorModel;
 import app.tuxguitar.ui.resource.UIRectangle;
 import app.tuxguitar.ui.resource.UIResourceFactory;
 import app.tuxguitar.util.TGContext;
@@ -57,6 +58,7 @@ public class TGSongViewController implements TGController {
 		this.axisSelector = new TGSongViewAxisSelector(this);
 
 		this.resetCaret();
+		this.applyCaretColors(false);
 		this.resetScroll();
 		this.updateTablature();
 		this.appendListeners();
@@ -147,6 +149,37 @@ public class TGSongViewController implements TGController {
 
 	public TGLayoutStyles getStyles() {
 		return this.songStyles;
+	}
+
+	public boolean isDarkCanvas() {
+		return this.songStyles.isDarkCanvas();
+	}
+
+	public void applyDarkCanvas(boolean darkCanvas, boolean reloadNow) {
+		this.songStyles.applyPalette(darkCanvas);
+		this.applyCaretColors(darkCanvas);
+		if (reloadNow) {
+			float currentScale = this.getLayout().getScale();
+			if (currentScale <= 0f && this.getSongView() != null) {
+				currentScale = this.getSongView().getDefaultScale();
+			}
+			if (currentScale > 0f) {
+				this.getLayout().loadStyles(currentScale);
+			}
+			this.layoutPainter.refreshBuffer();
+			this.updateTablature();
+			this.redraw();
+		}
+	}
+
+	private void applyCaretColors(boolean darkCanvas) {
+		if (darkCanvas) {
+			this.caret.setColor1(new UIColorModel(96, 165, 250));
+			this.caret.setColor2(new UIColorModel(248, 113, 113));
+		} else {
+			this.caret.setColor1(new UIColorModel(20, 20, 20));
+			this.caret.setColor2(new UIColorModel(200, 10, 10));
+		}
 	}
 
 	public TGLayout getLayout() {

@@ -501,4 +501,28 @@
 	<string name="preferences_about_upstream_summary">https://www.tuxguitar.app/ · Authors: Julián Casadesús, guiv42, helge17 (LGPL-2.1)</string>
 	<string name="preferences_about_browser_error">Unable to open browser. Please visit %1$s manually.</string>
 
+
+	<!-- Haoke 2.1.1-haoke.2-qa features -->
+	<string name="action_transport_metronome_volume">Metronome volume...</string>
+	<string name="action_transport_quick_speed">Quick playback speed...</string>
+	<string name="action_transport_clear_loop">Clear A/B loop</string>
+	<string name="transport_quick_speed_title">Quick playback speed</string>
+	<string name="transport_metronome_volume_title">Metronome volume</string>
+	<string name="action_view_dark_canvas">Dark sheet canvas (eye care)</string>
+	<string name="action_view_immersive_mode">Immersive reading mode</string>
+	<string name="action_change_chord">Insert / edit chord...</string>
+	<string name="chord_dlg_title">Chord</string>
+	<string name="chord_dlg_root_label">Root:</string>
+	<string name="chord_dlg_type_label">Type:</string>
+	<string name="chord_dlg_quality_major">Major</string>
+	<string name="chord_dlg_name_label">Name:</string>
+	<string name="chord_dlg_first_fret_label">First fret:</string>
+	<string name="chord_dlg_tap_hint">Tap a fret on the grid to place a finger; tap above the nut to toggle O / X.</string>
+	<string name="chord_dlg_diagram_only">Insert chord diagram only (keep existing notes)</string>
+	<string name="immersive_metronome_short">Click</string>
+	<string name="immersive_exit">Exit</string>
+	<string name="haoke_recovery_title">Recover unsaved draft</string>
+	<string name="haoke_recovery_message">An unsaved draft from an unexpected exit was found. Restore it now?</string>
+	<string name="haoke_recovery_restore">Restore</string>
+	<string name="haoke_recovery_discard">Discard</string>
 </resources>

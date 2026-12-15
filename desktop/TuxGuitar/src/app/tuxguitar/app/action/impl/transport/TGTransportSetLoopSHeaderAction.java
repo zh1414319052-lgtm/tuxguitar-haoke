@@ -23,21 +23,25 @@ public class TGTransportSetLoopSHeaderAction extends TGActionBase {
 		if( measure != null ){
 			MidiPlayer midiPlayer = MidiPlayer.getInstance(getContext());
 			MidiPlayerMode pm = midiPlayer.getMode();
-			if( pm.isLoop() ){
-				int measureNb = pm.getLoopSHeader() != measure.getNumber() ? measure.getNumber() : -1;
-				pm.setLoopSHeader( measureNb );
-
-				TGDocument document = TGDocumentListManager.getInstance(getContext()).findCurrentDocument();
-				if ((document != null) && (document.getMidiPlayerMode() != null)){
-					document.getMidiPlayerMode().setLoopSHeader(measureNb);
+			TGDocument document = TGDocumentListManager.getInstance(getContext()).findCurrentDocument();
+			if( !pm.isLoop() ){
+				pm.setLoop(true);
+				if ((document != null) && (document.getMidiPlayerMode() != null)) {
+					document.getMidiPlayerMode().setLoop(true);
 				}
+			}
+			int measureNb = pm.getLoopSHeader() != measure.getNumber() ? measure.getNumber() : -1;
+			pm.setLoopSHeader( measureNb );
 
-				// if loop end would now be before loop start, set it to loop start
-				if (pm.getLoopEHeader() != -1 && pm.getLoopSHeader() != -1  && pm.getLoopEHeader() < measureNb) {
-					pm.setLoopEHeader(measureNb);
-					if ((document != null) && (document.getMidiPlayerMode() != null)) {
-						document.getMidiPlayerMode().setLoopEHeader(measureNb);
-					}
+			if ((document != null) && (document.getMidiPlayerMode() != null)){
+				document.getMidiPlayerMode().setLoopSHeader(measureNb);
+			}
+
+			// if loop end would now be before loop start, set it to loop start
+			if (pm.getLoopEHeader() != -1 && pm.getLoopSHeader() != -1  && pm.getLoopEHeader() < measureNb) {
+				pm.setLoopEHeader(measureNb);
+				if ((document != null) && (document.getMidiPlayerMode() != null)) {
+					document.getMidiPlayerMode().setLoopEHeader(measureNb);
 				}
 			}
 		}

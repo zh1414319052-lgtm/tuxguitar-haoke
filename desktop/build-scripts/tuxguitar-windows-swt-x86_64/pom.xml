@@ -384,12 +384,12 @@
 							<errTitle>TuxGuitar</errTitle>
 							<chdir>.</chdir>
 							<versionInfo>
-								<fileVersion>2.1.1.1</fileVersion>
-								<txtFileVersion>2.1.1-haoke.1-qa</txtFileVersion>
+								<fileVersion>2.1.1.2</fileVersion>
+								<txtFileVersion>2.1.1-haoke.2-qa</txtFileVersion>
 								<fileDescription>TuxGuitar Multitrack Tablature Editor (Haoke Community QA)</fileDescription>
 								<copyright>Copyright (C) TuxGuitar Authors (LGPL-2.1)</copyright>
-								<productVersion>2.1.1.1</productVersion>
-								<txtProductVersion>2.1.1-haoke.1-qa</txtProductVersion>
+								<productVersion>2.1.1.2</productVersion>
+								<txtProductVersion>2.1.1-haoke.2-qa</txtProductVersion>
 								<productName>TuxGuitar</productName>
 								<internalName>tuxguitar</internalName>
 								<originalFilename>tuxguitar.exe</originalFilename>

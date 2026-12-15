@@ -31,6 +31,9 @@ public class TGSongViewGestureDetector extends GestureDetector.SimpleOnGestureLi
 
 	@Override
 	public void onLongPress(MotionEvent e) {
+		if (TGImmersiveModeController.getInstance(TGApplicationUtil.findContext(this.songView)).isImmersiveMode()) {
+			return;
+		}
 		this.moveToAxisPosition(e.getX(), e.getY(), true);
 	}
 

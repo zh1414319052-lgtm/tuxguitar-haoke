@@ -30,6 +30,8 @@ import app.tuxguitar.util.singleton.TGSingletonUtil;
 public class MidiPlayer{
 
 	public static final int MAX_VOLUME = 10;
+	public static final int MAX_METRONOME_VOLUME = 100;
+	public static final int DEFAULT_METRONOME_VOLUME = 80;
 	private static final long TIMER_DELAY = 10;
 
 	private TGContext context;
@@ -49,6 +51,7 @@ public class MidiPlayer{
 	private boolean paused;
 	private boolean changeTickPosition;
 	private boolean metronomeEnabled;
+	private int metronomeVolume;
 	private int metronomeTrack;
 	private int infoTrack;
 	private int loopSHeader;
@@ -71,6 +74,7 @@ public class MidiPlayer{
 		this.context = context;
 		this.lock = new TGLock(context);
 		this.volume = MAX_VOLUME;
+		this.metronomeVolume = DEFAULT_METRONOME_VOLUME;
 		this.outputPortProviders = new ArrayList<MidiOutputPortProvider>();
 		this.sequencerProviders = new ArrayList<MidiSequencerProvider>();
 		this.tryOpenFistDevice = false;
@@ -551,6 +555,7 @@ public class MidiPlayer{
 				midiSequenceParser.setEHeader( getLoopEHeader() );
 			}
 			midiSequenceParser.setMetronomeChannelId(getPercussionChannelId());
+			midiSequenceParser.setMetronomeVolume(this.getMetronomeVolume());
 			midiSequenceParser.parse(getSequencer().createSequence(this.getSong().countTracks() + 2));
 			this.tempoMap = midiSequenceParser.getTempoMap();
 			this.timestampMap = midiSequenceParser.getTimestampMap();
@@ -806,6 +811,26 @@ public class MidiPlayer{
 
 	public boolean isMetronomeEnabled() {
 		return this.metronomeEnabled;
+	}
+
+	public int getMetronomeVolume() {
+		try {
+			this.lock();
+
+			return this.metronomeVolume;
+		} finally {
+			this.unlock();
+		}
+	}
+
+	public void setMetronomeVolume(int metronomeVolume) {
+		try {
+			this.lock();
+
+			this.metronomeVolume = Math.max(0, Math.min(MAX_METRONOME_VOLUME, metronomeVolume));
+		} finally {
+			this.unlock();
+		}
 	}
 
 	public void setMetronomeEnabled(boolean metronomeEnabled) {

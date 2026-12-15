@@ -45,4 +45,6 @@
         <include layout="@layout/view_tablature" />
     </FrameLayout>
 
+    <include layout="@layout/view_immersive_bar" />
+
 </RelativeLayout>

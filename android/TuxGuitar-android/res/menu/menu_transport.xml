@@ -14,9 +14,15 @@
         android:checkable="true"
         android:title="@string/action_transport_metronome"/>
     <item
+        android:id="@+id/action_transport_metronome_volume"
+        android:title="@string/action_transport_metronome_volume"/>
+    <item
         android:id="@+id/action_transport_count_down"
         android:checkable="true"
         android:title="@string/action_transport_count_down"/>
+    <item
+        android:id="@+id/action_transport_quick_speed"
+        android:title="@string/action_transport_quick_speed"/>
     <item
         android:id="@+id/action_transport_mode"
         android:title="@string/action_transport_mode"/>
@@ -28,6 +34,9 @@
         android:id="@+id/action_transport_set_loop_end"
         android:checkable="true"
         android:title="@string/action_transport_set_loop_end"/>
+    <item
+        android:id="@+id/action_transport_clear_loop"
+        android:title="@string/action_transport_clear_loop"/>
     <item
         android:id="@+id/action_transport_highlight_played_beat"
         android:checkable="true"

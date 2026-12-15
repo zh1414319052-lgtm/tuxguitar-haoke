@@ -13,6 +13,9 @@
         android:icon="@drawable/ic_text_white_24dp"
         android:showAsAction="always"/>
     <item
+        android:id="@+id/action_change_chord"
+        android:title="@string/action_change_chord"/>
+    <item
         android:id="@+id/action_clean_beat"
         android:title="@string/action_clean_beat"
         android:icon="@drawable/ic_delete_white_24dp"

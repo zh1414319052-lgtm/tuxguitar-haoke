@@ -47,11 +47,17 @@ public class MidiPlayerCountDown {
 								tickStart += tickLength;
 								tickIndex ++;
 								if( tickIndex <= localTickCount ){
-									this.player.getOutputTransmitter().sendNoteOn(channelId, 37, TGVelocities.DEFAULT, -1, false);
-									synchronized (timerLock) {
-										timerLock.wait( 1 );
+									int metronomeVolume = this.player.getMetronomeVolume();
+									if( metronomeVolume > 0 ){
+										int velocity = (tickIndex == 1
+												? Math.max(1, Math.min(127, Math.round((127f * metronomeVolume) / 100f)))
+												: Math.max(1, Math.min(127, Math.round((TGVelocities.DEFAULT * metronomeVolume) / 100f))));
+										this.player.getOutputTransmitter().sendNoteOn(channelId, 37, velocity, -1, false);
+										synchronized (timerLock) {
+											timerLock.wait( 1 );
+										}
+										this.player.getOutputTransmitter().sendNoteOff(channelId, 37, velocity, -1, false);
 									}
-									this.player.getOutputTransmitter().sendNoteOff(channelId, 37, TGVelocities.DEFAULT, -1, false);
 								}
 							}
 						synchronized (timerLock) {

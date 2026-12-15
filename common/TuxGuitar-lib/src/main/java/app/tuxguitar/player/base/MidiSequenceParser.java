@@ -48,6 +48,7 @@ public class MidiSequenceParser {
 	private int infoTrack;
 	private int metronomeTrack;
 	private int metronomeChannelId;
+	private int metronomeVolume;
 	private int firstTickMove;
 	private int tempoPercent;
 	private int transpose;
@@ -61,6 +62,7 @@ public class MidiSequenceParser {
 		this.songManager = songManager;
 		this.flags = flags;
 		this.tempoPercent = 100;
+		this.metronomeVolume = 80;
 		this.transpose = 0;
 		this.sHeader = -1;
 		this.eHeader = -1;
@@ -99,6 +101,14 @@ public class MidiSequenceParser {
 
 	public void setMetronomeChannelId(int metronomeChannelId) {
 		this.metronomeChannelId = metronomeChannelId;
+	}
+
+	public int getMetronomeVolume() {
+		return this.metronomeVolume;
+	}
+
+	public void setMetronomeVolume(int metronomeVolume) {
+		this.metronomeVolume = Math.max(0, Math.min(100, metronomeVolume));
 	}
 
 	public void setTempoPercent(int tempoPercent) {
@@ -343,11 +353,14 @@ public class MidiSequenceParser {
 
 	public void addMetronome(MidiSequenceHelper sh,TGMeasureHeader header, long startMove){
 		if( (this.flags & ADD_METRONOME) != 0) {
-			if( this.metronomeChannelId >= 0 ){
+			if( this.metronomeChannelId >= 0 && this.metronomeVolume > 0 ){
 				long start = (startMove + header.getStart());
 				long length = header.getTimeSignature().getDenominator().getTime();
+				int accentVelocity = Math.max(1, Math.min(127, Math.round((127f * this.metronomeVolume) / 100f)));
+				int normalVelocity = Math.max(1, Math.min(127, Math.round((TGVelocities.DEFAULT * this.metronomeVolume) / 100f)));
 				for(int i = 1; i <= header.getTimeSignature().getNumerator();i ++){
-					addNote(sh,getMetronomeTrack(),DEFAULT_METRONOME_KEY,start,length,TGVelocities.DEFAULT,this.metronomeChannelId,-1,false);
+					int velocity = (i == 1 ? accentVelocity : normalVelocity);
+					addNote(sh,getMetronomeTrack(),DEFAULT_METRONOME_KEY,start,length,velocity,this.metronomeChannelId,-1,false);
 					start += length;
 				}
 			}

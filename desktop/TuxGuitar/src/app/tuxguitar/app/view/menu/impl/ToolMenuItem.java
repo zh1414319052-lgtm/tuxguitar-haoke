@@ -5,12 +5,14 @@ import java.util.HashMap;
 import java.util.Map;
 
 import app.tuxguitar.app.TuxGuitar;
+import app.tuxguitar.app.action.impl.file.TGOpenBackingTrackDialogAction;
 import app.tuxguitar.app.action.impl.settings.TGOpenKeyBindingEditorAction;
 import app.tuxguitar.app.action.impl.settings.TGOpenPluginListDialogAction;
 import app.tuxguitar.app.action.impl.settings.TGOpenSettingsEditorAction;
 import app.tuxguitar.app.action.impl.tools.TGOpenScaleDialogAction;
 import app.tuxguitar.app.action.impl.tools.TGOpenTransposeDialogAction;
 import app.tuxguitar.app.action.impl.tools.TGToggleBrowserAction;
+import app.tuxguitar.app.action.impl.track.TGOpenCapoDialogAction;
 import app.tuxguitar.app.system.icons.TGIconManager;
 import app.tuxguitar.app.tools.custom.TGCustomTool;
 import app.tuxguitar.app.tools.custom.TGCustomToolManager;
@@ -25,6 +27,8 @@ public class ToolMenuItem extends TGMenuItem {
 	private UIMenuActionItem scale;
 	private UIMenuActionItem browser;
 	private UIMenuActionItem transpose;
+	private UIMenuActionItem capo;
+	private UIMenuActionItem backingTrack;
 	private UIMenuActionItem plugins;
 	private UIMenuActionItem config;
 	private UIMenuActionItem keyBindings;
@@ -38,6 +42,14 @@ public class ToolMenuItem extends TGMenuItem {
 		//--TRANSPOSE--
 		this.transpose = this.settingsMenuItem.getMenu().createActionItem();
 		this.transpose.addSelectionListener(this.createActionProcessor(TGOpenTransposeDialogAction.NAME));
+
+		//--CAPO--
+		this.capo = this.settingsMenuItem.getMenu().createActionItem();
+		this.capo.addSelectionListener(this.createActionProcessor(TGOpenCapoDialogAction.NAME));
+
+		//--BACKING TRACK--
+		this.backingTrack = this.settingsMenuItem.getMenu().createActionItem();
+		this.backingTrack.addSelectionListener(this.createActionProcessor(TGOpenBackingTrackDialogAction.NAME));
 
 		//--SCALE--
 		this.scale = this.settingsMenuItem.getMenu().createActionItem();
@@ -78,6 +90,8 @@ public class ToolMenuItem extends TGMenuItem {
 	public void loadProperties(){
 		setMenuItemTextAndAccelerator(this.settingsMenuItem, "tools", null);
 		setMenuItemTextAndAccelerator(this.transpose, "tools.transpose", TGOpenTransposeDialogAction.NAME);
+		setMenuItemTextAndAccelerator(this.capo, "haoke.capo.menu", TGOpenCapoDialogAction.NAME);
+		setMenuItemTextAndAccelerator(this.backingTrack, "haoke.backing-track.menu", TGOpenBackingTrackDialogAction.NAME);
 		setMenuItemTextAndAccelerator(this.scale, "tools.scale", TGOpenScaleDialogAction.NAME);
 		setMenuItemTextAndAccelerator(this.browser, "tools.browser", TGToggleBrowserAction.NAME);
 		setMenuItemTextAndAccelerator(this.plugins, "tools.plugins", TGOpenPluginListDialogAction.NAME);
@@ -99,5 +113,7 @@ public class ToolMenuItem extends TGMenuItem {
 	public void update(){
 		boolean running = TuxGuitar.getInstance().getPlayer().isRunning();
 		this.transpose.setEnabled( !running );
+		this.capo.setEnabled( !running );
+		this.backingTrack.setEnabled( !running );
 	}
 }

@@ -162,6 +162,11 @@ public class TGConfigDefaults{
 		loadProperty(properties, TGConfigKeys.SCROLLING_VERTICAL_DISCRETE_ANTICIPATION, 1);
 		loadProperty(properties, TGConfigKeys.SCROLLING_HORIZONTAL_MARGIN_PERCENT, 20);
 		loadProperty(properties, TGConfigKeys.SCROLLING_VERTICAL_MARGIN_PERCENT, 0);
+
+		loadProperty(properties, TGConfigKeys.STYLE_DARK_CANVAS, false);
+		loadProperty(properties, TGConfigKeys.METRONOME_VOLUME, 80);
+		loadProperty(properties, TGConfigKeys.REOPEN_LAST_FILES, true);
+		loadProperty(properties, TGConfigKeys.LAST_OPENED_FILES, "");
 	}
 
 	public static List<String> getKeys() {

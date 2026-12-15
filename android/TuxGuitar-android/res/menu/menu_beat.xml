@@ -17,6 +17,9 @@
         android:id="@+id/action_clean_beat"
         android:title="@string/action_clean_beat"/>
     <item
+        android:id="@+id/action_change_chord"
+        android:title="@string/action_change_chord"/>
+    <item
         android:id="@+id/action_change_text"
         android:title="@string/action_change_text"/>
     <item

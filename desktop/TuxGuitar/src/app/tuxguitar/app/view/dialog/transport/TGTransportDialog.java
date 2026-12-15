@@ -13,8 +13,13 @@ import app.tuxguitar.app.action.impl.measure.TGGoLastMeasureAction;
 import app.tuxguitar.app.action.impl.measure.TGGoNextMeasureAction;
 import app.tuxguitar.app.action.impl.measure.TGGoPreviousMeasureAction;
 import app.tuxguitar.app.action.impl.transport.TGOpenTransportModeDialogAction;
+import app.tuxguitar.app.action.impl.transport.TGTransportClearLoopAction;
 import app.tuxguitar.app.action.impl.transport.TGTransportPlayPauseAction;
+import app.tuxguitar.app.action.impl.transport.TGTransportQuickSpeedAction;
+import app.tuxguitar.app.action.impl.transport.TGTransportSetLoopEHeaderAction;
+import app.tuxguitar.app.action.impl.transport.TGTransportSetLoopSHeaderAction;
 import app.tuxguitar.app.action.impl.transport.TGTransportStopAction;
+import app.tuxguitar.app.system.config.TGConfigKeys;
 import app.tuxguitar.app.system.icons.TGColorManager;
 import app.tuxguitar.app.system.icons.TGColorManager.TGSkinnableColor;
 import app.tuxguitar.app.system.icons.TGIconManager;
@@ -27,6 +32,7 @@ import app.tuxguitar.app.view.component.tab.TablatureEditor;
 import app.tuxguitar.app.view.main.TGWindow;
 import app.tuxguitar.app.view.util.TGDialogUtil;
 import app.tuxguitar.document.TGDocumentManager;
+import app.tuxguitar.editor.action.TGActionProcessor;
 import app.tuxguitar.editor.action.transport.TGTransportCountDownAction;
 import app.tuxguitar.editor.action.transport.TGTransportMetronomeAction;
 import app.tuxguitar.editor.event.TGRedrawEvent;
@@ -37,6 +43,7 @@ import app.tuxguitar.editor.util.TGSyncProcessLocked;
 import app.tuxguitar.event.TGEvent;
 import app.tuxguitar.event.TGEventListener;
 import app.tuxguitar.player.base.MidiPlayer;
+import app.tuxguitar.player.base.MidiPlayerMode;
 import app.tuxguitar.song.managers.TGSongManager;
 import app.tuxguitar.song.models.TGDuration;
 import app.tuxguitar.song.models.TGMeasureHeader;
@@ -62,6 +69,7 @@ import app.tuxguitar.ui.widget.UILabel;
 import app.tuxguitar.ui.widget.UILayoutContainer;
 import app.tuxguitar.ui.widget.UIPanel;
 import app.tuxguitar.ui.widget.UIProgressBar;
+import app.tuxguitar.ui.widget.UIScale;
 import app.tuxguitar.ui.widget.UISpinner;
 import app.tuxguitar.ui.widget.UIToggleButton;
 import app.tuxguitar.ui.widget.UIWindow;
@@ -80,6 +88,8 @@ public class TGTransportDialog implements TGEventListener {
 			new TGSkinnableColor(COLOR_BACKGROUND, new UIColorModel(0x00, 0x00, 0x00)),
 			new TGSkinnableColor(COLOR_FOREGROUND, new UIColorModel(0x00, 0x00, 0xFF)), };
 
+	private static final int[] QUICK_SPEED_PERCENTS = new int[] { 50, 75, 90, 100 };
+
 	private TGContext context;
 	private UIWindow dialog;
 	private UILabel label;
@@ -88,6 +98,14 @@ public class TGTransportDialog implements TGEventListener {
 	private UIToggleButton countInToggle;
 	private UISpinner countInTicks;
 	private UIButton mode;
+	private UILabel quickSpeedLabel;
+	private UIToggleButton[] quickSpeedButtons;
+	private UIButton loopStartButton;
+	private UIButton loopEndButton;
+	private UIButton loopClearButton;
+	private UILabel metronomeVolumeLabel;
+	private UIScale metronomeVolumeScale;
+	private UILabel metronomeVolumeValue;
 	private UIToolBar toolBar;
 	private UIToolActionItem first;
 	private UIToolActionItem last;
@@ -119,6 +137,7 @@ public class TGTransportDialog implements TGEventListener {
 		this.dialog.setText(TuxGuitar.getProperty("transport"));
 		this.initComposites();
 		this.initToolBar();
+		this.initPracticeControls();
 		this.redrawProgress();
 
 		this.addListeners();
@@ -314,6 +333,129 @@ public class TGTransportDialog implements TGEventListener {
 		this.loadProperties();
 	}
 
+	private void initPracticeControls() {
+		UIFactory factory = this.getUIFactory();
+		UIPanel practicePanel = factory.createPanel(this.dialog, true);
+		UITableLayout panelLayout = new UITableLayout();
+		practicePanel.setLayout(panelLayout);
+
+		UITableLayout dialogLayout = (UITableLayout) this.dialog.getLayout();
+		dialogLayout.set(practicePanel, 3, 1, UITableLayout.ALIGN_FILL, UITableLayout.ALIGN_FILL, true, false);
+
+		// Row 1: Quick speed presets (50% / 75% / 90% / 100%) + AB Loop one-click controls
+		UIPanel speedLoopRow = factory.createPanel(practicePanel, false);
+		UITableLayout row1Layout = new UITableLayout(0f);
+		speedLoopRow.setLayout(row1Layout);
+		panelLayout.set(speedLoopRow, 1, 1, UITableLayout.ALIGN_FILL, UITableLayout.ALIGN_FILL, true, false);
+
+		this.quickSpeedLabel = factory.createLabel(speedLoopRow);
+		row1Layout.set(this.quickSpeedLabel, 1, 1, UITableLayout.ALIGN_LEFT, UITableLayout.ALIGN_CENTER, false, false);
+
+		this.quickSpeedButtons = new UIToggleButton[QUICK_SPEED_PERCENTS.length];
+		for (int i = 0; i < QUICK_SPEED_PERCENTS.length; i++) {
+			final int percent = QUICK_SPEED_PERCENTS[i];
+			UIToggleButton btn = factory.createToggleButton(speedLoopRow);
+			btn.setText(percent + "%");
+			btn.addSelectionListener(new UISelectionListener() {
+				@Override
+				public void onSelect(UISelectionEvent event) {
+					TGActionProcessor processor = new TGActionProcessor(TGTransportDialog.this.context, TGTransportQuickSpeedAction.NAME);
+					processor.setAttribute(TGTransportQuickSpeedAction.ATTRIBUTE_PERCENT, Integer.valueOf(percent));
+					processor.process();
+				}
+			});
+			this.quickSpeedButtons[i] = btn;
+			row1Layout.set(btn, 1, 2 + i, UITableLayout.ALIGN_FILL, UITableLayout.ALIGN_CENTER, false, false);
+		}
+
+		this.loopStartButton = factory.createButton(speedLoopRow);
+		this.loopStartButton.addSelectionListener(new TGActionProcessorListener(this.context, TGTransportSetLoopSHeaderAction.NAME));
+		row1Layout.set(this.loopStartButton, 1, 2 + QUICK_SPEED_PERCENTS.length, UITableLayout.ALIGN_FILL, UITableLayout.ALIGN_CENTER, false, false);
+
+		this.loopEndButton = factory.createButton(speedLoopRow);
+		this.loopEndButton.addSelectionListener(new TGActionProcessorListener(this.context, TGTransportSetLoopEHeaderAction.NAME));
+		row1Layout.set(this.loopEndButton, 1, 3 + QUICK_SPEED_PERCENTS.length, UITableLayout.ALIGN_FILL, UITableLayout.ALIGN_CENTER, false, false);
+
+		this.loopClearButton = factory.createButton(speedLoopRow);
+		this.loopClearButton.addSelectionListener(new TGActionProcessorListener(this.context, TGTransportClearLoopAction.NAME));
+		row1Layout.set(this.loopClearButton, 1, 4 + QUICK_SPEED_PERCENTS.length, UITableLayout.ALIGN_FILL, UITableLayout.ALIGN_CENTER, false, false);
+
+		// Row 2: Independent metronome volume slider
+		UIPanel volumeRow = factory.createPanel(practicePanel, false);
+		UITableLayout row2Layout = new UITableLayout(0f);
+		volumeRow.setLayout(row2Layout);
+		panelLayout.set(volumeRow, 2, 1, UITableLayout.ALIGN_FILL, UITableLayout.ALIGN_FILL, true, false);
+
+		this.metronomeVolumeLabel = factory.createLabel(volumeRow);
+		row2Layout.set(this.metronomeVolumeLabel, 1, 1, UITableLayout.ALIGN_LEFT, UITableLayout.ALIGN_CENTER, false, false);
+
+		this.metronomeVolumeScale = factory.createHorizontalScale(volumeRow);
+		this.metronomeVolumeScale.setMinimum(0);
+		this.metronomeVolumeScale.setMaximum(MidiPlayer.MAX_METRONOME_VOLUME);
+		this.metronomeVolumeScale.setIncrement(5);
+		this.metronomeVolumeScale.setValue(MidiPlayer.getInstance(this.context).getMetronomeVolume());
+		row2Layout.set(this.metronomeVolumeScale, 1, 2, UITableLayout.ALIGN_FILL, UITableLayout.ALIGN_CENTER, true, false);
+		row2Layout.set(this.metronomeVolumeScale, UITableLayout.MINIMUM_PACKED_WIDTH, 140f);
+
+		this.metronomeVolumeValue = factory.createLabel(volumeRow);
+		this.metronomeVolumeValue.setText(MidiPlayer.getInstance(this.context).getMetronomeVolume() + "%");
+		row2Layout.set(this.metronomeVolumeValue, 1, 3, UITableLayout.ALIGN_RIGHT, UITableLayout.ALIGN_CENTER, false, false);
+		row2Layout.set(this.metronomeVolumeValue, UITableLayout.MINIMUM_PACKED_WIDTH, 40f);
+
+		this.metronomeVolumeScale.addSelectionListener(new UISelectionListener() {
+			@Override
+			public void onSelect(UISelectionEvent event) {
+				int vol = TGTransportDialog.this.metronomeVolumeScale.getValue();
+				MidiPlayer.getInstance(TGTransportDialog.this.context).setMetronomeVolume(vol);
+				TuxGuitar.getInstance().getConfig().setValue(TGConfigKeys.METRONOME_VOLUME, vol);
+				TGTransportDialog.this.metronomeVolumeValue.setText(vol + "%");
+			}
+		});
+
+		this.updatePracticeControls();
+		this.loadPracticeProperties();
+	}
+
+	private void updatePracticeControls() {
+		if (this.quickSpeedButtons == null || this.metronomeVolumeScale == null || this.metronomeVolumeScale.isDisposed()) {
+			return;
+		}
+		MidiPlayer player = MidiPlayer.getInstance(this.context);
+		MidiPlayerMode pm = player.getMode();
+		int currentPercent = pm.getCurrentPercent();
+		boolean simpleMode = (pm.getType() == MidiPlayerMode.TYPE_SIMPLE);
+		for (int i = 0; i < QUICK_SPEED_PERCENTS.length; i++) {
+			this.quickSpeedButtons[i].setSelected(simpleMode && currentPercent == QUICK_SPEED_PERCENTS[i]);
+		}
+		int loopStart = pm.getLoopSHeader();
+		int loopEnd = pm.getLoopEHeader();
+		String labelA = TuxGuitar.getProperty("transport.quick-loop-a");
+		String labelB = TuxGuitar.getProperty("transport.quick-loop-b");
+		this.loopStartButton.setText(loopStart > 0 ? (labelA + ":" + loopStart) : labelA);
+		this.loopEndButton.setText(loopEnd > 0 ? (labelB + ":" + loopEnd) : labelB);
+		this.loopClearButton.setEnabled(pm.isLoop() || loopStart > 0 || loopEnd > 0);
+
+		int metVol = player.getMetronomeVolume();
+		if (this.metronomeVolumeScale.getValue() != metVol) {
+			this.metronomeVolumeScale.setValue(metVol);
+		}
+		this.metronomeVolumeValue.setText(metVol + "%");
+	}
+
+	private void loadPracticeProperties() {
+		if (this.quickSpeedLabel == null || this.quickSpeedLabel.isDisposed()) {
+			return;
+		}
+		this.quickSpeedLabel.setText(TuxGuitar.getProperty("transport.quick-speed") + ":");
+		this.loopStartButton.setToolTipText(TuxGuitar.getProperty("transport.set-loop-start"));
+		this.loopEndButton.setToolTipText(TuxGuitar.getProperty("transport.set-loop-end"));
+		this.loopClearButton.setText(TuxGuitar.getProperty("transport.clear-loop"));
+		this.loopClearButton.setToolTipText(TuxGuitar.getProperty("transport.clear-loop"));
+		this.metronomeVolumeLabel.setText(TuxGuitar.getProperty("transport.metronome-volume") + ":");
+		this.metronomeVolumeScale.setToolTipText(TuxGuitar.getProperty("transport.metronome-volume"));
+		this.updatePracticeControls();
+	}
+
 	public void updateItems() {
 		this.updateItems(false);
 	}
@@ -364,6 +506,7 @@ public class TGTransportDialog implements TGEventListener {
 			}
 			this.countInTicks.setEnabled(player.getCountDown().isEnabled());
 
+			this.updatePracticeControls();
 			this.redrawProgress();
 		}
 	}
@@ -380,6 +523,7 @@ public class TGTransportDialog implements TGEventListener {
 			this.mode.setToolTipText(TuxGuitar.getProperty("transport.mode"));
 			this.countInToggle.setToolTipText(TuxGuitar.getProperty("transport.count-down"));
 			this.countInTicks.setToolTipText(TuxGuitar.getProperty("transport.count-down-ticks"));
+			this.loadPracticeProperties();
 			this.loadPlayText();
 		}
 	}

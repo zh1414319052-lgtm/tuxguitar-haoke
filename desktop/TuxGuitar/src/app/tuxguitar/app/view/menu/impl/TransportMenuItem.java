@@ -2,10 +2,15 @@ package app.tuxguitar.app.view.menu.impl;
 
 import app.tuxguitar.app.TuxGuitar;
 import app.tuxguitar.app.action.impl.transport.TGOpenTransportModeDialogAction;
+import app.tuxguitar.app.action.impl.transport.TGTransportClearLoopAction;
 import app.tuxguitar.app.action.impl.transport.TGTransportPlayPauseAction;
+import app.tuxguitar.app.action.impl.transport.TGTransportQuickSpeedAction;
 import app.tuxguitar.app.action.impl.transport.TGTransportSetLoopEHeaderAction;
 import app.tuxguitar.app.action.impl.transport.TGTransportSetLoopSHeaderAction;
 import app.tuxguitar.app.action.impl.transport.TGTransportStopAction;
+import app.tuxguitar.editor.action.TGActionProcessor;
+import app.tuxguitar.ui.event.UISelectionEvent;
+import app.tuxguitar.ui.event.UISelectionListener;
 import app.tuxguitar.app.system.icons.TGIconManager;
 import app.tuxguitar.app.view.component.tab.Tablature;
 import app.tuxguitar.app.view.component.tab.TablatureEditor;
@@ -24,6 +29,8 @@ import app.tuxguitar.ui.menu.UIMenuSubMenuItem;
 
 public class TransportMenuItem extends TGMenuItem {
 
+	private static final int[] QUICK_SPEED_PERCENTS = new int[] { 50, 75, 90, 100 };
+
 	private UIMenuSubMenuItem transportMenuItem;
 
 	private UIMenuActionItem play;
@@ -31,8 +38,11 @@ public class TransportMenuItem extends TGMenuItem {
 	private UIMenuCheckableItem metronome;
 	private UIMenuCheckableItem countDown;
 	private UIMenuActionItem mode;
+	private UIMenuSubMenuItem quickSpeedMenu;
+	private UIMenuCheckableItem[] quickSpeedItems;
 	private UIMenuCheckableItem loopSHeader;
 	private UIMenuCheckableItem loopEHeader;
+	private UIMenuActionItem clearLoop;
 	private UIMenuCheckableItem highlightPlayedBeat;
 	private UIMenuCheckableItem continuousScrolling;
 
@@ -66,6 +76,24 @@ public class TransportMenuItem extends TGMenuItem {
 		this.mode = this.transportMenuItem.getMenu().createActionItem();
 		this.mode.addSelectionListener(this.createActionProcessor(TGOpenTransportModeDialogAction.NAME));
 
+		//--QUICK SPEED--
+		this.quickSpeedMenu = this.transportMenuItem.getMenu().createSubMenuItem();
+		this.quickSpeedItems = new UIMenuCheckableItem[QUICK_SPEED_PERCENTS.length];
+		for (int i = 0; i < QUICK_SPEED_PERCENTS.length; i++) {
+			final int percent = QUICK_SPEED_PERCENTS[i];
+			UIMenuCheckableItem item = this.quickSpeedMenu.getMenu().createCheckItem();
+			item.setText(percent + "%");
+			item.addSelectionListener(new UISelectionListener() {
+				@Override
+				public void onSelect(UISelectionEvent event) {
+					TGActionProcessor processor = new TGActionProcessor(findContext(), TGTransportQuickSpeedAction.NAME);
+					processor.setAttribute(TGTransportQuickSpeedAction.ATTRIBUTE_PERCENT, Integer.valueOf(percent));
+					processor.process();
+				}
+			});
+			this.quickSpeedItems[i] = item;
+		}
+
 		//--SEPARATOR--
 		this.transportMenuItem.getMenu().createSeparator();
 
@@ -76,6 +104,10 @@ public class TransportMenuItem extends TGMenuItem {
 		//--LOOP END--
 		this.loopEHeader = this.transportMenuItem.getMenu().createCheckItem();
 		this.loopEHeader.addSelectionListener(this.createActionProcessor(TGTransportSetLoopEHeaderAction.NAME));
+
+		//--CLEAR LOOP--
+		this.clearLoop = this.transportMenuItem.getMenu().createActionItem();
+		this.clearLoop.addSelectionListener(this.createActionProcessor(TGTransportClearLoopAction.NAME));
 
 		//--SEPARATOR--
 		this.transportMenuItem.getMenu().createSeparator();
@@ -98,10 +130,15 @@ public class TransportMenuItem extends TGMenuItem {
 		this.stop.setEnabled(running);
 		this.metronome.setChecked(TuxGuitar.getInstance().getPlayer().isMetronomeEnabled());
 		this.countDown.setChecked(TuxGuitar.getInstance().getPlayer().getCountDown().isEnabled());
-		this.loopSHeader.setEnabled( pm.isLoop() );
-		this.loopSHeader.setChecked( measure != null && measure.getNumber() == pm.getLoopSHeader() );
-		this.loopEHeader.setEnabled( pm.isLoop() );
-		this.loopEHeader.setChecked( measure != null && measure.getNumber() == pm.getLoopEHeader() );
+		boolean simpleMode = (pm.getType() == MidiPlayerMode.TYPE_SIMPLE);
+		for (int i = 0; i < QUICK_SPEED_PERCENTS.length; i++) {
+			this.quickSpeedItems[i].setChecked(simpleMode && pm.getCurrentPercent() == QUICK_SPEED_PERCENTS[i]);
+		}
+		this.loopSHeader.setEnabled( measure != null );
+		this.loopSHeader.setChecked( measure != null && pm.isLoop() && measure.getNumber() == pm.getLoopSHeader() );
+		this.loopEHeader.setEnabled( measure != null );
+		this.loopEHeader.setChecked( measure != null && pm.isLoop() && measure.getNumber() == pm.getLoopEHeader() );
+		this.clearLoop.setEnabled( pm.isLoop() || pm.getLoopSHeader() > 0 || pm.getLoopEHeader() > 0 );
 		Tablature tablature = TablatureEditor.getInstance(this.findContext()).getTablature();
 		int style = tablature.getViewLayout().getStyle();
 		this.highlightPlayedBeat.setChecked( (style & TGLayout.HIGHLIGHT_PLAYED_BEAT) != 0 );
@@ -116,10 +153,12 @@ public class TransportMenuItem extends TGMenuItem {
 		setMenuItemTextAndAccelerator(this.play, "transport.start", TGTransportPlayPauseAction.NAME);
 		setMenuItemTextAndAccelerator(this.stop, "transport.stop", TGTransportStopAction.NAME);
 		setMenuItemTextAndAccelerator(this.mode, "transport.mode", TGOpenTransportModeDialogAction.NAME);
+		setMenuItemTextAndAccelerator(this.quickSpeedMenu, "transport.quick-speed", null);
 		setMenuItemTextAndAccelerator(this.metronome, "transport.metronome", TGTransportMetronomeAction.NAME);
 		setMenuItemTextAndAccelerator(this.countDown, "transport.count-down", TGTransportCountDownAction.NAME);
 		setMenuItemTextAndAccelerator(this.loopSHeader, "transport.set-loop-start", TGTransportSetLoopSHeaderAction.NAME);
 		setMenuItemTextAndAccelerator(this.loopEHeader, "transport.set-loop-end", TGTransportSetLoopEHeaderAction.NAME);
+		setMenuItemTextAndAccelerator(this.clearLoop, "transport.clear-loop", TGTransportClearLoopAction.NAME);
 		setMenuItemTextAndAccelerator(this.highlightPlayedBeat, "transport.highlight-played-beat", TGToggleHighlightPlayedBeatAction.NAME);
 		setMenuItemTextAndAccelerator(this.continuousScrolling, "transport.continuous-scrolling", TGToggleContinuousScrollingAction.NAME);
 	}

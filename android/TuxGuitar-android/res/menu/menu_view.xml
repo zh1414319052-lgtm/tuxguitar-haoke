@@ -15,5 +15,13 @@
         android:id="@+id/action_view_layout_show_chord_diagram"
         android:checkable="true"
         android:title="@string/action_view_layout_show_chord_diagram"/>
+    <item
+        android:id="@+id/action_view_dark_canvas"
+        android:checkable="true"
+        android:title="@string/action_view_dark_canvas"/>
+    <item
+        android:id="@+id/action_view_immersive_mode"
+        android:checkable="true"
+        android:title="@string/action_view_immersive_mode"/>
 
 </menu>

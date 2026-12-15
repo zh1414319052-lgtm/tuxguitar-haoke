@@ -17,6 +17,7 @@ import app.tuxguitar.app.action.impl.file.TGCustomTemplateSelectAction;
 import app.tuxguitar.app.action.impl.file.TGExitAction;
 import app.tuxguitar.app.action.impl.file.TGExportSongAction;
 import app.tuxguitar.app.action.impl.file.TGImportSongAction;
+import app.tuxguitar.app.action.impl.file.TGOpenBackingTrackDialogAction;
 import app.tuxguitar.app.action.impl.file.TGOpenFileAction;
 import app.tuxguitar.app.action.impl.file.TGOpenURLAction;
 import app.tuxguitar.app.action.impl.file.TGPrintAction;
@@ -24,7 +25,9 @@ import app.tuxguitar.app.action.impl.file.TGPrintPreviewAction;
 import app.tuxguitar.app.action.impl.file.TGReadURLAction;
 import app.tuxguitar.app.action.impl.file.TGSaveAsFileAction;
 import app.tuxguitar.app.action.impl.file.TGSaveFileAction;
+import app.tuxguitar.app.action.impl.file.TGToggleReopenLastFilesAction;
 import app.tuxguitar.app.helper.TGFileHistory;
+import app.tuxguitar.app.system.config.TGConfigKeys;
 import app.tuxguitar.app.system.icons.TGIconManager;
 import app.tuxguitar.app.view.menu.TGMenuItem;
 import app.tuxguitar.editor.action.file.TGLoadTemplateAction;
@@ -39,6 +42,7 @@ import app.tuxguitar.io.base.TGSongReader;
 import app.tuxguitar.io.base.TGSongWriter;
 import app.tuxguitar.ui.menu.UIMenu;
 import app.tuxguitar.ui.menu.UIMenuActionItem;
+import app.tuxguitar.ui.menu.UIMenuCheckableItem;
 import app.tuxguitar.ui.menu.UIMenuSubMenuItem;
 import app.tuxguitar.util.TGUserFileUtils;
 
@@ -58,10 +62,12 @@ public class FileMenuItem extends TGMenuItem {
 	private UIMenuActionItem closeAll;
 	private UIMenuSubMenuItem importItem;
 	private UIMenuSubMenuItem exportItem;
+	private UIMenuActionItem exportBackingTrack;
 	private UIMenuActionItem printPreview;
 	private UIMenuActionItem print;
 	private UIMenuSubMenuItem historyItem;
 	private UIMenuActionItem[] historyFiles;
+	private UIMenuCheckableItem reopenLastFiles;
 	private UIMenuActionItem exit;
 
 	private List<UIMenuActionItem> readerItems;
@@ -159,6 +165,10 @@ public class FileMenuItem extends TGMenuItem {
 			}
 		}
 
+		//--EXPORT BACKING TRACK--
+		this.exportBackingTrack = this.fileMenuItem.getMenu().createActionItem();
+		this.exportBackingTrack.addSelectionListener(this.createActionProcessor(TGOpenBackingTrackDialogAction.NAME));
+
 		//--SEPARATOR--
 		this.fileMenuItem.getMenu().createSeparator();
 
@@ -176,6 +186,10 @@ public class FileMenuItem extends TGMenuItem {
 		//--HISTORY--
 		this.historyItem = this.fileMenuItem.getMenu().createSubMenuItem();
 		this.updateHistoryFiles();
+
+		//--REOPEN LAST FILES--
+		this.reopenLastFiles = this.fileMenuItem.getMenu().createCheckItem();
+		this.reopenLastFiles.addSelectionListener(this.createActionProcessor(TGToggleReopenLastFilesAction.NAME));
 
 		//--SEPARATOR--
 		this.fileMenuItem.getMenu().createSeparator();
@@ -323,6 +337,7 @@ public class FileMenuItem extends TGMenuItem {
 			fileHistory.setChanged(false);
 		}
 		deleteCustomTemplate.setEnabled(TGUserFileUtils.isUserTemplateReadable());
+		this.reopenLastFiles.setChecked(TuxGuitar.getInstance().getConfig().getBooleanValue(TGConfigKeys.REOPEN_LAST_FILES));
 	}
 
 	public void loadProperties(){
@@ -338,9 +353,11 @@ public class FileMenuItem extends TGMenuItem {
 		setMenuItemTextAndAccelerator(this.closeAll, "file.close-all", TGCloseAllDocumentsAction.NAME);
 		setMenuItemTextAndAccelerator(this.save, "file.save", TGSaveFileAction.NAME);
 		setMenuItemTextAndAccelerator(this.saveAs, "file.save-as", TGSaveAsFileAction.NAME);
+		setMenuItemTextAndAccelerator(this.exportBackingTrack, "haoke.backing-track.menu", TGOpenBackingTrackDialogAction.NAME);
 		setMenuItemTextAndAccelerator(this.printPreview, "file.print-preview", TGPrintPreviewAction.NAME);
 		setMenuItemTextAndAccelerator(this.print, "file.print", TGPrintAction.NAME);
 		setMenuItemTextAndAccelerator(this.historyItem, "file.history", null);
+		setMenuItemTextAndAccelerator(this.reopenLastFiles, "file.reopen-last-files", TGToggleReopenLastFilesAction.NAME);
 		setMenuItemTextAndAccelerator(this.exit, "file.exit", TGExitAction.NAME);
 
 		if( this.importItem != null ){
@@ -383,6 +400,7 @@ public class FileMenuItem extends TGMenuItem {
 		if( this.exportItem != null ){
 			this.exportItem.setImage(TuxGuitar.getInstance().getIconManager().getFileExport());
 		}
+		this.exportBackingTrack.setImage(TuxGuitar.getInstance().getIconManager().getFileExport());
 		this.printPreview.setImage(TuxGuitar.getInstance().getIconManager().getImageByName(TGIconManager.PRINT_PREVIEW));
 		this.print.setImage(TuxGuitar.getInstance().getIconManager().getImageByName(TGIconManager.PRINT));
 		this.historyItem.setImage(TuxGuitar.getInstance().getIconManager().getFileHistory());

@@ -13,6 +13,8 @@ import app.tuxguitar.app.action.impl.layout.TGSetMultitrackViewAction;
 import app.tuxguitar.app.action.impl.layout.TGSetPageLayoutAction;
 import app.tuxguitar.app.action.impl.layout.TGSetScoreEnabledAction;
 import app.tuxguitar.app.action.impl.layout.TGSetTablatureEnabledAction;
+import app.tuxguitar.app.action.impl.layout.TGToggleDarkCanvasAction;
+import app.tuxguitar.app.system.config.TGConfigKeys;
 import app.tuxguitar.app.action.impl.view.TGOpenMainToolBarSettingsDialogAction;
 import app.tuxguitar.app.action.impl.view.TGToggleChannelsDialogAction;
 import app.tuxguitar.app.action.impl.view.TGToggleEditToolbarAction;
@@ -56,6 +58,7 @@ public class ViewMenuItem extends TGMenuItem {
 	private UIMenuCheckableItem scoreEnabled;
 	private UIMenuCheckableItem tablatureEnabled;
 	private UIMenuCheckableItem compact;
+	private UIMenuCheckableItem darkCanvas;
 	private UIMenuActionItem zoomIn;
 	private UIMenuActionItem zoomOut;
 	private UIMenuActionItem zoomReset;
@@ -131,6 +134,10 @@ public class ViewMenuItem extends TGMenuItem {
 		this.compact = this.layoutMenuItem.getMenu().createCheckItem();
 		this.compact.addSelectionListener(this.createActionProcessor(TGSetCompactViewAction.NAME));
 
+		//--DARK CANVAS--
+		this.darkCanvas = this.layoutMenuItem.getMenu().createCheckItem();
+		this.darkCanvas.addSelectionListener(this.createActionProcessor(TGToggleDarkCanvasAction.NAME));
+
 		this.layoutMenuItem.getMenu().createSeparator();
 
 		//--CHORD STYLE--
@@ -178,6 +185,7 @@ public class ViewMenuItem extends TGMenuItem {
 		this.tablatureEnabled.setChecked( (style & TGLayout.DISPLAY_TABLATURE) != 0 );
 		this.compact.setEnabled((style & TGLayout.DISPLAY_MULTITRACK) == 0 || tablature.getViewLayout().getSong().countTracks() == 1);
 		this.compact.setChecked( this.compact.isEnabled() && ((style & TGLayout.DISPLAY_COMPACT) != 0) );
+		this.darkCanvas.setChecked(TuxGuitar.getInstance().getConfig().getBooleanValue(TGConfigKeys.STYLE_DARK_CANVAS));
 		this.chordName.setChecked( (style & TGLayout.DISPLAY_CHORD_NAME) != 0 );
 		this.chordDiagram.setChecked( (style & TGLayout.DISPLAY_CHORD_DIAGRAM) != 0 );
 		this.zoomReset.setEnabled(!Tablature.DEFAULT_SCALE.equals(tablature.getScale()));
@@ -200,6 +208,7 @@ public class ViewMenuItem extends TGMenuItem {
 		setMenuItemTextAndAccelerator(this.scoreEnabled, "view.layout.score-enabled", TGSetScoreEnabledAction.NAME);
 		setMenuItemTextAndAccelerator(this.tablatureEnabled, "view.layout.tablature-enabled", TGSetTablatureEnabledAction.NAME);
 		setMenuItemTextAndAccelerator(this.compact, "view.layout.compact", TGSetCompactViewAction.NAME);
+		setMenuItemTextAndAccelerator(this.darkCanvas, "view.dark-canvas", TGToggleDarkCanvasAction.NAME);
 		setMenuItemTextAndAccelerator(this.chordMenuItem, "view.layout.chord-style", null);
 		setMenuItemTextAndAccelerator(this.chordName, "view.layout.chord-name", TGSetChordNameEnabledAction.NAME);
 		setMenuItemTextAndAccelerator(this.chordDiagram, "view.layout.chord-diagram", TGSetChordDiagramEnabledAction.NAME);

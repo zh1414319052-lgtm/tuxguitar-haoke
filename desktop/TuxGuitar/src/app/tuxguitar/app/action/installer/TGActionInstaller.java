@@ -44,6 +44,7 @@ import app.tuxguitar.app.action.impl.file.TGCustomTemplateSelectAction;
 import app.tuxguitar.app.action.impl.file.TGExitAction;
 import app.tuxguitar.app.action.impl.file.TGExportSongAction;
 import app.tuxguitar.app.action.impl.file.TGImportSongAction;
+import app.tuxguitar.app.action.impl.file.TGOpenBackingTrackDialogAction;
 import app.tuxguitar.app.action.impl.file.TGOpenFileAction;
 import app.tuxguitar.app.action.impl.file.TGOpenURLAction;
 import app.tuxguitar.app.action.impl.file.TGPrintAction;
@@ -51,6 +52,7 @@ import app.tuxguitar.app.action.impl.file.TGPrintPreviewAction;
 import app.tuxguitar.app.action.impl.file.TGReadURLAction;
 import app.tuxguitar.app.action.impl.file.TGSaveAsFileAction;
 import app.tuxguitar.app.action.impl.file.TGSaveFileAction;
+import app.tuxguitar.app.action.impl.file.TGToggleReopenLastFilesAction;
 import app.tuxguitar.app.action.impl.file.TGWriteFileAction;
 import app.tuxguitar.app.action.impl.help.TGHelpGoHomeAction;
 import app.tuxguitar.app.action.impl.help.TGOpenAboutDialogAction;
@@ -72,6 +74,7 @@ import app.tuxguitar.app.action.impl.layout.TGSetPageLayoutAction;
 import app.tuxguitar.app.action.impl.layout.TGSetScoreEnabledAction;
 import app.tuxguitar.app.action.impl.layout.TGSetTablatureEnabledAction;
 import app.tuxguitar.app.action.impl.layout.TGToggleContinuousScrollingAction;
+import app.tuxguitar.app.action.impl.layout.TGToggleDarkCanvasAction;
 import app.tuxguitar.app.action.impl.layout.TGToggleHighlightPlayedBeatAction;
 import app.tuxguitar.app.action.impl.marker.TGGoFirstMarkerAction;
 import app.tuxguitar.app.action.impl.marker.TGGoLastMarkerAction;
@@ -113,17 +116,21 @@ import app.tuxguitar.app.action.impl.tools.TGOpenTransposeDialogAction;
 import app.tuxguitar.app.action.impl.tools.TGSelectScaleAction;
 import app.tuxguitar.app.action.impl.tools.TGToggleBrowserAction;
 import app.tuxguitar.app.action.impl.tools.TGTransposeAction;
+import app.tuxguitar.app.action.impl.track.TGApplyCapoAction;
 import app.tuxguitar.app.action.impl.track.TGGoFirstTrackAction;
 import app.tuxguitar.app.action.impl.track.TGGoLastTrackAction;
 import app.tuxguitar.app.action.impl.track.TGGoNextTrackAction;
 import app.tuxguitar.app.action.impl.track.TGGoPreviousTrackAction;
 import app.tuxguitar.app.action.impl.track.TGGoToTrackAction;
+import app.tuxguitar.app.action.impl.track.TGOpenCapoDialogAction;
 import app.tuxguitar.app.action.impl.track.TGOpenTrackPropertiesDialogAction;
 import app.tuxguitar.app.action.impl.track.TGOpenTrackTuningDialogAction;
 import app.tuxguitar.app.action.impl.track.TGToggleLyricEditorAction;
 import app.tuxguitar.app.action.impl.transport.TGOpenTransportModeDialogAction;
+import app.tuxguitar.app.action.impl.transport.TGTransportClearLoopAction;
 import app.tuxguitar.app.action.impl.transport.TGTransportPlayPauseAction;
 import app.tuxguitar.app.action.impl.transport.TGTransportPlayStopAction;
+import app.tuxguitar.app.action.impl.transport.TGTransportQuickSpeedAction;
 import app.tuxguitar.app.action.impl.transport.TGTransportSetLoopEHeaderAction;
 import app.tuxguitar.app.action.impl.transport.TGTransportSetLoopSHeaderAction;
 import app.tuxguitar.app.action.impl.transport.TGTransportStopAction;
@@ -298,6 +305,8 @@ public class TGActionInstaller {
 		installAction(new TGExitAction(context));
 		installAction(new TGPrintAction(context));
 		installAction(new TGPrintPreviewAction(context));
+		installAction(new TGToggleReopenLastFilesAction(context));
+		installAction(new TGOpenBackingTrackDialogAction(context));
 
 		//edit actions
 		installAction(new TGCutAction(context));
@@ -370,6 +379,7 @@ public class TGActionInstaller {
 		installAction(new TGCopyTrackFromAction(context));
 		installAction(new TGSetTrackLyricsAction(context));
 		installAction(new TGChangeTrackPropertiesAction(context));
+		installAction(new TGApplyCapoAction(context));
 
 		//measure actions
 		installAction(new TGToggleLineBreakAction(context));
@@ -485,6 +495,8 @@ public class TGActionInstaller {
 		installAction(new TGTransportModeAction(context));
 		installAction(new TGTransportSetLoopSHeaderAction(context));
 		installAction(new TGTransportSetLoopEHeaderAction(context));
+		installAction(new TGTransportClearLoopAction(context));
+		installAction(new TGTransportQuickSpeedAction(context));
 
 		//marker actions
 		installAction(new TGUpdateMarkerAction(context));
@@ -511,6 +523,7 @@ public class TGActionInstaller {
 		installAction(new TGSetLayoutScaleResetAction(context));
 		installAction(new TGToggleHighlightPlayedBeatAction(context));
 		installAction(new TGToggleContinuousScrollingAction(context));
+		installAction(new TGToggleDarkCanvasAction(context));
 
 		//tools
 		installAction(new TGSelectScaleAction(context));
@@ -560,6 +573,7 @@ public class TGActionInstaller {
 		installAction(new TGOpenMeasurePasteDialogAction(context));
 		installAction(new TGOpenTrackTuningDialogAction(context));
 		installAction(new TGOpenTrackPropertiesDialogAction(context));
+		installAction(new TGOpenCapoDialogAction(context));
 		installAction(new TGOpenScaleDialogAction(context));
 		installAction(new TGOpenURLAction(context));
 		installAction(new TGCustomTemplateSelectAction(context));

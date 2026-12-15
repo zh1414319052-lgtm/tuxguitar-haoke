@@ -41,8 +41,8 @@ android {
 		targetSdkVersion 35
 		multiDexEnabled true
 		// Format:  yyMMddNN (monotonic Haoke build sequence above upstream 26102300)
-		versionCode 26121501
-		versionName "2.1.1-haoke.1-qa"
+		versionCode 26121502
+		versionName "2.1.1-haoke.2-qa"
 		manifestPlaceholders = [
 			assetsAuthority: "app.tuxguitar.android.assets.demo-songs"
 		]

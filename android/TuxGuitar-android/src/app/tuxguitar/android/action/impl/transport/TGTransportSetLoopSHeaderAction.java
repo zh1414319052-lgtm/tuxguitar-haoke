@@ -16,14 +16,19 @@ public class TGTransportSetLoopSHeaderAction extends TGActionBase {
 	}
 
 	protected void processAction(TGActionContext context){
-		MidiPlayerMode pm = MidiPlayer.getInstance(getContext()).getMode();
+		MidiPlayer midiPlayer = MidiPlayer.getInstance(getContext());
+		MidiPlayerMode pm = midiPlayer.getMode();
 		int caretNb =  TGSongViewController.getInstance(getContext()).getCaret().getMeasure().getNumber();
 		int measureNb = pm.getLoopSHeader() != caretNb ? caretNb : -1;
+		if (measureNb != -1 && !pm.isLoop()) {
+			pm.setLoop(true);
+		}
 		pm.setLoopSHeader(measureNb);
 
 		// if loop end would now be before loop start, set it to loop start
 		if (pm.getLoopEHeader() != -1 && pm.getLoopSHeader() != -1  && pm.getLoopEHeader() < measureNb) {
 			pm.setLoopEHeader(measureNb);
 		}
+		midiPlayer.updateLoop(true);
 	}
 }

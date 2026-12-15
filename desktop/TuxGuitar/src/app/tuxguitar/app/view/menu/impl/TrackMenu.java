@@ -15,6 +15,7 @@ import app.tuxguitar.editor.action.track.TGChangeTrackSoloAction;
 import app.tuxguitar.editor.action.track.TGChangeTrackMuteAction;
 import app.tuxguitar.app.action.impl.track.TGToggleLyricEditorAction;
 import app.tuxguitar.app.system.icons.TGIconManager;
+import app.tuxguitar.app.action.impl.track.TGOpenCapoDialogAction;
 import app.tuxguitar.app.action.impl.track.TGOpenTrackPropertiesDialogAction;
 import app.tuxguitar.graphics.control.TGTrackImpl;
 import app.tuxguitar.ui.menu.UIMenu;
@@ -36,6 +37,7 @@ public class TrackMenu extends TGMenuItem {
 	private UIMenuCheckableItem changeSolo;
 	private UIMenuCheckableItem changeMute;
 	private UIMenuActionItem lyrics;
+	private UIMenuActionItem capo;
 	private UIMenuActionItem properties;
 
 	public TrackMenu(UIMenu menu) {
@@ -108,6 +110,10 @@ public class TrackMenu extends TGMenuItem {
 			this.lyrics = this.menu.createActionItem();
 			this.lyrics.addSelectionListener(this.createActionProcessor(TGToggleLyricEditorAction.NAME));
 
+			//--CAPO--
+			this.capo = this.menu.createActionItem();
+			this.capo.addSelectionListener(this.createActionProcessor(TGOpenCapoDialogAction.NAME));
+
 			//--PROPERTIES--
 			this.properties = this.menu.createActionItem();
 			this.properties.addSelectionListener(this.createActionProcessor(TGOpenTrackPropertiesDialogAction.NAME));
@@ -131,6 +137,7 @@ public class TrackMenu extends TGMenuItem {
 			setMenuItemTextAndAccelerator(this.changeSolo, "track.solo", TGChangeTrackSoloAction.NAME);
 			setMenuItemTextAndAccelerator(this.changeMute, "track.mute", TGChangeTrackMuteAction.NAME);
 			setMenuItemTextAndAccelerator(this.lyrics, "track.lyrics", TGToggleLyricEditorAction.NAME);
+			setMenuItemTextAndAccelerator(this.capo, "haoke.capo.menu", TGOpenCapoDialogAction.NAME);
 			setMenuItemTextAndAccelerator(this.properties, "track.properties", TGOpenTrackPropertiesDialogAction.NAME);
 		}
 	}
@@ -153,6 +160,7 @@ public class TrackMenu extends TGMenuItem {
 			this.moveDown.setEnabled(!running && tracks > 1);
 			this.changeSolo.setChecked(track.isSolo());
 			this.changeMute.setChecked(track.isMute());
+			this.capo.setEnabled(!running);
 			this.properties.setEnabled(!running);
 		}
 	}

@@ -4,6 +4,7 @@ import app.tuxguitar.action.TGActionContext;
 import app.tuxguitar.action.TGActionManager;
 import app.tuxguitar.android.action.TGActionBase;
 import app.tuxguitar.android.activity.TGActivity;
+import app.tuxguitar.android.view.tablature.TGImmersiveModeController;
 import app.tuxguitar.util.TGContext;
 
 public class TGBackAction extends TGActionBase{
@@ -17,6 +18,11 @@ public class TGBackAction extends TGActionBase{
 	}
 
 	protected void processAction(final TGActionContext context) {
+		TGImmersiveModeController immersiveController = TGImmersiveModeController.getInstance(getContext());
+		if (immersiveController.isImmersiveMode()) {
+			immersiveController.setImmersiveMode(false);
+			return;
+		}
 		TGActivity tgActivity = (TGActivity) context.getAttribute(ATTRIBUTE_ACTIVITY);
 		if(!tgActivity.getNavigationManager().callOpenPreviousFragment()) {
 			new Thread(new Runnable() {

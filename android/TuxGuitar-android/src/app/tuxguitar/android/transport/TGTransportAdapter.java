@@ -1,6 +1,9 @@
 package app.tuxguitar.android.transport;
 
 import app.tuxguitar.android.action.impl.transport.TGTransportLoadSettingsAction;
+import app.tuxguitar.android.activity.TGActivity;
+import app.tuxguitar.android.activity.TGActivityController;
+import app.tuxguitar.android.util.TGHaokePreferences;
 import app.tuxguitar.editor.TGEditorManager;
 import app.tuxguitar.editor.action.TGActionProcessor;
 import app.tuxguitar.player.base.MidiPlayer;
@@ -63,7 +66,13 @@ public class TGTransportAdapter {
 		tgTransportProperties.load();
 
 		String outputPortKey = tgTransportProperties.getMidiOutputPort();
-		MidiPlayer.getInstance(this.context).openOutputPort(outputPortKey, (outputPortKey == null));
+		MidiPlayer midiPlayer = MidiPlayer.getInstance(this.context);
+		midiPlayer.openOutputPort(outputPortKey, (outputPortKey == null));
+
+		TGActivity activity = TGActivityController.getInstance(this.context).getActivity();
+		if (activity != null) {
+			midiPlayer.setMetronomeVolume(TGHaokePreferences.getMetronomeVolume(activity));
+		}
 	}
 
 	public static TGTransportAdapter getInstance(TGContext context) {

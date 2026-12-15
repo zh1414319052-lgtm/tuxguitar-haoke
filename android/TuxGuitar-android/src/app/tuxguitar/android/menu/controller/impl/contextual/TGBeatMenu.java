@@ -6,6 +6,7 @@ import android.view.MenuInflater;
 import app.tuxguitar.android.R;
 import app.tuxguitar.android.activity.TGActivity;
 import app.tuxguitar.android.menu.controller.TGMenuBase;
+import app.tuxguitar.android.view.dialog.chord.TGChordDialogController;
 import app.tuxguitar.android.view.dialog.pickstroke.TGPickStrokeDialogController;
 import app.tuxguitar.android.view.dialog.stroke.TGStrokeDialogController;
 import app.tuxguitar.android.view.dialog.text.TGTextDialogController;
@@ -61,6 +62,7 @@ public class TGBeatMenu extends TGMenuBase {
 		this.initializeItem(menu, R.id.action_shift_note_up, this.createActionProcessor(TGShiftNoteUpAction.NAME), (!running && note != null));
 		this.initializeItem(menu, R.id.action_change_stroke, new TGStrokeDialogController(), !running);
 		this.initializeItem(menu, R.id.action_change_pickstroke, new TGPickStrokeDialogController(), !running);
+		this.initializeItem(menu, R.id.action_change_chord, new TGChordDialogController(), !running);
 		this.initializeItem(menu, R.id.action_change_text, new TGTextDialogController(), !running);
 	}
 }

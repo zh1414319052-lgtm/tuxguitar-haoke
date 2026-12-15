@@ -41,6 +41,7 @@ import app.tuxguitar.android.action.impl.layout.TGSetChordDiagramEnabledAction;
 import app.tuxguitar.android.action.impl.layout.TGSetChordNameEnabledAction;
 import app.tuxguitar.android.action.impl.layout.TGSetLayoutScaleAction;
 import app.tuxguitar.android.action.impl.layout.TGSetScoreEnabledAction;
+import app.tuxguitar.android.action.impl.layout.TGToggleDarkCanvasAction;
 import app.tuxguitar.android.action.impl.layout.TGToggleHighlightPlayedBeatAction;
 import app.tuxguitar.android.action.impl.measure.TGGoFirstMeasureAction;
 import app.tuxguitar.android.action.impl.measure.TGGoLastMeasureAction;
@@ -57,12 +58,15 @@ import app.tuxguitar.android.action.impl.track.TGGoLastTrackAction;
 import app.tuxguitar.android.action.impl.track.TGGoNextTrackAction;
 import app.tuxguitar.android.action.impl.track.TGGoPreviousTrackAction;
 import app.tuxguitar.android.action.impl.track.TGGoToTrackAction;
+import app.tuxguitar.android.action.impl.transport.TGTransportClearLoopAction;
 import app.tuxguitar.android.action.impl.transport.TGTransportLoadSettingsAction;
 import app.tuxguitar.android.action.impl.transport.TGTransportPlayAction;
+import app.tuxguitar.android.action.impl.transport.TGTransportQuickSpeedAction;
 import app.tuxguitar.android.action.impl.transport.TGTransportStopAction;
 import app.tuxguitar.android.action.impl.transport.TGTransportSetLoopSHeaderAction;
 import app.tuxguitar.android.action.impl.transport.TGTransportSetLoopEHeaderAction;
 import app.tuxguitar.android.action.impl.view.TGShowSmartMenuAction;
+import app.tuxguitar.android.action.impl.view.TGToggleImmersiveModeAction;
 import app.tuxguitar.android.action.impl.view.TGToggleTabKeyboardAction;
 import app.tuxguitar.editor.action.TGActionBase;
 import app.tuxguitar.editor.action.channel.TGAddChannelAction;
@@ -142,11 +146,13 @@ import app.tuxguitar.editor.action.note.TGCleanBeatAction;
 import app.tuxguitar.editor.action.note.TGDecrementNoteSemitoneAction;
 import app.tuxguitar.editor.action.note.TGDeleteNoteOrRestAction;
 import app.tuxguitar.editor.action.note.TGIncrementNoteSemitoneAction;
+import app.tuxguitar.editor.action.note.TGInsertChordAction;
 import app.tuxguitar.editor.action.note.TGInsertRestBeatAction;
 import app.tuxguitar.editor.action.note.TGInsertTextAction;
 import app.tuxguitar.editor.action.note.TGMoveBeatsAction;
 import app.tuxguitar.editor.action.note.TGMoveBeatsLeftAction;
 import app.tuxguitar.editor.action.note.TGMoveBeatsRightAction;
+import app.tuxguitar.editor.action.note.TGRemoveChordAction;
 import app.tuxguitar.editor.action.note.TGRemoveTextAction;
 import app.tuxguitar.editor.action.note.TGSetNoteFretNumberAction;
 import app.tuxguitar.editor.action.note.TGSetVoiceAutoAction;
@@ -278,6 +284,8 @@ public class TGActionInstaller {
 		installAction(new TGChangeStrokeAction(context));
 		installAction(new TGInsertTextAction(context));
 		installAction(new TGRemoveTextAction(context));
+		installAction(new TGInsertChordAction(context));
+		installAction(new TGRemoveChordAction(context));
 		for( int i = 0 ; i < 10 ; i ++ ){
 			installAction(new TGSetNoteFretNumberAction(context, i));
 		}
@@ -345,6 +353,8 @@ public class TGActionInstaller {
 		installAction(new TGTransportCountDownAction(context));
 		installAction(new TGTransportSetLoopSHeaderAction(context));
 		installAction(new TGTransportSetLoopEHeaderAction(context));
+		installAction(new TGTransportClearLoopAction(context));
+		installAction(new TGTransportQuickSpeedAction(context));
 		installAction(new TGTransportLoadSettingsAction(context));
 
 		//layout actions
@@ -353,9 +363,11 @@ public class TGActionInstaller {
 		installAction(new TGSetChordNameEnabledAction(context));
 		installAction(new TGSetChordDiagramEnabledAction(context));
 		installAction(new TGToggleHighlightPlayedBeatAction(context));
+		installAction(new TGToggleDarkCanvasAction(context));
 
 		//view actions
 		installAction(new TGToggleTabKeyboardAction(context));
+		installAction(new TGToggleImmersiveModeAction(context));
 		installAction(new TGShowSmartMenuAction(context));
 
 		//storage

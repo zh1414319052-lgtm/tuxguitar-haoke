@@ -3,6 +3,7 @@ package app.tuxguitar.app.view.component.tab;
 import app.tuxguitar.app.system.config.TGConfigKeys;
 import app.tuxguitar.app.system.config.TGConfigManager;
 import app.tuxguitar.graphics.control.TGLayoutStyles;
+import app.tuxguitar.ui.resource.UIColorModel;
 
 public class TablatureStyles extends TGLayoutStyles {
 
@@ -46,17 +47,32 @@ public class TablatureStyles extends TGLayoutStyles {
 		this.setGraceFont(config.getFontModelConfigValue(TGConfigKeys.FONT_GRACE));
 		this.setChordFont(config.getFontModelConfigValue(TGConfigKeys.FONT_CHORD));
 		this.setChordFretFont(config.getFontModelConfigValue(TGConfigKeys.FONT_CHORD_FRET));
-		this.setForegroundColor(config.getColorModelConfigValue(TGConfigKeys.COLOR_FOREGROUND));
-		this.setBackgroundColor(config.getColorModelConfigValue(TGConfigKeys.COLOR_BACKGROUND));
-		this.setBackgroundColorPlaying(config.getColorModelConfigValue(TGConfigKeys.COLOR_BACKGROUND_PLAYING));
-		this.setLineColor(config.getColorModelConfigValue(TGConfigKeys.COLOR_LINE));
-		this.setLineColorInvalid(config.getColorModelConfigValue(TGConfigKeys.COLOR_LINE_INVALID));
-		this.setScoreNoteColor(config.getColorModelConfigValue(TGConfigKeys.COLOR_SCORE_NOTE));
-		this.setTabNoteColor(config.getColorModelConfigValue(TGConfigKeys.COLOR_TAB_NOTE));
-		this.setPlayNoteColor(config.getColorModelConfigValue(TGConfigKeys.COLOR_PLAY_NOTE));
-		this.setSelectionColor(config.getColorModelConfigValue(TGConfigKeys.COLOR_SELECTION));
-		this.setLoopSMarkerColor(config.getColorModelConfigValue(TGConfigKeys.COLOR_LOOP_S_MARKER));
-		this.setLoopEMarkerColor(config.getColorModelConfigValue(TGConfigKeys.COLOR_LOOP_E_MARKER));
-		this.setMeasureNumberColor(config.getColorModelConfigValue(TGConfigKeys.COLOR_MEASURE_NUMBER));
+		if (config.getBooleanValue(TGConfigKeys.STYLE_DARK_CANVAS)) {
+			this.setForegroundColor(new UIColorModel(229, 233, 240));
+			this.setBackgroundColor(new UIColorModel(30, 33, 39));
+			this.setBackgroundColorPlaying(new UIColorModel(41, 49, 66));
+			this.setLineColor(new UIColorModel(85, 96, 112));
+			this.setLineColorInvalid(new UIColorModel(248, 113, 113));
+			this.setScoreNoteColor(new UIColorModel(216, 222, 233));
+			this.setTabNoteColor(new UIColorModel(237, 242, 247));
+			this.setPlayNoteColor(new UIColorModel(251, 113, 133));
+			this.setSelectionColor(new UIColorModel(59, 130, 246));
+			this.setLoopSMarkerColor(new UIColorModel(52, 211, 153));
+			this.setLoopEMarkerColor(new UIColorModel(248, 113, 113));
+			this.setMeasureNumberColor(new UIColorModel(251, 191, 36));
+		} else {
+			this.setForegroundColor(config.getColorModelConfigValue(TGConfigKeys.COLOR_FOREGROUND));
+			this.setBackgroundColor(config.getColorModelConfigValue(TGConfigKeys.COLOR_BACKGROUND));
+			this.setBackgroundColorPlaying(config.getColorModelConfigValue(TGConfigKeys.COLOR_BACKGROUND_PLAYING));
+			this.setLineColor(config.getColorModelConfigValue(TGConfigKeys.COLOR_LINE));
+			this.setLineColorInvalid(config.getColorModelConfigValue(TGConfigKeys.COLOR_LINE_INVALID));
+			this.setScoreNoteColor(config.getColorModelConfigValue(TGConfigKeys.COLOR_SCORE_NOTE));
+			this.setTabNoteColor(config.getColorModelConfigValue(TGConfigKeys.COLOR_TAB_NOTE));
+			this.setPlayNoteColor(config.getColorModelConfigValue(TGConfigKeys.COLOR_PLAY_NOTE));
+			this.setSelectionColor(config.getColorModelConfigValue(TGConfigKeys.COLOR_SELECTION));
+			this.setLoopSMarkerColor(config.getColorModelConfigValue(TGConfigKeys.COLOR_LOOP_S_MARKER));
+			this.setLoopEMarkerColor(config.getColorModelConfigValue(TGConfigKeys.COLOR_LOOP_E_MARKER));
+			this.setMeasureNumberColor(config.getColorModelConfigValue(TGConfigKeys.COLOR_MEASURE_NUMBER));
+		}
 	}
 }

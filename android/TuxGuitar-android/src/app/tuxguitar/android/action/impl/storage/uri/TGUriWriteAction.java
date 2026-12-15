@@ -9,6 +9,7 @@ import app.tuxguitar.action.TGActionException;
 import app.tuxguitar.action.TGActionManager;
 import app.tuxguitar.android.action.TGActionBase;
 import app.tuxguitar.android.activity.TGActivity;
+import app.tuxguitar.android.storage.TGAutoBackupManager;
 import app.tuxguitar.editor.action.file.TGWriteSongAction;
 import app.tuxguitar.util.TGContext;
 
@@ -52,6 +53,7 @@ public class TGUriWriteAction extends TGActionBase {
 				out.write(data);
 				out.flush();
 			}
+			TGAutoBackupManager.clearDraft(activity);
 		} catch (TGActionException e) {
 			throw e;
 		} catch (Throwable throwable) {

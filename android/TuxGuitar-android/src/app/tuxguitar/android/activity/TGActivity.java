@@ -33,6 +33,7 @@ import app.tuxguitar.android.menu.controller.impl.contextual.TGDurationMenu;
 import app.tuxguitar.android.navigation.TGNavigationManager;
 import app.tuxguitar.android.properties.TGPropertiesAdapter;
 import app.tuxguitar.android.resource.TGResourceLoaderImpl;
+import app.tuxguitar.android.storage.TGAutoBackupManager;
 import app.tuxguitar.android.synchronizer.TGSynchronizerControllerImpl;
 import app.tuxguitar.android.transport.TGTransportAdapter;
 import app.tuxguitar.android.util.TGHaokeLocaleHelper;
@@ -226,6 +227,13 @@ public class TGActivity extends AppCompatActivity implements ActivityCompat.OnRe
 	}
 
 	@Override
+	protected void onPause() {
+		super.onPause();
+
+		TGAutoBackupManager.backupIfModifiedAsync(this);
+	}
+
+	@Override
 	protected void onDestroy() {
 		super.onDestroy();
 
@@ -341,6 +349,7 @@ public class TGActivity extends AppCompatActivity implements ActivityCompat.OnRe
 	}
 
 	public void destroy() {
+		TGAutoBackupManager.clearDraft(this);
 		this.disconnectPlugins();
 		this.destroyEditor();
 		this.callFinishAction();
@@ -403,6 +412,7 @@ public class TGActivity extends AppCompatActivity implements ActivityCompat.OnRe
 			this.callProcessIntent();
 		} else {
 			this.callLoadDefaultSong();
+			TGAutoBackupManager.promptRecoverDraftIfAny(this);
 		}
 	}
 

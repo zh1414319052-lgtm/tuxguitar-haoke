@@ -4,7 +4,10 @@ import app.tuxguitar.android.application.TGApplicationUtil;
 import app.tuxguitar.android.graphics.TGPainterImpl;
 import app.tuxguitar.android.transport.TGTransport;
 import app.tuxguitar.android.transport.TGTransportCache;
+import app.tuxguitar.android.util.TGHaokePreferences;
 import app.tuxguitar.editor.TGEditorManager;
+import app.tuxguitar.ui.resource.UIColor;
+import app.tuxguitar.ui.resource.UIColorModel;
 import app.tuxguitar.ui.resource.UIPainter;
 import app.tuxguitar.ui.resource.UIRectangle;
 import app.tuxguitar.graphics.control.TGBeatImpl;
@@ -50,6 +53,7 @@ public class TGSongView extends View {
 		this.context = TGApplicationUtil.findContext(this);
 		this.controller = TGSongViewController.getInstance(this.context);
 		this.controller.setSongView(this);
+		this.controller.applyDarkCanvas(TGHaokePreferences.isDarkCanvas(getContext()), false);
 		this.controller.getLayout().loadStyles(this.getDefaultScale());
 		this.controller.updateTablature();
 		this.gestureDetector = new TGSongViewGestureDetector(getContext(), this);
@@ -94,10 +98,24 @@ public class TGSongView extends View {
 	}
 
 	public void paintArea(UIPainter painter, UIRectangle area) {
-		painter.setBackground(this.controller.getResourceFactory().createColor(255, 255, 255));
-		painter.initPath(UIPainter.PATH_FILL);
-		painter.addRectangle(area.getX(), area.getY(), area.getWidth(), area.getHeight());
-		painter.closePath();
+		UIColor bgColor = this.controller.getLayout().getResources().getBackgroundColor();
+		if (bgColor != null && !bgColor.isDisposed()) {
+			painter.setBackground(bgColor);
+			painter.initPath(UIPainter.PATH_FILL);
+			painter.addRectangle(area.getX(), area.getY(), area.getWidth(), area.getHeight());
+			painter.closePath();
+		} else {
+			UIColorModel model = this.controller.getStyles().getBackgroundColor();
+			UIColor fallback = this.controller.getResourceFactory().createColor(model != null ? model : new UIColorModel(255, 255, 255));
+			try {
+				painter.setBackground(fallback);
+				painter.initPath(UIPainter.PATH_FILL);
+				painter.addRectangle(area.getX(), area.getY(), area.getWidth(), area.getHeight());
+				painter.closePath();
+			} finally {
+				fallback.dispose();
+			}
+		}
 	}
 
 	public void paintTablature(UIPainter painter, UIRectangle area) {

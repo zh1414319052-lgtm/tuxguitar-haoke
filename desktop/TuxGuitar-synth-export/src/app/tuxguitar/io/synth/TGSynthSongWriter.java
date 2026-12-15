@@ -18,18 +18,24 @@ import app.tuxguitar.midi.synth.TGAudioLine;
 import app.tuxguitar.midi.synth.TGSynthModel;
 import app.tuxguitar.midi.synth.TGSynthSettings;
 import app.tuxguitar.player.base.MidiChannel;
+import app.tuxguitar.player.base.MidiControllers;
 import app.tuxguitar.player.base.MidiParameters;
 import app.tuxguitar.player.base.MidiPlayerException;
 import app.tuxguitar.player.base.MidiSequenceParser;
 import app.tuxguitar.song.managers.TGSongManager;
 import app.tuxguitar.song.models.TGChannel;
 import app.tuxguitar.song.models.TGChannelParameter;
+import app.tuxguitar.song.models.TGDuration;
 import app.tuxguitar.song.models.TGSong;
 import app.tuxguitar.util.TGContext;
 
 public class TGSynthSongWriter implements TGSongWriter {
 
 	public static final TGFileFormat FILE_FORMAT = new TGSynthAudioFormat();
+
+	public static final String ATTRIBUTE_TEMPO_PERCENT = "haoke.backingTrack.tempoPercent";
+	public static final String ATTRIBUTE_INCLUDE_METRONOME = "haoke.backingTrack.includeMetronome";
+	public static final String ATTRIBUTE_METRONOME_VOLUME = "haoke.backingTrack.metronomeVolume";
 
 	private TGContext context;
 
@@ -43,7 +49,7 @@ public class TGSynthSongWriter implements TGSongWriter {
 
 	public void write(TGSongWriterHandle handle) throws TGFileFormatException {
 		try{
-			TGSynthAudioSettings settings = handle.getContext().getAttribute(TGSynthAudioSettings.class.getName());
+			TGSynthAudioSettings settings = (handle.getContext() != null ? (TGSynthAudioSettings) handle.getContext().getAttribute(TGSynthAudioSettings.class.getName()) : null);
 			if( settings == null ) {
 				settings = new TGSynthAudioSettings();
 			}
@@ -52,8 +58,57 @@ public class TGSynthSongWriter implements TGSongWriter {
 			TGSong tgSong = handle.getSong();
 			TGSongManager tgSongManager = new TGSongManager();
 
-			MidiSequenceParser midiSequenceParser = new MidiSequenceParser(tgSong, tgSongManager, MidiSequenceParser.DEFAULT_EXPORT_FLAGS | MidiSequenceParser.ADD_BANK_SELECT);
-			TGSynthSequenceHandler midiSequenceHandler = new TGSynthSequenceHandler(tgSong.countTracks());
+			Integer tempoPercentAttr = (handle.getContext() != null ? (Integer) handle.getContext().getAttribute(ATTRIBUTE_TEMPO_PERCENT) : null);
+			Boolean includeMetronomeAttr = (handle.getContext() != null ? (Boolean) handle.getContext().getAttribute(ATTRIBUTE_INCLUDE_METRONOME) : null);
+			Integer metronomeVolumeAttr = (handle.getContext() != null ? (Integer) handle.getContext().getAttribute(ATTRIBUTE_METRONOME_VOLUME) : null);
+
+			int flags = MidiSequenceParser.DEFAULT_EXPORT_FLAGS | MidiSequenceParser.ADD_BANK_SELECT;
+			boolean includeMetronome = Boolean.TRUE.equals(includeMetronomeAttr);
+			int metronomeChannelId = -1;
+			boolean addedSyntheticPercussionChannel = false;
+			if (includeMetronome) {
+				flags |= MidiSequenceParser.ADD_METRONOME;
+				Iterator<TGChannel> chIt = tgSong.getChannels();
+				int maxChannelId = 0;
+				while (chIt.hasNext()) {
+					TGChannel ch = chIt.next();
+					if (ch.getChannelId() > maxChannelId) {
+						maxChannelId = ch.getChannelId();
+					}
+					if (ch.isPercussionChannel() && metronomeChannelId < 0) {
+						metronomeChannelId = ch.getChannelId();
+					}
+				}
+				if (metronomeChannelId < 0) {
+					TGChannel percChannel = tgSongManager.getFactory().newChannel();
+					percChannel.setChannelId(maxChannelId + 1);
+					percChannel.setBank(TGChannel.DEFAULT_PERCUSSION_BANK);
+					percChannel.setProgram(TGChannel.DEFAULT_PERCUSSION_PROGRAM);
+					percChannel.setVolume(TGChannel.DEFAULT_VOLUME);
+					percChannel.setName("Metronome");
+					tgSong.addChannel(percChannel);
+					metronomeChannelId = percChannel.getChannelId();
+					addedSyntheticPercussionChannel = true;
+				}
+			}
+
+			MidiSequenceParser midiSequenceParser = new MidiSequenceParser(tgSong, tgSongManager, flags);
+			if (tempoPercentAttr != null && tempoPercentAttr.intValue() > 0) {
+				midiSequenceParser.setTempoPercent(Math.max(25, Math.min(200, tempoPercentAttr.intValue())));
+			}
+			if (includeMetronome && metronomeChannelId > 0) {
+				midiSequenceParser.setMetronomeChannelId(metronomeChannelId);
+				if (metronomeVolumeAttr != null) {
+					midiSequenceParser.setMetronomeVolume(metronomeVolumeAttr.intValue());
+				}
+			}
+			TGSynthSequenceHandler midiSequenceHandler = new TGSynthSequenceHandler(tgSong.countTracks() + (includeMetronome ? 2 : 0));
+			if (addedSyntheticPercussionChannel && metronomeChannelId > 0) {
+				midiSequenceHandler.addControlChange(0, 0, metronomeChannelId, MidiControllers.BANK_SELECT, TGChannel.DEFAULT_PERCUSSION_BANK);
+				midiSequenceHandler.addProgramChange(0, 0, metronomeChannelId, TGChannel.DEFAULT_PERCUSSION_PROGRAM);
+				midiSequenceHandler.addControlChange(0, 0, metronomeChannelId, MidiControllers.VOLUME, TGChannel.DEFAULT_VOLUME);
+				midiSequenceHandler.addControlChange(0, 0, metronomeChannelId, MidiControllers.EXPRESSION, 127);
+			}
 			midiSequenceParser.parse(midiSequenceHandler);
 			if(!midiSequenceHandler.getEvents().isEmpty()) {
 				TGSynthModel synthModel = new TGSynthModel(this.context);

@@ -7,8 +7,11 @@ import app.tuxguitar.android.R;
 import app.tuxguitar.android.action.impl.layout.TGSetChordDiagramEnabledAction;
 import app.tuxguitar.android.action.impl.layout.TGSetChordNameEnabledAction;
 import app.tuxguitar.android.action.impl.layout.TGSetScoreEnabledAction;
+import app.tuxguitar.android.action.impl.layout.TGToggleDarkCanvasAction;
+import app.tuxguitar.android.action.impl.view.TGToggleImmersiveModeAction;
 import app.tuxguitar.android.activity.TGActivity;
 import app.tuxguitar.android.menu.controller.TGMenuBase;
+import app.tuxguitar.android.view.tablature.TGImmersiveModeController;
 import app.tuxguitar.android.view.tablature.TGSongViewController;
 import app.tuxguitar.graphics.control.TGLayout;
 import app.tuxguitar.util.TGContext;
@@ -26,11 +29,14 @@ public class TGViewMenu extends TGMenuBase {
 
 	public void initializeItems(Menu menu) {
 		TGContext context = findContext();
-		TGLayout layout = TGSongViewController.getInstance(context).getLayout();
+		TGSongViewController songViewController = TGSongViewController.getInstance(context);
+		TGLayout layout = songViewController.getLayout();
 		int style = layout.getStyle();
 
 		this.initializeItem(menu, R.id.action_view_layout_show_score, this.createActionProcessor(TGSetScoreEnabledAction.NAME), true, (style & TGLayout.DISPLAY_SCORE) != 0);
 		this.initializeItem(menu, R.id.action_view_layout_show_chord_name, this.createActionProcessor(TGSetChordNameEnabledAction.NAME), true, (style & TGLayout.DISPLAY_CHORD_NAME) != 0);
 		this.initializeItem(menu, R.id.action_view_layout_show_chord_diagram, this.createActionProcessor(TGSetChordDiagramEnabledAction.NAME), true, (style & TGLayout.DISPLAY_CHORD_DIAGRAM) != 0);
+		this.initializeItem(menu, R.id.action_view_dark_canvas, this.createActionProcessor(TGToggleDarkCanvasAction.NAME), true, songViewController.isDarkCanvas());
+		this.initializeItem(menu, R.id.action_view_immersive_mode, this.createActionProcessor(TGToggleImmersiveModeAction.NAME), true, TGImmersiveModeController.getInstance(context).isImmersiveMode());
 	}
 }
