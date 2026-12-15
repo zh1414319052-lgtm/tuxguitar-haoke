@@ -233,6 +233,39 @@ public class TGActivity extends AppCompatActivity implements ActivityCompat.OnRe
 		app.tuxguitar.android.update.TGHaokeUpdateManager.checkQuietly(this);
 	}
 
+	public void updateSystemBarsForSurface(final int bottomColor, final boolean lightNavBar) {
+		runOnUiThread(new Runnable() {
+			@Override
+			public void run() {
+				try {
+					android.view.Window win = getWindow();
+					if (win == null) {
+						return;
+					}
+					win.getDecorView().setBackgroundColor(bottomColor);
+					win.setNavigationBarColor(bottomColor);
+					if (android.os.Build.VERSION.SDK_INT >= 30) {
+						android.view.WindowInsetsController ctrl = win.getInsetsController();
+						if (ctrl != null) {
+							ctrl.setSystemBarsAppearance(
+									lightNavBar ? android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS : 0,
+									android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
+						}
+					} else if (android.os.Build.VERSION.SDK_INT >= 26) {
+						int flags = win.getDecorView().getSystemUiVisibility();
+						if (lightNavBar) {
+							flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+						} else {
+							flags &= ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+						}
+						win.getDecorView().setSystemUiVisibility(flags);
+					}
+				} catch (Throwable ignored) {
+				}
+			}
+		});
+	}
+
 	@Override
 	protected void onPause() {
 		super.onPause();

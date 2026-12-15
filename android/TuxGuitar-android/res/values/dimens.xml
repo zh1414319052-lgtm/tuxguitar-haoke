@@ -6,6 +6,6 @@
     <dimen name="luthier_subtitle_text">12.5sp</dimen>
     <dimen name="luthier_pill_text">13sp</dimen>
     <dimen name="luthier_chip_height">30dp</dimen>
-    <dimen name="luthier_fret_key_height">42dp</dimen>
+    <dimen name="luthier_fret_key_height">46dp</dimen>
     <dimen name="luthier_dur_key_height">42dp</dimen>
 </resources>

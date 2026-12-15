@@ -95,6 +95,13 @@ public abstract class TGBaseFragment extends Fragment {
 		if( title != null) {
 			this.findActionBar().setTitle(title);
 		}
+		if (this.findActionBar().getActionBar() != null) {
+			this.findActionBar().getActionBar().setSubtitle(null);
+		}
+		if (this.findActivity() != null) {
+			int spruce = androidx.core.content.ContextCompat.getColor(this.findActivity(), R.color.luthier_spruce_canvas);
+			this.findActivity().updateSystemBarsForSurface(spruce, true);
+		}
 	}
 
 	public void createActionBar(boolean hasOptionsMenu, boolean showIcon, int titleId) {

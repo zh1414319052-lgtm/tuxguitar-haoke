@@ -19,7 +19,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:paddingRight="6dp"
+                android:paddingRight="4dp"
                 android:text="@string/chord_dlg_root_label"
                 android:textColor="@color/luthier_ink_secondary"
                 android:textSize="14sp"
@@ -27,15 +27,14 @@
 
             <Spinner
                 android:id="@+id/chord_dlg_root_spinner"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1" />
+                android:layout_width="78dp"
+                android:layout_height="wrap_content" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:paddingLeft="10dp"
-                android:paddingRight="6dp"
+                android:paddingLeft="8dp"
+                android:paddingRight="4dp"
                 android:text="@string/chord_dlg_type_label"
                 android:textColor="@color/luthier_ink_secondary"
                 android:textSize="14sp"

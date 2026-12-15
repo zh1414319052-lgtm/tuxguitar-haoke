@@ -51,12 +51,24 @@ public class TGPreferencesFragment extends PreferenceFragmentCompat implements S
 	@Override
 	public void onResume() {
 		super.onResume();
-		if (getActivity() instanceof TGActivity) {
-			androidx.appcompat.app.ActionBar ab = ((TGActivity) getActivity()).getSupportActionBar();
-			if (ab != null) {
-				ab.setTitle(R.string.action_menu_settings);
-				ab.setSubtitle(null);
+		final Runnable applyHeader = new Runnable() {
+			@Override
+			public void run() {
+				if (getActivity() instanceof TGActivity) {
+					TGActivity act = (TGActivity) getActivity();
+					androidx.appcompat.app.ActionBar ab = act.getSupportActionBar();
+					if (ab != null) {
+						ab.setTitle(R.string.action_menu_settings);
+						ab.setSubtitle(null);
+					}
+					int spruce = androidx.core.content.ContextCompat.getColor(act, R.color.luthier_spruce_canvas);
+					act.updateSystemBarsForSurface(spruce, true);
+				}
 			}
+		};
+		applyHeader.run();
+		if (getView() != null) {
+			getView().post(applyHeader);
 		}
 	}
 

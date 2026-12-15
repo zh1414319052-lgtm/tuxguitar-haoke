@@ -143,7 +143,13 @@ public class TGMainMenu implements TGMenuController {
 			if (tempo.isDotted()) iconName += "dotted";
 			int iconId = getActivity().getResources().getIdentifier(iconName, "drawable", getActivity().getPackageName());
 			if (iconId != 0) {
-				this.tempoDisplayItem.setCompoundDrawablesWithIntrinsicBounds(getActivity().getResources().getDrawable(iconId), null, null, null);
+				android.graphics.drawable.Drawable d = getActivity().getResources().getDrawable(iconId);
+				if (d != null) {
+					d = d.mutate();
+					int iconPx = Math.round(15f * getActivity().getResources().getDisplayMetrics().density);
+					d.setBounds(0, 0, iconPx, iconPx);
+					this.tempoDisplayItem.setCompoundDrawables(d, null, null, null);
+				}
 			}
 			int tempoValue = tempo.getRawValue() * tempoPercent / 100;
 			this.tempoDisplayItem.setText("=" + tempoValue);

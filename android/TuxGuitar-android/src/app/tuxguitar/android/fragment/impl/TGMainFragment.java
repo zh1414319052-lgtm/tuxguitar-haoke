@@ -26,6 +26,15 @@ public class TGMainFragment extends TGCachedFragment {
 	}
 
 	@Override
+	public void onResume() {
+		super.onResume();
+		View strip = this.findChildViewById(R.id.luthier_practice_strip);
+		if (strip instanceof app.tuxguitar.android.view.tablature.TGLuthierPracticeStrip) {
+			((app.tuxguitar.android.view.tablature.TGLuthierPracticeStrip) strip).refreshState();
+		}
+	}
+
+	@Override
 	public void onPostCreateOptionsMenu(Menu menu, MenuInflater menuInflater) {
 		TGMainMenu.getInstance(this.findContext()).inflate(menu, menuInflater);
 	}

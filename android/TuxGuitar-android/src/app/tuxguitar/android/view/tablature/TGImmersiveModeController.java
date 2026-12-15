@@ -113,8 +113,18 @@ public class TGImmersiveModeController implements TGEventListener {
 
 		if (enable) {
 			activity.setDisplayOn(true);
-		} else if (!MidiPlayer.getInstance(this.context).isRunning()) {
-			activity.setDisplayOn(false);
+			boolean dark = TGSongViewController.getInstance(this.context).isDarkCanvas();
+			int bg = dark ? Color.rgb(30, 33, 39) : androidx.core.content.ContextCompat.getColor(activity, R.color.luthier_spruce_canvas);
+			activity.updateSystemBarsForSurface(bg, !dark);
+		} else {
+			if (!MidiPlayer.getInstance(this.context).isRunning()) {
+				activity.setDisplayOn(false);
+			}
+			boolean dockShown = (this.savedBottomVisibility == View.VISIBLE);
+			if (dockShown) {
+				int rosewood = androidx.core.content.ContextCompat.getColor(activity, R.color.luthier_rosewood_bottom);
+				activity.updateSystemBarsForSurface(rosewood, false);
+			}
 		}
 	}
 

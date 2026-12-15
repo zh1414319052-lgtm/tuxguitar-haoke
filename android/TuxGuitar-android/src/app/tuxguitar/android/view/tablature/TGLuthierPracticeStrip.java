@@ -323,6 +323,9 @@ public class TGLuthierPracticeStrip extends LinearLayout implements TGEventListe
 	}
 
 	private void syncActionBarHeader(TGContext ctx, TGSongViewController svc) {
+		if (!isAttachedToWindow() || !isShown()) {
+			return;
+		}
 		TGActivity activity = findActivity();
 		if (activity == null) {
 			return;
@@ -331,21 +334,38 @@ public class TGLuthierPracticeStrip extends LinearLayout implements TGEventListe
 		if (actionBar == null) {
 			return;
 		}
+		boolean isZh = app.tuxguitar.util.TGHaokeLocaleResolver.isChineseLocale(
+				app.tuxguitar.android.util.TGHaokeLocaleHelper.resolveDisplayLocale());
 		TGSong song = TGDocumentManager.getInstance(ctx).getSong();
-		String title = (song != null && song.getName() != null && !song.getName().trim().isEmpty())
-				? song.getName().trim()
-				: activity.getString(R.string.app_name);
+		String rawTitle = (song != null && song.getName() != null) ? song.getName().trim() : "";
+		String title = !rawTitle.isEmpty() ? rawTitle : (isZh ? "\u65b0\u5efa\u5409\u4ed6\u8c31" : "Untitled Score");
 		actionBar.setTitle(title);
 
 		String subtitle = null;
 		if (svc != null && svc.getCaret() != null && svc.getCaret().getTrack() != null) {
 			TGTrack track = svc.getCaret().getTrack();
-			String trackName = (track.getName() != null && !track.getName().trim().isEmpty())
-					? track.getName().trim()
-					: ("#" + track.getNumber());
+			String trackName = (track.getName() != null) ? track.getName().trim() : "";
+			if (trackName.isEmpty() || (isZh && trackName.equalsIgnoreCase("track " + track.getNumber()))) {
+				trackName = isZh ? "\u94a2\u5f26\u6728\u5409\u4ed6" : ("Track " + track.getNumber());
+			}
 			subtitle = activity.getString(R.string.practice_track_subtitle, track.getNumber(), trackName);
 		}
 		actionBar.setSubtitle(subtitle);
+
+		// Seamless Edge-to-Edge bottom navigation bar matching active dock or canvas surface
+		boolean immersive = TGImmersiveModeController.getInstance(ctx).isImmersiveMode();
+		app.tuxguitar.android.view.keyboard.TGTabKeyboard kb =
+				app.tuxguitar.android.view.keyboard.TGTabKeyboardController.getInstance(ctx).getView();
+		boolean dockVisible = !immersive && kb != null && kb.getVisibility() == View.VISIBLE;
+		if (dockVisible) {
+			int rosewood = ContextCompat.getColor(activity, R.color.luthier_rosewood_bottom);
+			activity.updateSystemBarsForSurface(rosewood, false);
+		} else if (svc != null && svc.isDarkCanvas()) {
+			activity.updateSystemBarsForSurface(android.graphics.Color.rgb(30, 33, 39), false);
+		} else {
+			int spruce = ContextCompat.getColor(activity, R.color.luthier_spruce_canvas);
+			activity.updateSystemBarsForSurface(spruce, true);
+		}
 	}
 
 	@Override

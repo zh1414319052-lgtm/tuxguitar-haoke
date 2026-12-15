@@ -490,8 +490,8 @@
                     android:clickable="true"
                     android:focusable="true">
                     <View
-                        android:layout_width="5dp"
-                        android:layout_height="5dp"
+                        android:layout_width="4.5dp"
+                        android:layout_height="4.5dp"
                         android:layout_gravity="top|center_horizontal"
                         android:layout_marginTop="3dp"
                         android:background="@drawable/bg_luthier_pearl_inlay" />
@@ -504,8 +504,8 @@
                         android:textSize="17sp"
                         android:textStyle="bold" />
                     <View
-                        android:layout_width="5dp"
-                        android:layout_height="5dp"
+                        android:layout_width="4.5dp"
+                        android:layout_height="4.5dp"
                         android:layout_gravity="bottom|center_horizontal"
                         android:layout_marginBottom="3dp"
                         android:background="@drawable/bg_luthier_pearl_inlay" />
@@ -575,8 +575,8 @@
                     android:clickable="true"
                     android:focusable="true">
                     <View
-                        android:layout_width="5dp"
-                        android:layout_height="5dp"
+                        android:layout_width="4.5dp"
+                        android:layout_height="4.5dp"
                         android:layout_gravity="top|center_horizontal"
                         android:layout_marginTop="3dp"
                         android:background="@drawable/bg_luthier_pearl_inlay" />
@@ -589,8 +589,8 @@
                         android:textSize="17sp"
                         android:textStyle="bold" />
                     <View
-                        android:layout_width="5dp"
-                        android:layout_height="5dp"
+                        android:layout_width="4.5dp"
+                        android:layout_height="4.5dp"
                         android:layout_gravity="bottom|center_horizontal"
                         android:layout_marginBottom="3dp"
                         android:background="@drawable/bg_luthier_pearl_inlay" />
@@ -633,8 +633,8 @@
                     android:clickable="true"
                     android:focusable="true">
                     <View
-                        android:layout_width="5dp"
-                        android:layout_height="5dp"
+                        android:layout_width="4.5dp"
+                        android:layout_height="4.5dp"
                         android:layout_gravity="top|center_horizontal"
                         android:layout_marginTop="3dp"
                         android:background="@drawable/bg_luthier_pearl_inlay" />
@@ -647,8 +647,8 @@
                         android:textSize="17sp"
                         android:textStyle="bold" />
                     <View
-                        android:layout_width="5dp"
-                        android:layout_height="5dp"
+                        android:layout_width="4.5dp"
+                        android:layout_height="4.5dp"
                         android:layout_gravity="bottom|center_horizontal"
                         android:layout_marginBottom="3dp"
                         android:background="@drawable/bg_luthier_pearl_inlay" />
@@ -691,8 +691,8 @@
                     android:clickable="true"
                     android:focusable="true">
                     <View
-                        android:layout_width="5dp"
-                        android:layout_height="5dp"
+                        android:layout_width="4.5dp"
+                        android:layout_height="4.5dp"
                         android:layout_gravity="top|center_horizontal"
                         android:layout_marginTop="3dp"
                         android:background="@drawable/bg_luthier_pearl_inlay" />
@@ -705,8 +705,8 @@
                         android:textSize="17sp"
                         android:textStyle="bold" />
                     <View
-                        android:layout_width="5dp"
-                        android:layout_height="5dp"
+                        android:layout_width="4.5dp"
+                        android:layout_height="4.5dp"
                         android:layout_gravity="bottom|center_horizontal"
                         android:layout_marginBottom="3dp"
                         android:background="@drawable/bg_luthier_pearl_inlay" />

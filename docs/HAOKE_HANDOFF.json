@@ -16,7 +16,7 @@
       "signingIdentityRef": "Z:/password/signing/android/tuxguitar-release/signing-identity.json",
       "certificateSha256": "343feffb518dd1a1ff4dbb6662f73cbf11dfd86335b8ac421df5223194744024",
       "artifact": "塔克斯吉他谱编辑器_2.1.1-haoke.1_Android.apk",
-      "artifactSha256": "a40a7d17c276b8b40ac81e1d1357f072b931b17d06ecb587796f0c9e039a4eff"
+      "artifactSha256": "d4fbf22fbd9b181fe543a2545a49810140664ae1735c3ec70b02c81c1ba24c87"
     },
     "Windows": {
       "applicationId": "app.tuxguitar.windows",

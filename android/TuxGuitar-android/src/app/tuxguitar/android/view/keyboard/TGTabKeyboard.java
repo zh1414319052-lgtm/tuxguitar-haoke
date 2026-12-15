@@ -231,6 +231,16 @@ public class TGTabKeyboard extends FrameLayout implements TGEventListener {
 	public void toggleVisibility() {
 		boolean show = (this.getVisibility() != VISIBLE);
 		TGLuthierMotion.animateSlideFromBottom(this, show);
+		TGActivity act = findActivity();
+		if (act != null) {
+			if (show) {
+				act.updateSystemBarsForSurface(ContextCompat.getColor(act, R.color.luthier_rosewood_bottom), false);
+			} else {
+				boolean dark = TGSongViewController.getInstance(findContext()).isDarkCanvas();
+				int bg = dark ? android.graphics.Color.rgb(30, 33, 39) : ContextCompat.getColor(act, R.color.luthier_spruce_canvas);
+				act.updateSystemBarsForSurface(bg, !dark);
+			}
+		}
 	}
 
 	@Override

@@ -8,16 +8,16 @@
     <TextView
         android:id="@+id/tempo_display_item"
         android:layout_width="wrap_content"
-        android:layout_height="30dp"
+        android:layout_height="28dp"
         android:layout_gravity="center"
         android:background="@drawable/bg_luthier_tempo_pill"
-        android:drawablePadding="3dp"
+        android:drawablePadding="2dp"
         android:drawableTint="@color/luthier_ivory_text"
         android:gravity="center"
-        android:paddingLeft="10dp"
-        android:paddingRight="10dp"
+        android:paddingLeft="8dp"
+        android:paddingRight="9dp"
         android:singleLine="true"
         android:textColor="@color/luthier_ivory_text"
-        android:textSize="13sp"
+        android:textSize="12.5sp"
         android:textStyle="bold" />
 </FrameLayout>

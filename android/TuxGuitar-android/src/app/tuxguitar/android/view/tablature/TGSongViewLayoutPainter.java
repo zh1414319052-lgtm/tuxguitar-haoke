@@ -47,10 +47,25 @@ public class TGSongViewLayoutPainter {
 	}
 
 	private void paintArea(UIPainter painter, UIRectangle area) {
-		painter.setBackground(this.controller.getResourceFactory().createColor(255, 255, 255));
-		painter.initPath(UIPainter.PATH_FILL);
-		painter.addRectangle(area.getX(), area.getY(), area.getWidth(), area.getHeight());
-		painter.closePath();
+		app.tuxguitar.ui.resource.UIColor bgColor = this.controller.getLayout().getResources().getBackgroundColor();
+		if (bgColor != null && !bgColor.isDisposed()) {
+			painter.setBackground(bgColor);
+			painter.initPath(UIPainter.PATH_FILL);
+			painter.addRectangle(area.getX(), area.getY(), area.getWidth(), area.getHeight());
+			painter.closePath();
+		} else {
+			app.tuxguitar.ui.resource.UIColorModel model = this.controller.getStyles().getBackgroundColor();
+			app.tuxguitar.ui.resource.UIColor fallback = this.controller.getResourceFactory().createColor(
+					model != null ? model : new app.tuxguitar.ui.resource.UIColorModel(244, 240, 232));
+			try {
+				painter.setBackground(fallback);
+				painter.initPath(UIPainter.PATH_FILL);
+				painter.addRectangle(area.getX(), area.getY(), area.getWidth(), area.getHeight());
+				painter.closePath();
+			} finally {
+				fallback.dispose();
+			}
+		}
 	}
 
 	private void updatePoint(float x, float y) {

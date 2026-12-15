@@ -105,6 +105,8 @@
     <style name="LuthierActionBar" parent="Widget.AppCompat.Light.ActionBar.Solid.Inverse">
         <item name="background">@color/luthier_pine_primary</item>
         <item name="elevation">0dp</item>
+        <item name="contentInsetStartWithNavigation">0dp</item>
+        <item name="contentInsetLeft">0dp</item>
         <item name="titleTextStyle">@style/LuthierActionBarTitle</item>
         <item name="subtitleTextStyle">@style/LuthierActionBarSubtitle</item>
     </style>
@@ -116,7 +118,7 @@
 
     <style name="LuthierActionBarTitle" parent="TextAppearance.AppCompat.Widget.ActionBar.Title">
         <item name="android:textColor">@color/luthier_ivory_text</item>
-        <item name="android:textSize">17.5sp</item>
+        <item name="android:textSize">16.5sp</item>
         <item name="android:textStyle">bold</item>
     </style>
 

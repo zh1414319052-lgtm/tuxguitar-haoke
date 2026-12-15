@@ -54,6 +54,12 @@ public class TGChordDialog extends TGModalFragment {
 	}
 
 	@Override
+	public void onResume() {
+		super.onResume();
+		this.createActionBar(true, false, R.string.chord_dlg_title);
+	}
+
+	@Override
 	public void onCreateOptionsMenu(Menu menu, MenuInflater menuInflater) {
 		menuInflater.inflate(R.menu.menu_modal_fragment_ok_clean, menu);
 		menu.findItem(R.id.action_ok).setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
@@ -90,8 +96,8 @@ public class TGChordDialog extends TGModalFragment {
 		this.frets = new int[this.stringCount];
 
 		ArrayAdapter<String> rootAdapter = new ArrayAdapter<String>(
-				getActivity(), android.R.layout.simple_spinner_item, TGChordPresets.ROOTS);
-		rootAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+				getActivity(), R.layout.item_luthier_spinner, TGChordPresets.ROOTS);
+		rootAdapter.setDropDownViewResource(R.layout.item_luthier_spinner_dropdown);
 		this.rootSpinner.setAdapter(rootAdapter);
 
 		String[] qualityLabels = new String[TGChordPresets.QUALITIES.length];
@@ -101,8 +107,8 @@ public class TGChordDialog extends TGModalFragment {
 					: TGChordPresets.QUALITIES[i];
 		}
 		ArrayAdapter<String> qualityAdapter = new ArrayAdapter<String>(
-				getActivity(), android.R.layout.simple_spinner_item, qualityLabels);
-		qualityAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+				getActivity(), R.layout.item_luthier_spinner, qualityLabels);
+		qualityAdapter.setDropDownViewResource(R.layout.item_luthier_spinner_dropdown);
 		this.qualitySpinner.setAdapter(qualityAdapter);
 
 		this.initializingSpinners = true;
