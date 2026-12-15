@@ -114,6 +114,9 @@ public class TuxGuitar {
 	}
 
 	private void createUIContext(final URL url) {
+		// Initialize language before creating native UIApplication so platform app name/menu
+		// and splash/window titles strictly reflect the system primary UI language on first paint.
+		this.getLanguageManager();
 		TGSynchronizer.getInstance(this.context).setController(new TGSynchronizerControllerImpl(this.context));
 
 		UIApplication app = TGApplication.getInstance(TuxGuitar.this.context).getApplication();

@@ -7,6 +7,7 @@ import app.tuxguitar.app.system.config.TGConfigManager;
 import app.tuxguitar.app.system.icons.TGSkinEvent;
 import app.tuxguitar.app.system.icons.TGIconManager;
 import app.tuxguitar.app.system.icons.TGSkinManager;
+import app.tuxguitar.app.system.language.TGLanguageEvent;
 import app.tuxguitar.app.ui.TGApplication;
 import app.tuxguitar.app.view.component.tabfolder.TGTabFolder;
 import app.tuxguitar.app.view.component.table.TGTableViewer;
@@ -132,6 +133,7 @@ public class TGWindow implements TGEventListener {
 	private void createShellListeners() {
 		TGSkinManager tgSkinManager = TGSkinManager.getInstance(this.context);
 		tgSkinManager.addLoader(this);
+		app.tuxguitar.app.TuxGuitar.getInstance().getLanguageManager().addLoader(this);
 	}
 
 	public void loadDefaultCursor() {
@@ -174,7 +176,7 @@ public class TGWindow implements TGEventListener {
 			String titleLayout = TGConfigManager.getInstance(this.context).getStringValue(TGConfigKeys.WINDOW_TITLE);
 			String title = TGExpressionResolver.getInstance(this.context).resolve(titleLayout);
 
-			this.window.setText(title != null ? title : TGApplication.NAME);
+			this.window.setText(title != null ? title : TGApplication.getDisplayName());
 		}
 	}
 
@@ -198,6 +200,8 @@ public class TGWindow implements TGEventListener {
 			public void run() {
 				if( TGSkinEvent.EVENT_TYPE.equals(event.getEventType()) ) {
 					loadIcons();
+				} else if( TGLanguageEvent.EVENT_TYPE.equals(event.getEventType()) ) {
+					loadTitleInCurrentThread();
 				}
 			}
 		});

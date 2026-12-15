@@ -381,8 +381,19 @@
 							<outfile>${project.build.directory}/${project.finalName}/tuxguitar.exe</outfile>
 							<jar>${project.build.directory}/${project.finalName}/lib/tuxguitar.jar</jar>
 							<icon>${project.build.directory}/${project.finalName}/dist/tuxguitar.ico</icon>
-							<errTitle>encc</errTitle>
+							<errTitle>TuxGuitar</errTitle>
 							<chdir>.</chdir>
+							<versionInfo>
+								<fileVersion>2.1.1.1</fileVersion>
+								<txtFileVersion>2.1.1-haoke.1-qa</txtFileVersion>
+								<fileDescription>TuxGuitar Multitrack Tablature Editor (Haoke Community QA)</fileDescription>
+								<copyright>Copyright (C) TuxGuitar Authors (LGPL-2.1)</copyright>
+								<productVersion>2.1.1.1</productVersion>
+								<txtProductVersion>2.1.1-haoke.1-qa</txtProductVersion>
+								<productName>TuxGuitar</productName>
+								<internalName>tuxguitar</internalName>
+								<originalFilename>tuxguitar.exe</originalFilename>
+							</versionInfo>
 							<classPath>
 								<mainClass>app.tuxguitar.app.TGMainSingleton</mainClass>
 								<addDependencies>false</addDependencies>

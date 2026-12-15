@@ -25,7 +25,7 @@ public class TGSplash {
 			UIFactory uiFactory = TGApplication.getInstance(this.context).getFactory();
 
 			this.shell = uiFactory.createSplashWindow();
-			this.shell.setText(TGApplication.NAME);
+			this.shell.setText(TGApplication.getDisplayName());
 			this.shell.setImage(iconManager.getAppIcon());
 			this.shell.setSplashImage(iconManager.getAppSplash());
 			this.shell.open();

@@ -1,5 +1,6 @@
 package app.tuxguitar.android.activity;
 
+import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Bundle;
@@ -34,6 +35,7 @@ import app.tuxguitar.android.properties.TGPropertiesAdapter;
 import app.tuxguitar.android.resource.TGResourceLoaderImpl;
 import app.tuxguitar.android.synchronizer.TGSynchronizerControllerImpl;
 import app.tuxguitar.android.transport.TGTransportAdapter;
+import app.tuxguitar.android.util.TGHaokeLocaleHelper;
 import app.tuxguitar.android.variables.TGVarAdapter;
 import app.tuxguitar.editor.TGEditorManager;
 import app.tuxguitar.editor.action.TGActionProcessor;
@@ -66,8 +68,6 @@ import app.tuxguitar.util.plugin.TGPluginManager;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
-
-import java.util.Locale;
 
 public class TGActivity extends AppCompatActivity implements ActivityCompat.OnRequestPermissionsResultCallback {
 
@@ -196,6 +196,11 @@ public class TGActivity extends AppCompatActivity implements ActivityCompat.OnRe
 	}
 
 	@Override
+	protected void attachBaseContext(Context newBase) {
+		super.attachBaseContext(TGHaokeLocaleHelper.wrapContext(newBase));
+	}
+
+	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 
@@ -208,8 +213,10 @@ public class TGActivity extends AppCompatActivity implements ActivityCompat.OnRe
 		this.registerForContextMenu(findViewById(R.id.root_layout));
 		this.getActionBarController().setDisplayHomeAsUpEnabled(true);
 		this.getActionBarController().setHomeButtonEnabled(true);
+		this.getActionBarController().setTitle(R.string.app_name);
 
-		TGMessagesManager.getInstance().setResources(TGResourceBundle.getBundle(context, LANGUAGE_RESOURCE, Locale.getDefault()));
+		TGMessagesManager.getInstance().setResources(
+				TGResourceBundle.getBundle(context, LANGUAGE_RESOURCE, TGHaokeLocaleHelper.resolveBundleLocale()));
 
 		this.resultManager.initialize();
 		this.permissionResultManager.initialize();

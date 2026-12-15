@@ -49,7 +49,7 @@ public class TGTray implements TGEventListener {
 			this.menu.make();
 			this.visible = true;
 			TrayItem item = new TrayItem (this.tray, SWT.NONE);
-			item.setToolTipText(TGApplication.NAME);
+			item.setToolTipText(TGApplication.getDisplayName());
 			item.addListener (SWT.Selection, new Listener () {
 				public void handleEvent (Event event) {
 					setVisible();
@@ -71,6 +71,7 @@ public class TGTray implements TGEventListener {
 	}
 
 	public void loadProperties(){
+		this.icon.loadToolTip();
 		this.menu.loadProperties();
 	}
 

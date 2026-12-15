@@ -1,7 +1,12 @@
 package app.tuxguitar.android.fragment.impl;
 
+import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
+import android.net.Uri;
 import android.os.Bundle;
+import android.widget.Toast;
 
 import app.tuxguitar.android.R;
 import app.tuxguitar.android.action.impl.storage.TGStorageLoadSettingsAction;
@@ -14,6 +19,7 @@ import app.tuxguitar.editor.action.TGActionProcessor;
 import app.tuxguitar.player.base.MidiOutputPort;
 import app.tuxguitar.player.base.MidiPlayer;
 import app.tuxguitar.util.TGContext;
+import app.tuxguitar.util.TGHaokeLocaleResolver;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -29,6 +35,10 @@ public class TGPreferencesFragment extends PreferenceFragmentCompat implements S
 
 	public static final String MODULE = "tuxguitar";
 	public static final String RESOURCE = "settings";
+
+	private static final String PREF_ABOUT_APP_INFO = "about.app.info";
+	private static final String PREF_ABOUT_HAOKE_TOOLS = "about.haoke.tools";
+	private static final String PREF_ABOUT_UPSTREAM = "about.upstream.project";
 
 	private Map<String, String> updateActionsMap;
 
@@ -52,6 +62,7 @@ public class TGPreferencesFragment extends PreferenceFragmentCompat implements S
 		this.createUpdateActionsMap();
 		this.createSafPreferences();
 		this.createOutputPortPreferences();
+		this.createAboutPreferences();
 	}
 
 	@Override
@@ -107,6 +118,64 @@ public class TGPreferencesFragment extends PreferenceFragmentCompat implements S
 			}
 		});
 		updatePreferenceSummary(listPreference, currentLabel, R.string.preferences_midi_output_port_summary, R.string.preferences_midi_output_port_summary_empty);
+	}
+
+	public void createAboutPreferences() {
+		Preference appInfoPref = this.findPreference(PREF_ABOUT_APP_INFO);
+		if (appInfoPref != null) {
+			String versionName = resolveVersionName();
+			appInfoPref.setSummary(getString(R.string.preferences_about_app_summary, versionName));
+		}
+
+		Preference haokePref = this.findPreference(PREF_ABOUT_HAOKE_TOOLS);
+		if (haokePref != null) {
+			haokePref.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+				@Override
+				public boolean onPreferenceClick(Preference preference) {
+					openExternalUrl(TGHaokeLocaleResolver.HAOKE_WEBSITE_URL);
+					return true;
+				}
+			});
+		}
+
+		Preference upstreamPref = this.findPreference(PREF_ABOUT_UPSTREAM);
+		if (upstreamPref != null) {
+			upstreamPref.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
+				@Override
+				public boolean onPreferenceClick(Preference preference) {
+					openExternalUrl(TGHaokeLocaleResolver.UPSTREAM_WEBSITE_URL);
+					return true;
+				}
+			});
+		}
+	}
+
+	private String resolveVersionName() {
+		Context ctx = getContext();
+		if (ctx != null) {
+			try {
+				PackageInfo info = ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0);
+				if (info != null && info.versionName != null && !info.versionName.isEmpty()) {
+					return info.versionName;
+				}
+			} catch (Throwable ignored) {
+			}
+		}
+		return "2.1.1-haoke.1-qa";
+	}
+
+	private void openExternalUrl(String url) {
+		Context ctx = getContext();
+		if (ctx == null) {
+			return;
+		}
+		try {
+			Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+			intent.addCategory(Intent.CATEGORY_BROWSABLE);
+			startActivity(intent);
+		} catch (Throwable ignored) {
+			Toast.makeText(ctx, getString(R.string.preferences_about_browser_error, url), Toast.LENGTH_LONG).show();
+		}
 	}
 
 	public void updatePreferenceSummary(Preference preference, String label, Integer summaryId, Integer emptySummaryId) {

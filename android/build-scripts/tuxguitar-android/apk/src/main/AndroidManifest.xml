@@ -125,7 +125,7 @@
 		</activity>
 		<provider
 			android:name="app.tuxguitar.android.storage.saf.assets.TGAssetsProvider"
-			android:authorities="app.tuxguitar.android.assets.demo-songs"
+			android:authorities="${assetsAuthority}"
 			android:exported="true"
 			android:grantUriPermissions="true"
 			android:permission="android.permission.MANAGE_DOCUMENTS">

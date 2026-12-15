@@ -490,4 +490,15 @@
 	<string name="transport_mode_dlg_loop_range_to_label">Play to Measure:</string>
 	<string name="transport_mode_dlg_loop_range_to_default">To the end</string>
 
+
+	<!-- Haoke Community Edition -->
+	<string name="preferences_about_category_title">About</string>
+	<string name="preferences_about_app_title">TuxGuitar</string>
+	<string name="preferences_about_app_summary">Version %1$s · Community-enhanced build based on TuxGuitar (LGPL-2.1)</string>
+	<string name="preferences_about_haoke_tools_title">Haoke Tools</string>
+	<string name="preferences_about_haoke_tools_summary">https://haoke.org</string>
+	<string name="preferences_about_upstream_title">Upstream Project (TuxGuitar)</string>
+	<string name="preferences_about_upstream_summary">https://www.tuxguitar.app/ · Authors: Julián Casadesús, guiv42, helge17 (LGPL-2.1)</string>
+	<string name="preferences_about_browser_error">Unable to open browser. Please visit %1$s manually.</string>
+
 </resources>

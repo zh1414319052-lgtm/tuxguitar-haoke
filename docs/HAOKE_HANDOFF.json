@@ -1,0 +1,47 @@
+{
+  "softwareNameZh": "塔克斯吉他谱编辑器",
+  "softwareNameEn": "TuxGuitar",
+  "websiteSoftwareId": "b2a9469761dae069",
+  "websiteOrigin": "https://www.haoke.org",
+  "sourceSkill": "apk-remote-popup",
+  "editionType": "haoke_optimized",
+  "deliveryStage": "qa",
+  "publicationDeferredByUser": false,
+  "upstreamRepo": "https://github.com/helge17/tuxguitar",
+  "upstreamVersion": "2.1.1",
+  "license": "LGPL-2.1-only",
+  "haokeVersion": "2.1.1-haoke.1-qa",
+  "androidVersionCode": 26121501,
+  "androidQaApplicationId": "app.tuxguitar.android.application.qa",
+  "androidFormalApplicationId": "app.tuxguitar.android.application",
+  "targetPlatforms": [
+    "windows",
+    "android",
+    "macos"
+  ],
+  "deliveryRootWindows": "Z:\\D\\浩科软件优化\\塔克斯吉他谱编辑器_TuxGuitar",
+  "deliveryRootMacos": "/Volumes/Home1/D/浩科软件优化/塔克斯吉他谱编辑器_TuxGuitar",
+  "artifacts": {
+    "windows_x64_qa": {
+      "fileName": "塔克斯吉他谱编辑器_2.1.1-haoke.1-qa_Windows_x64_QA.zip",
+      "bytes": 123028443,
+      "sha256": "ff544f47da08ca8fd4cf2153ca7f1cb0d453b1e4ca72e71df2163da906c75209"
+    },
+    "android_qa": {
+      "fileName": "塔克斯吉他谱编辑器_2.1.1-haoke.1-qa_Android_QA.apk",
+      "bytes": 18893702,
+      "sha256": "c15013a00b4b576a9bb104715592025239c2124e70d0f66a40fd68ad03ba331e"
+    },
+    "macos_arm64_qa": {
+      "fileName": "塔克斯吉他谱编辑器_2.1.1-haoke.1-qa_macOS_arm64_QA.app.tar.gz",
+      "bytes": 124853159,
+      "sha256": "cff145ec1a27ee7acc9fcfecc09d6d8784b9f0ebbe765a4142170aaa928460f2"
+    },
+    "macos_x64_qa": {
+      "fileName": "塔克斯吉他谱编辑器_2.1.1-haoke.1-qa_macOS_x64_QA.app.tar.gz",
+      "bytes": 118719401,
+      "sha256": "3562e21ad15b16d850474827a8015799ca480c78f175272aff3b3e6fbabb6ce"
+    }
+  },
+  "updatedAt": "2026-12-15"
+}

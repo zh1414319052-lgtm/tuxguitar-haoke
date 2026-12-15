@@ -1,0 +1,26 @@
+# 塔克斯吉他谱编辑器 (TuxGuitar)
+
+基于 TuxGuitar 开源项目的浩科社区体验优化版本
+浩科工具站：https://haoke.org
+
+## 软件简介
+
+塔克斯吉他谱编辑器（TuxGuitar）是一款自由开源的跨平台多轨吉他六线谱与乐谱编辑器及回放器，支持六线谱与标准五线谱同步编辑、和弦、音阶、多轨编配、MIDI 合成回放，以及 Guitar Pro、PowerTab、TablEdit、MIDI、MusicXML、PDF 等多种乐谱格式导入导出。
+
+## 开源许可与上游归属
+
+本软件基于 TuxGuitar（GNU Lesser General Public License v2.1 / LGPL-2.1）二次优化并保留全部上游版权与许可声明。
+
+上游版权：
+Copyright (C) 2005-2022 Julián Casadesús
+              2023-2026 guiv42, helge17
+
+上游官网：https://www.tuxguitar.app/
+上游源码：https://github.com/helge17/tuxguitar/
+
+## 第三方组件
+
+* Eclipse SWT (Standard Widget Toolkit): https://www.eclipse.org/swt/
+* Gervill (Java 软件合成器)
+* iText (Java PDF 导出库): https://itextpdf.com/
+* Magic Sound Font v2.0 - 由 Dennis Deutschmann 贡献

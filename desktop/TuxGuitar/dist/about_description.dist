@@ -1,15 +1,18 @@
 # TuxGuitar
 
+Community-enhanced build based on TuxGuitar (Haoke Community Edition)
+Haoke Tools: https://haoke.org
+
 ## Description
 
 TuxGuitar is an Open Source multitrack tablature editor and player written in Java.
 
 ## License
 
-TuxGuitar is released under the GNU Lesser General Public License.
+TuxGuitar is released under the GNU Lesser General Public License (LGPL-2.1).
 
 Copyright (C) 2005-2022 Julián Casadesús
-              2023-2025 guiv42, helge17
+              2023-2026 guiv42, helge17
 
 ## Third party products
 
@@ -21,15 +24,7 @@ TuxGuitar includes the following third party products:
 * iText (Free Java-PDF library): https://itextpdf.com/
 * Magic Sound Font v2.0 - Contributed by Dennis Deutschmann
 
-## Installation
+## Upstream Project
 
-You can find ready to use installation packages for Linux, Windows, macOS, FreeBSD and Android on
-https://github.com/helge17/tuxguitar/releases/
-
-To build TuxGuitar from source code, refer to file:
-https://github.com/helge17/tuxguitar/blob/master/INSTALL.md
-
-## Contribute
-
-If you want to contribute to TuxGuitar, you will find a helpful description in file:
-https://github.com/helge17/tuxguitar/blob/master/doc/contribute.md
+Official Website: https://www.tuxguitar.app/
+Upstream Releases & Source: https://github.com/helge17/tuxguitar/

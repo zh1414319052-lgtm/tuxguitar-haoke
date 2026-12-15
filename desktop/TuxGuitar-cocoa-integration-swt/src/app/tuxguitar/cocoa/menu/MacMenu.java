@@ -13,11 +13,15 @@ import app.tuxguitar.app.TuxGuitar;
 import app.tuxguitar.app.action.impl.file.TGExitAction;
 import app.tuxguitar.app.action.impl.help.TGOpenAboutDialogAction;
 import app.tuxguitar.app.action.impl.settings.TGOpenSettingsEditorAction;
+import app.tuxguitar.app.system.language.TGLanguageEvent;
 import app.tuxguitar.cocoa.TGCocoa;
 import app.tuxguitar.editor.action.TGActionProcessor;
+import app.tuxguitar.event.TGEvent;
+import app.tuxguitar.event.TGEventListener;
 import app.tuxguitar.util.TGContext;
+import app.tuxguitar.util.TGSynchronizer;
 
-public class MacMenu {
+public class MacMenu implements TGEventListener {
 
 	private static final long kAboutMenuItem = 0;
 	private static final long kPreferencesMenuItem = 2;
@@ -48,6 +52,19 @@ public class MacMenu {
 				TGCocoa.class_addMethod(cls, sel_aboutMenuItemSelected_, callbackProc , "@:@");
 			}
 		}
+		this.updateMenuTitles();
+
+		TuxGuitar.getInstance().getLanguageManager().addLoader(this);
+
+		Display.getCurrent().addListener(SWT.Close, new Listener() {
+			public void handleEvent(Event event) {
+				handleQuitCommand();
+				event.doit = false;
+			}
+		});
+	}
+
+	private void updateMenuTitles() throws Throwable {
 		NSApplication app = NSApplication.sharedApplication();
 		NSMenu mainMenu = app.mainMenu();
 		if( TGCocoa.getMenuNumberOfItems( mainMenu ) > 0 ){
@@ -93,13 +110,21 @@ public class MacMenu {
 				menuItem.setTitle(NSString.stringWith(TuxGuitar.getProperty("macos.quit")));
 			}
 		}
+	}
 
-		Display.getCurrent().addListener(SWT.Close, new Listener() {
-			public void handleEvent(Event event) {
-				handleQuitCommand();
-				event.doit = false;
-			}
-		});
+	public void processEvent(final TGEvent event) {
+		if( TGLanguageEvent.EVENT_TYPE.equals(event.getEventType()) ) {
+			TGSynchronizer.getInstance(this.context).executeLater(new Runnable() {
+				public void run() {
+					if( isEnabled() ) {
+						try {
+							updateMenuTitles();
+						} catch (Throwable ignored) {
+						}
+					}
+				}
+			});
+		}
 	}
 
 	public long callbackProc( long id, long sel, long arg0 ) {

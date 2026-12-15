@@ -65,7 +65,7 @@
 	<string name="action_transport_mode">演奏模式</string>
 	<string name="action_transport_set_loop_start">设置循环起点</string>
 	<string name="action_transport_set_loop_end">设置循环终点</string>
-	<!-- <string name="action_transport_highlight_played_beat"></string> -->
+	<string name="action_transport_highlight_played_beat">高亮当前播放拍</string>
 
 	<string name="action_go_up">上移</string>
 	<string name="action_go_down">下移</string>
@@ -105,7 +105,7 @@
 	<string name="action_measure_add">新增小节</string>
 	<string name="action_measure_clean">清除小节内容</string>
 	<string name="action_measure_remove">移除小节</string>
-	<!-- <string name="action_fix_voice"></string> -->
+	<string name="action_fix_voice">修复声部</string>
 
 	<string name="action_change_tied_note">连音</string>
 	<string name="action_clean_beat">清除内容</string>
@@ -136,16 +136,16 @@
 	<string name="action_set_duration_doubledotted">双附点</string>
 	<string name="action_set_duration_division_type">切分方式</string>
 
-	<!-- <string name="action_set_duration_division_type_1"></string> -->
-	<!-- <string name="action_set_duration_division_type_3"></string> -->
-	<!-- <string name="action_set_duration_division_type_5"></string> -->
-	<!-- <string name="action_set_duration_division_type_6"></string> -->
-	<!-- <string name="action_set_duration_division_type_7"></string> -->
-	<!-- <string name="action_set_duration_division_type_9"></string> -->
-	<!-- <string name="action_set_duration_division_type_10"></string> -->
-	<!-- <string name="action_set_duration_division_type_11"></string> -->
-	<!-- <string name="action_set_duration_division_type_12"></string> -->
-	<!-- <string name="action_set_duration_division_type_13"></string> -->
+	<string name="action_set_duration_division_type_1">不划分连音</string>
+	<string name="action_set_duration_division_type_3">3 - 三连音</string>
+	<string name="action_set_duration_division_type_5">5 - 五连音</string>
+	<string name="action_set_duration_division_type_6">6 - 六连音</string>
+	<string name="action_set_duration_division_type_7">7 - 七连音</string>
+	<string name="action_set_duration_division_type_9">9 - 九连音</string>
+	<string name="action_set_duration_division_type_10">10 - 十连音</string>
+	<string name="action_set_duration_division_type_11">11 - 十一连音</string>
+	<string name="action_set_duration_division_type_12">12 - 十二连音</string>
+	<string name="action_set_duration_division_type_13">13 - 十三连音</string>
 
 	<string name="action_set_velocity_ppp">最弱</string>
 	<string name="action_set_velocity_pp">极弱</string>
@@ -204,7 +204,7 @@
 	<!-- =================================================================== -->
 
 	<!-- <string name="storage_saf_file_format_chooser_title"></string> -->
-	<!-- <string name="storage_saf_assets_provider_title"></string> -->
+	<string name="storage_saf_assets_provider_title">示例乐曲</string>
 
 	<!-- =================================================================== -->
 	<!-- ========================= BROWSER ================================= -->
@@ -256,7 +256,7 @@
 	<!-- =================================================================== -->
 
 	<!-- Confirm dialog -->
-	<!-- <string name="confirm_dlg_title"></string> -->
+	<string name="confirm_dlg_title">确认</string>
 
 	<!-- Tempo dialog -->
 	<string name="tempo_dlg_title">改变速度</string>
@@ -460,8 +460,8 @@
 	<!-- <string name="pickstroke_dlg_title"></string> -->
 	<string name="pickstroke_dlg_direction_label">方向:</string>
 	<string name="pickstroke_dlg_direction_none">无装饰音</string>
-	<!-- <string name="pickstroke_dlg_direction_up"></string> -->
-	<!-- <string name="pickstroke_dlg_direction_down"></string> -->
+	<string name="pickstroke_dlg_direction_up">拨片上拨</string>
+	<string name="pickstroke_dlg_direction_down">拨片下拨</string>
 
 	<!-- Channels view -->
 	<string name="channel_list">乐器</string>
@@ -495,5 +495,44 @@
 	<string name="transport_mode_dlg_loop_range_from_default">从头开始</string>
 	<string name="transport_mode_dlg_loop_range_to_label">至当前小节结束:</string>
 	<string name="transport_mode_dlg_loop_range_to_default">直到结束</string>
+
+
+	<!-- Haoke Community Edition -->
+	<string name="app_name">塔克斯吉他谱编辑器</string>
+	<string name="global_error_message">发生意外错误</string>
+	<string name="global_exit_confirm_message">确定要退出吗？</string>
+	<string name="action_tab_keyboard_toggle">切换指板键盘</string>
+	<string name="action_change_pickstroke">拨片上拨/下拨</string>
+	<string name="action_channel_list_item_remove_confirm_question">确定要移除此乐器吗？</string>
+	<string name="main_drawer_tracks">音轨</string>
+	<string name="storage_saf_file_format_chooser_title">选择文件格式</string>
+	<string name="browser_add_collection">添加收藏夹</string>
+	<string name="browser_remove_collection">移除收藏夹</string>
+	<string name="browser_file_overwrite_readonly_error">该文件已存在且为只读，无法修改</string>
+	<string name="browser_element_icon_description">文件浏览器项目</string>
+	<string name="browser_settings_title_format">%1$s</string>
+	<string name="browser_settings_saf_error_uri_access">无法获取该目录的访问权限</string>
+	<string name="browser_settings_fs_error_empty_name">名称不能为空</string>
+	<string name="browser_settings_fs_error_empty_path">请选择一个文件夹</string>
+	<string name="browser_settings_fs_error_nonexistent_path">路径不存在</string>
+	<string name="browser_settings_fs_error_nonfolder_path">所选路径必须是文件夹</string>
+	<string name="preferences_general_use_collection_browser_summary">使用收藏夹浏览器管理并浏览乐谱文件</string>
+	<string name="preferences_midi_output_port_summary">%1$s</string>
+	<string name="preferences_midi_output_port_summary_empty">-</string>
+	<string name="track_tuning_dlg_offset_select_value">变调夹偏移 #%1$d</string>
+	<string name="track_tuning_dlg_preset_select_value">-- 预设 --</string>
+	<string name="bend_dlg_preset_label">预设：</string>
+	<string name="tremolo_bar_dlg_preset_label">预设：</string>
+	<string name="pickstroke_dlg_title">拨片方向（上拨/下拨）</string>
+	<string name="channel_edit_dlg_program_value">乐器音色 #%1$d</string>
+	<string name="channel_edit_dlg_bank_value">音色库 #%1$d</string>
+	<string name="preferences_about_category_title">关于</string>
+	<string name="preferences_about_app_title">塔克斯吉他谱编辑器 (TuxGuitar)</string>
+	<string name="preferences_about_app_summary">版本 %1$s · 基于 TuxGuitar 开源项目（LGPL-2.1）的浩科社区体验优化版本</string>
+	<string name="preferences_about_haoke_tools_title">浩科工具站</string>
+	<string name="preferences_about_haoke_tools_summary">https://haoke.org</string>
+	<string name="preferences_about_upstream_title">上游开源项目（TuxGuitar）</string>
+	<string name="preferences_about_upstream_summary">https://www.tuxguitar.app/ · 原作者：Julián Casadesús、guiv42、helge17（LGPL-2.1）</string>
+	<string name="preferences_about_browser_error">无法自动打开外部浏览器，请手动访问 %1$s</string>
 
 </resources>

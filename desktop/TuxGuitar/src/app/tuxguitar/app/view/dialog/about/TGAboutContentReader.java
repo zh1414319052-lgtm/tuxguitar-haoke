@@ -1,7 +1,9 @@
 package app.tuxguitar.app.view.dialog.about;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 
 import app.tuxguitar.resource.TGResourceManager;
 import app.tuxguitar.util.TGContext;
@@ -24,7 +26,10 @@ public class TGAboutContentReader {
 
 	public StringBuffer read(String doc){
 		String lang = TGMessagesManager.getInstance().getLanguage();
-		InputStream is = TGResourceManager.getInstance(this.context).getResourceAsStream(PREFIX + doc + "_" + lang + EXTENSION);
+		InputStream is = null;
+		if (lang != null && !lang.isEmpty()) {
+			is = TGResourceManager.getInstance(this.context).getResourceAsStream(PREFIX + doc + "_" + lang + EXTENSION);
+		}
 		if( is == null){
 			is = TGResourceManager.getInstance(this.context).getResourceAsStream(PREFIX + doc + EXTENSION);
 		}
@@ -36,13 +41,13 @@ public class TGAboutContentReader {
 
 	public StringBuffer read(InputStream is){
 		StringBuffer sb = new StringBuffer();
-		try {
+		try (InputStream in = is; ByteArrayOutputStream out = new ByteArrayOutputStream()) {
 			int length = 0;
-			byte[] buffer = new byte[1024];
-			while((length = is.read(buffer)) != -1){
-				sb.append(new String(buffer,0,length));
+			byte[] buffer = new byte[4096];
+			while((length = in.read(buffer)) != -1){
+				out.write(buffer, 0, length);
 			}
-			is.close();
+			sb.append(new String(out.toByteArray(), StandardCharsets.UTF_8));
 		} catch (IOException e) {
 			e.printStackTrace();
 		}

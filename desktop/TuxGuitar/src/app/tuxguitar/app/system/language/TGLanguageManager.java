@@ -15,6 +15,7 @@ import app.tuxguitar.event.TGEventListener;
 import app.tuxguitar.event.TGEventManager;
 import app.tuxguitar.resource.TGResourceBundle;
 import app.tuxguitar.util.TGContext;
+import app.tuxguitar.util.TGHaokeLocaleResolver;
 import app.tuxguitar.util.TGMessagesManager;
 
 /**
@@ -59,14 +60,25 @@ public class TGLanguageManager {
 	}
 
 	private Locale getLocale(String lang){
-		if(this.isSupportedLanguage(lang)){
-			String[] locale = lang.split("_");
-			String language = (locale.length > 0 ? locale[0] : "" );
-			String country =  (locale.length > 1 ? locale[1] : "" );
-			String variant =  (locale.length > 2 ? locale[2] : "" );
-			return new Locale(language, country, variant);
+		if(lang != null && !lang.trim().isEmpty() && !"default".equalsIgnoreCase(lang.trim())){
+			String trimmed = lang.trim();
+			// Map any Chinese variant to Simplified Chinese; explicit English to Locale.ROOT
+			if(TGHaokeLocaleResolver.isChinesePrimaryTag(trimmed)){
+				return Locale.SIMPLIFIED_CHINESE;
+			}
+			if("en".equals(TGHaokeLocaleResolver.extractLanguageSubtag(trimmed))){
+				return Locale.ROOT;
+			}
+			if(this.isSupportedLanguage(trimmed)){
+				String[] locale = trimmed.split("_");
+				String language = (locale.length > 0 ? locale[0] : "" );
+				String country =  (locale.length > 1 ? locale[1] : "" );
+				String variant =  (locale.length > 2 ? locale[2] : "" );
+				return new Locale(language, country, variant);
+			}
+			return Locale.ROOT;
 		}
-		return Locale.getDefault();
+		return TGSystemLanguageDetector.detectTargetBundleLocale();
 	}
 
 	private boolean isSupportedLanguage(String lang){

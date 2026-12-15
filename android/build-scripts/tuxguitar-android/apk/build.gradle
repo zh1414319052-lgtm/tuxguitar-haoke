@@ -40,13 +40,31 @@ android {
 		minSdkVersion 24
 		targetSdkVersion 35
 		multiDexEnabled true
-		// Format:  yyMMddHH
-		versionCode 26102300
-		versionName "2.1.1"
+		// Format:  yyMMddNN (monotonic Haoke build sequence above upstream 26102300)
+		versionCode 26121501
+		versionName "2.1.1-haoke.1-qa"
+		manifestPlaceholders = [
+			assetsAuthority: "app.tuxguitar.android.assets.demo-songs"
+		]
+		// Restrict packaged locale resources to English and Chinese variants so non-zh/non-en
+		// primary languages strictly fall back to English even before app code executes.
+		resourceConfigurations += [
+			"en", "zh", "zh-rCN", "zh-rSG", "zh-rTW", "zh-rHK", "zh-rMO",
+			"b+zh+Hans", "b+zh+Hant"
+		]
 	}
 
 	buildTypes {
 		release {
+			zipAlignEnabled true
+		}
+		qa {
+			initWith debug
+			matchingFallbacks = ['debug', 'release']
+			applicationIdSuffix ".qa"
+			manifestPlaceholders = [
+				assetsAuthority: "app.tuxguitar.android.application.qa.assets.demo-songs"
+			]
 			zipAlignEnabled true
 		}
 	}

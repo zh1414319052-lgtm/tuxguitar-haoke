@@ -2,6 +2,7 @@ package app.tuxguitar.tray;
 
 import org.eclipse.swt.widgets.TrayItem;
 import app.tuxguitar.app.TuxGuitar;
+import app.tuxguitar.app.ui.TGApplication;
 import app.tuxguitar.ui.swt.resource.SWTImage;
 
 public class TGTrayIcon {
@@ -14,6 +15,12 @@ public class TGTrayIcon {
 
 	public void setItem(TrayItem item){
 		this.item = item;
+	}
+
+	public void loadToolTip(){
+		if( this.item != null && !this.item.isDisposed() ){
+			this.item.setToolTipText(TGApplication.getDisplayName());
+		}
 	}
 
 	public void loadImage(){

@@ -9,6 +9,7 @@ import app.tuxguitar.ui.UIFactory;
 import app.tuxguitar.ui.appearance.UIAppearance;
 import app.tuxguitar.util.TGContext;
 import app.tuxguitar.util.TGException;
+import app.tuxguitar.util.TGHaokeLocaleResolver;
 import app.tuxguitar.util.TGServiceReader;
 import app.tuxguitar.util.singleton.TGSingletonFactory;
 import app.tuxguitar.util.singleton.TGSingletonUtil;
@@ -24,9 +25,13 @@ public class TGApplication {
 
 	public TGApplication(TGContext context) {
 		this.context = context;
-		this.application = this.lookupApplication().createApplication(NAME);
+		this.application = this.lookupApplication().createApplication(getDisplayName());
 		this.appearance = this.application.getAppearance();
 		this.factory = this.application.getFactory();
+	}
+
+	public static String getDisplayName() {
+		return TGHaokeLocaleResolver.getCurrentDisplayAppName();
 	}
 
 	private UIApplicationFactory lookupApplication() {
