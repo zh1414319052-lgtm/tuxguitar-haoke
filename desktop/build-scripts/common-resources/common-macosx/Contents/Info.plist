@@ -36,6 +36,8 @@
 		<string>2.1.1-haoke.1</string>
 		<key>NSPrincipalClass</key>
 		<string>NSApplication</string>
+		<key>NSHighResolutionCapable</key>
+		<true/>
 		<key>CFBundleDocumentTypes</key>
 		<array>
 			<dict>

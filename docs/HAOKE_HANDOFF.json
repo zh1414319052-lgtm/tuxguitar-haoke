@@ -29,14 +29,20 @@
     "macOS_arm64": {
       "applicationId": "app.tuxguitar",
       "distributionMode": "direct-website",
-      "artifact": "塔克斯吉他谱编辑器_2.1.1-haoke.1_macOS_arm64.app.tar.gz",
-      "artifactSha256": "9bab937ec95a454d026e8c311300839ecfdcfd1fbf3c9134d8f1e3b1c1765190"
+      "signingMode": "ad-hoc (codesign --verify --deep --strict PASS)",
+      "packagingScript": "desktop/build-scripts/tuxguitar-macosx-swt-cocoa/package-macos-dmg.sh",
+      "artifact": "塔克斯吉他谱编辑器_2.1.1-haoke.1_macOS_arm64.dmg",
+      "artifactSizeBytes": 130483865,
+      "artifactSha256": "607164d54fe42549d6534cc983a19e84d174585670640ead14fb18f777d2fb02"
     },
     "macOS_x64": {
       "applicationId": "app.tuxguitar",
       "distributionMode": "direct-website",
-      "artifact": "塔克斯吉他谱编辑器_2.1.1-haoke.1_macOS_x64.app.tar.gz",
-      "artifactSha256": "37032eeeff15ca16938e714ff68f370c50bd90bba60827b7ed4b32993d3849c8"
+      "signingMode": "ad-hoc (codesign --verify --deep --strict PASS)",
+      "packagingScript": "desktop/build-scripts/tuxguitar-macosx-swt-cocoa/package-macos-dmg.sh",
+      "artifact": "塔克斯吉他谱编辑器_2.1.1-haoke.1_macOS_x64.dmg",
+      "artifactSizeBytes": 124479823,
+      "artifactSha256": "6fb913b9ea4012d3189c6ae1532a0df3f905b932d01ad7150b35c163ba174f14"
     }
   },
   "clientUpdates": {

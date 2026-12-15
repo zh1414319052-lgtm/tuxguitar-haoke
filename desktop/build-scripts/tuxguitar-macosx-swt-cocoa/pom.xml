@@ -352,11 +352,23 @@
 									<fileset dir="${project.rootPath}/../common/resources/" />
 								</copy>
 								<copy todir="${project.build.directory}/${project.finalName}/Contents/MacOS/doc">
-									<fileset dir="${project.rootPath}/../docs/" />
+									<fileset dir="${project.rootPath}/../docs/">
+										<exclude name="HAOKE_HANDOFF.json" />
+										<exclude name="design/**" />
+									</fileset>
 								</copy>
+								<!-- Dereference Git symlink targets so Windows SMB checkouts never bundle text stubs -->
+								<copy file="${project.rootPath}/../misc/tuxguitar.tg" tofile="${project.build.directory}/${project.finalName}/Contents/MacOS/share/demo-songs/tuxguitar.tg" overwrite="true" />
+								<copy file="${project.rootPath}/../AUTHORS" tofile="${project.build.directory}/${project.finalName}/Contents/MacOS/doc/AUTHORS" overwrite="true" />
+								<copy file="${project.rootPath}/../CHANGES" tofile="${project.build.directory}/${project.finalName}/Contents/MacOS/doc/CHANGES" overwrite="true" />
+								<copy file="${project.rootPath}/../INSTALL.md" tofile="${project.build.directory}/${project.finalName}/Contents/MacOS/doc/INSTALL.md" overwrite="true" />
+								<copy file="${project.rootPath}/../README.md" tofile="${project.build.directory}/${project.finalName}/Contents/MacOS/doc/README.md" overwrite="true" />
+								<copy file="${project.rootPath}/../SECURITY.md" tofile="${project.build.directory}/${project.finalName}/Contents/MacOS/doc/SECURITY.md" overwrite="true" />
 								<copy todir="${project.build.directory}/${project.finalName}/Contents/MacOS/dist">
 									<fileset dir="${project.rootPath}/TuxGuitar/dist/" />
 								</copy>
+								<copy file="${project.rootPath}/../AUTHORS" tofile="${project.build.directory}/${project.finalName}/Contents/MacOS/dist/about_authors.dist" overwrite="true" />
+								<copy file="${project.rootPath}/../docs/LICENSE" tofile="${project.build.directory}/${project.finalName}/Contents/MacOS/dist/about_license.dist" overwrite="true" />
 								<copy todir="${project.build.directory}/${project.finalName}/Contents/MacOS/share/soundfont" overwrite="true">
 									<fileset dir="${project.rootPath}/TuxGuitar-resources/resources/soundfont" />
 								</copy>
